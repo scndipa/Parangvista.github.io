@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParangVista - Pantai Parangtritis</title>
+
+    <!-- Roboto + Inknut Antiqua untuk header -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        background-color: #ffedbc;
+        min-height: 100vh;
+        padding-bottom: 30px;
+      }
+
+      .container {
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* HEADER: pill 369x53 dengan Inknut Antiqua */
+      .header {
+        background-color: #146d6f; /* var(--Color-7) */
+        width: 369px;
+        height: 53px;
+        flex-shrink: 0;
+        border-radius: 18px;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 12px auto 20px auto; /* center di layar */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        position: sticky;
+        top: 12px;
+        z-index: 40; /* di bawah sidebar/overlay */
+      }
+
+      .menu-icon {
+        width: 30px;
+        height: 25px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+
+      .menu-icon span {
+        width: 100%;
+        height: 3px;
+        background-color: white;
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+
+      .logo {
+        color: white;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        font-family: "Inknut Antiqua", serif;
+      }
+
+      /* BACK BUTTON – default bentuk kotak panah (untuk halaman lain) */
+      .back-button {
+        background-color: #146d6f;
+        width: 50px;
+        height: 60px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        margin-bottom: 15px;
+        box-shadow: 0 3px 8px rgba(20, 109, 111, 0.3);
+        transition: all 0.3s;
+        border: none;
+      }
+
+      .back-button:hover {
+        transform: translateX(-5px);
+        box-shadow: 0 5px 15px rgba(20, 109, 111, 0.4);
+      }
+
+      .back-button::before {
+        content: "‹";
+        color: white;
+        font-size: 40px;
+        font-weight: bold;
+        line-height: 1;
+      }
+
+      /* BACK BUTTON UTAMA: “Kembali ke Halaman Utama” (pill) */
+      .back-main {
+        width: auto;
+        height: auto;
+        padding: 12px 24px;
+        margin: 16px auto 24px auto;
+        border-radius: 999px;
+        background-color: #146d6f;
+        box-shadow: 0 10px 22px rgba(20, 109, 111, 0.35);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        border: none;
+        transform: translateY(0);
+      }
+
+      .back-main::before {
+        content: "←";
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .back-main:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 20px rgba(20, 109, 111, 0.45);
+      }
+
+      .main-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        animation: slideUp 0.5s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section-title {
+        color: #146d6f;
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .page-title {
+        color: #146d6f;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 25px;
+      }
+
+      .beach-image {
+        width: 100%;
+        height: 220px;
+        border-radius: 15px;
+        object-fit: cover;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .info-title {
+        color: #000;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .info-subtitle {
+        color: #666;
+        font-size: 13px;
+        margin-bottom: 15px;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .info-box {
+        border: 2px solid #146d6f;
+        border-radius: 12px;
+        padding: 15px;
+        transition: all 0.3s;
+      }
+
+      .info-box:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(20, 109, 111, 0.2);
+        background-color: #f0f9f9;
+      }
+
+      .info-label {
+        color: #666;
+        font-size: 13px;
+        margin-bottom: 5px;
+      }
+
+      .info-value {
+        color: #000;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .tips-item {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        padding: 20px;
+        border-radius: 15px;
+        background-color: #146d6f;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .tips-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(20, 109, 111, 0.3);
+      }
+
+      .tips-image {
+        width: 70px;
+        height: 70px;
+        border-radius: 10px;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+
+      .tips-content {
+        flex: 1;
+      }
+
+      .tips-title {
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .tips-tags {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .tips-tag {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 400;
+      }
+
+      .tips-desc {
+        color: white;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      .review-card {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+      }
+
+      .review-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .review-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .review-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background-color: #e0e0e0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #146d6f;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .review-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .review-name {
+        font-weight: 700;
+        color: #000;
+        font-size: 15px;
+      }
+
+      .review-stars {
+        color: #ffd700;
+        font-size: 16px;
+        letter-spacing: 1px;
+      }
+
+      .review-text {
+        color: #333;
+        font-size: 14px;
+        line-height: 1.6;
+        padding-left: 57px;
+      }
+
+      .button {
+        width: 100%;
+        padding: 18px;
+        border: 2px solid #146d6f;
+        border-radius: 15px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-bottom: 12px;
+        background: white;
+        color: #146d6f;
+        font-family: "Roboto", sans-serif;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(20, 109, 111, 0.2);
+      }
+
+      .button.primary {
+        background-color: #146d6f;
+        color: white;
+        border: none;
+      }
+
+      .button.primary:hover {
+        background-color: #0f5759;
+        box-shadow: 0 5px 15px rgba(20, 109, 111, 0.4);
+      }
+
+      /* Page System */
+      .page {
+        display: none;
+      }
+
+      .page.active {
+        display: block;
+      }
+
+      /* Article Card for Adat Page */
+      .article-card {
+        background-color: #f5f5f5;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .article-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        background-color: #e8f4f4;
+      }
+
+      .article-image {
+        width: 100%;
+        height: 180px;
+        border-radius: 12px;
+        object-fit: cover;
+        margin-bottom: 15px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .article-title {
+        color: #146d6f;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        line-height: 1.3;
+      }
+
+      .article-text {
+        color: #333;
+        font-size: 14px;
+        line-height: 1.6;
+        text-align: justify;
+      }
+
+      /* Keselamatan Page Styles */
+      .detail-content {
+        line-height: 1.8;
+        color: #333;
+        font-size: 15px;
+      }
+
+      .detail-content h4 {
+        color: #146d6f;
+        margin-top: 20px;
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      .detail-content ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .detail-content li {
+        padding: 10px 0;
+        padding-left: 25px;
+        position: relative;
+      }
+
+      .detail-content li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #146d6f;
+        font-weight: bold;
+      }
+
+      .warning-box {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 8px;
+      }
+
+      .warning-box strong {
+        color: #856404;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.5s ease-out;
+      }
+
+      /* =============== SIDEBAR + OVERLAY =============== */
+
+      .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+        z-index: 60;
+      }
+
+      .sidebar-overlay.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 82%;
+        max-width: 360px;
+        background: #0c6b6e;
+        color: #fff;
+        border-radius: 0 40px 40px 0;
+        padding: 20px 20px 24px;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease-out;
+        z-index: 65;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .sidebar-title-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .sidebar-title {
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .sidebar-subtitle {
+        font-size: 13px;
+        opacity: 0.8;
+      }
+
+      .sidebar-close-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        background: transparent;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        cursor: pointer;
+      }
+
+      .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .sidebar-item {
+        width: 100%;
+        border-radius: 18px;
+        background: transparent;
+        border: none;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.1s ease;
+      }
+
+      .sidebar-item-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        background: rgba(0, 0, 0, 0.12);
+      }
+
+      .sidebar-item span.label {
+        flex: 1;
+        text-align: left;
+        font-weight: 500;
+      }
+
+      .sidebar-item.active {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .sidebar-item:hover {
+        background: rgba(255, 255, 255, 0.18);
+        transform: translateX(3px);
+      }
+
+      .sidebar-footer {
+        font-size: 13px;
+        line-height: 1.4;
+        opacity: 0.9;
+      }
+
+      .sidebar-footer strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- overlay & sidebar -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <div class="sidebar-title-wrap">
+            <div class="sidebar-title">ParangVista</div>
+            <div class="sidebar-subtitle">Menu Informasi Waktu</div>
+          </div>
+          <button class="sidebar-close-btn" onclick="closeSidebar()">✕</button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button
+            class="sidebar-item active"
+            onclick="showPage('mainPage'); closeSidebar();"
+          >
+            <div class="sidebar-item-icon">🏠</div>
+            <span class="label">Beranda</span>
+          </button>
+
+          <button
+            class="sidebar-item"
+            onclick="scrollToSection('sectionTips');"
+          >
+            <div class="sidebar-item-icon">🧭</div>
+            <span class="label">Tips Adat &amp; Keselamatan</span>
+          </button>
+
+          <button
+            class="sidebar-item"
+            onclick="scrollToSection('sectionUlasan');"
+          >
+            <div class="sidebar-item-icon">⭐</div>
+            <span class="label">Ulasan Wisatawan</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <strong>ParangVista</strong>
+        Jelajahi kisah, mitos, dan budaya pantai Parangtritis.
+      </div>
+    </aside>
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="menu-icon" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="logo">ParangVista</div>
+    </div>
+
+    <div class="container">
+      <!-- Main Page -->
+      <div id="mainPage" class="page active">
+        <button class="back-button back-main" onclick="goHome()">
+          Kembali ke Halaman Utama
+        </button>
+
+        <div class="main-card">
+          <h2 class="section-title">Waktu nyata</h2>
+          <img
+            src="gambar/pemandangan RileTime.jpg"
+            alt="Pantai Parangtritis"
+            class="beach-image"
+          />
+          <h3 class="info-title">Informasi</h3>
+          <p class="info-subtitle">Latest Updates</p>
+          <div class="info-grid">
+            <div class="info-box">
+              <div class="info-label">Cuaca</div>
+              <div class="info-value">Cerah</div>
+            </div>
+            <div class="info-box">
+              <div class="info-label">Harga Tiket</div>
+              <div class="info-value">Rp 10.000</div>
+            </div>
+            <div class="info-box">
+              <div class="info-label">Jam Operasional</div>
+              <div class="info-value">08:00 - 18:00</div>
+            </div>
+            <div class="info-box">
+              <div class="info-label">Tingkat Kepadatan</div>
+              <div class="info-value">Ramai</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="main-card" id="sectionTips">
+          <h2 class="section-title">Tips Adat & Keselamatan</h2>
+          <div class="tips-item" onclick="showPage('adatPage')">
+            <img
+              src="gambar/adat Realtime.jpg"
+              alt="Budaya"
+              class="tips-image"
+            />
+            <div class="tips-content">
+              <div class="tips-title">Adat</div>
+              <div class="tips-tags">
+                <span class="tips-tag">Budaya</span>
+                <span class="tips-tag">Tradisi</span>
+              </div>
+              <div class="tips-desc">Hormati kebudayaan lokal.</div>
+            </div>
+          </div>
+          <div class="tips-item" onclick="goToKeselamatan()">
+            <img
+              src="gambar/Keselamatan Riletime.jpg"
+              alt="Keselamatan"
+              class="tips-image"
+            />
+            <div class="tips-content">
+              <div class="tips-title">Keselamatan</div>
+              <div class="tips-tags">
+                <span class="tips-tag">Keselamatan</span>
+                <span class="tips-tag">Ombak</span>
+              </div>
+              <div class="tips-desc">Hati-hati dengan ombak tinggi.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="main-card" id="sectionUlasan">
+          <h2 class="section-title">Ulasan Wisatawan</h2>
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">A</div>
+              <div class="review-info">
+                <div class="review-name">Anton</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+            </div>
+            <div class="review-text">Pantai yang sangat bersih dan indah!</div>
+          </div>
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">A</div>
+              <div class="review-info">
+                <div class="review-name">Anton</div>
+                <div class="review-stars">★★★★★</div>
+              </div>
+            </div>
+            <div class="review-text">Pantai yang sangat bersih dan indah!</div>
+          </div>
+        </div>
+
+        <button class="button" onclick="showMoreReviews()">
+          Lihat Ulasan Lainnya
+        </button>
+        <button class="button" onclick="shareExperience()">
+          Bagikan Pengalaman
+        </button>
+        <button class="button primary" onclick="showStatistics()">
+          Lihat Statistik Pengunjung
+        </button>
+      </div>
+
+      <!-- Adat Page -->
+      <div id="adatPage" class="page">
+        <button
+          class="back-button back-main"
+          onclick="showPage('mainPage')"
+        >
+          Kembali ke Dashboard
+        </button>
+
+        <div class="main-card">
+          <h1 class="page-title">Adat</h1>
+
+          <div class="article-card" onclick="showArticleDetail(1)">
+            <img
+              src="gambar/Adat 1.jpg"
+              alt="Pisungsung Jaladri"
+              class="article-image"
+            />
+            <h2 class="article-title">Pisungsung Jaladri</h2>
+            <p class="article-text">
+              Pisungsung Jaladri bukan hanya warisan budaya yang memperkaya
+              identitas Bantul, tapi juga refleksi dari masyarakat yang religius
+              dan berbudaya. Ia menekankan bahwa kelestarian adat istiadat
+              seperti ini bergantung pada komitmen dan kesadaran kolektif
+              masyarakat.
+            </p>
+          </div>
+
+          <div class="article-card" onclick="showArticleDetail(2)">
+            <img
+              src="gambar/Adat 2.jpg"
+              alt="Cepuri Parangkusumo"
+              class="article-image"
+            />
+            <h2 class="article-title">Cepuri Parangkusumo</h2>
+            <p class="article-text">
+              Ada suatu tempat bernama komplek Cepuri di Pantai Parangkusumo,
+              yang diyakini sebagai tempat pertemuan Panembahan Senopati dan Nyi
+              Roro Kidul. Panembahan Senopati adalah pendiri Kerajaan Mataram.
+            </p>
+          </div>
+
+          <div class="article-card" onclick="showArticleDetail(3)">
+            <img
+              src="gambar/adat 3.webp"
+              alt="Upacara Labuhan Hondodento"
+              class="article-image"
+            />
+            <h2 class="article-title">Upacara Labuhan Hondodento</h2>
+            <p class="article-text">
+              Labuhan Hondodento dilaksanakan tiap tanggal 15 Suro. Meski
+              labuhan ini hanya dikenal oleh masyarakat setempat dan keturunan
+              Hondodento, tetapi Labuhan Hondodento tetap ramai pengunjung
+              hingga polisi harus melakukan rekayasa lalu lintas.
+            </p>
+          </div>
+
+          <div class="article-card" onclick="showArticleDetail(4)">
+            <img
+              src="gambar/adat 4.jpg"
+              alt="Malam 1 Suro"
+              class="article-image"
+            />
+            <h2 class="article-title">Malam 1 Suro</h2>
+            <p class="article-text">
+              Pantai Parangtritis merupakan salah satu pusat kegiatan peringatan
+              malam 1 Suro selain Keraton Yogyakarta dan Pantai Parangkusumo.
+              Jalan dari Kota Yogyakarta menuju Parangtritis sudah bisa
+              dipastikan macet total akibat banyaknya pengunjung.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keselamatan Page -->
+      <div id="keselamatanPage" class="page">
+        <div class="back-button" onclick="showPage('mainPage')"></div>
+        <div class="main-card">
+          <h2 class="section-title">Tips Keselamatan</h2>
+          <img
+            src="gambar/Keselamatan Riletime.jpg"
+            alt="Keselamatan"
+            class="beach-image"
+          />
+          <div class="detail-content">
+            <div class="warning-box">
+              <strong>🚨 Peringatan:</strong> Pantai Parangtritis memiliki arus
+              laut sangat kuat dan ombak tinggi!
+            </div>
+
+            <h4>🌊 Keselamatan di Air</h4>
+            <ul>
+              <li>
+                <strong>Waspadai Ombak Tinggi:</strong> Ombak bisa mencapai 2-3
+                meter
+              </li>
+              <li>
+                <strong>Perhatikan Arus Laut:</strong> Jika terseret, berenang
+                sejajar pantai
+              </li>
+              <li>
+                <strong>Gunakan Pelampung:</strong> Wajib jika tidak mahir
+                berenang
+              </li>
+              <li>
+                <strong>Area Aman:</strong> Berenang di zona yang diawasi
+                penjaga
+              </li>
+              <li>
+                <strong>Jangan Sendirian:</strong> Selalu berenang bersama
+              </li>
+            </ul>
+
+            <h4>👶 Keselamatan Anak</h4>
+            <ul>
+              <li>Awasi anak setiap saat, jangan ditinggal</li>
+              <li>Jaga jarak aman dari jangkauan ombak</li>
+              <li>Gunakan pelampung khusus anak</li>
+            </ul>
+
+            <h4>☀️ Keselamatan Umum</h4>
+            <ul>
+              <li>
+                <strong>Lindungi dari Matahari:</strong> Gunakan tabir surya dan
+                topi
+              </li>
+              <li><strong>Hidrasi:</strong> Bawa air minum cukup</li>
+              <li>
+                <strong>Waktu Berbahaya:</strong> Hindari berenang saat cuaca
+                buruk
+              </li>
+              <li>
+                <strong>Barang Berharga:</strong> Jangan tinggalkan tanpa
+                pengawasan
+              </li>
+            </ul>
+
+            <div class="warning-box">
+              <strong>📞 Kontak Darurat:</strong><br />
+              SAR: 115 | Ambulans: 118 | Polisi: 110
+            </div>
+          </div>
+          <button class="button primary" onclick="showPage('mainPage')">
+            Kembali
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showPage(pageId) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById(pageId).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      const sidebar = document.getElementById("sidebar");
+      const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+      function toggleMenu() {
+        const isOpen = sidebar.classList.toggle("open");
+        sidebarOverlay.classList.toggle("show", isOpen);
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("open");
+        sidebarOverlay.classList.remove("show");
+      }
+
+      function scrollToSection(sectionId) {
+        showPage("mainPage");
+        const el = document.getElementById(sectionId);
+        if (el) {
+          setTimeout(() => {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 50);
+        }
+        closeSidebar();
+      }
+
+      function goHome() {
+        window.location.href = "../../../index.html";
+      }
+
+      function goBack() {
+        alert("⬅️ Kembali ke halaman sebelumnya");
+      }
+
+      function showMoreReviews() {
+        window.location.href = "ulasan.html";
+      }
+
+      function shareExperience() {
+        window.location.href = "../../login/loginRealtime.html";
+      }
+
+      function showStatistics() {
+        window.location.href = "statistik.html";
+      }
+
+      function goToKeselamatan() {
+        window.location.href = "keselamatan.html";
+      }
+
+      function showArticleDetail(articleId) {
+        const articles = {
+          1: {
+            title: "Pisungsung Jaladri",
+            content:
+              "🌊 Pisungsung Jaladri\n\n" +
+              "Pisungsung Jaladri bukan hanya warisan budaya yang memperkaya identitas Bantul, tapi juga refleksi dari masyarakat yang religius dan berbudaya.\n\n" +
+              "📿 Makna:\n" +
+              "Ia menekankan bahwa kelestarian adat istiadat seperti ini bergantung pada komitmen dan kesadaran kolektif masyarakat.\n\n" +
+              "🎯 Tujuan:\n" +
+              "• Melestarikan warisan budaya\n" +
+              "• Menghindari korban jiwa\n" +
+              "• Penghormatan kepada Nyi Roro Kidul\n" +
+              "• Menjaga keseimbangan alam\n\n" +
+              "📅 Pelaksanaan:\n" +
+              "Upacara dilaksanakan secara rutin dengan melibatkan seluruh elemen masyarakat dan tokoh adat.\n\n" +
+              "🙏 Nilai Spiritual:\n" +
+              "Tradisi ini mengajarkan tentang keharmonisan antara manusia, alam, dan kekuatan spiritual yang menjaga pantai selatan.",
+          },
+          2: {
+            title: "Cepuri Parangkusumo",
+            content:
+              "🏛️ Cepuri Parangkusumo\n\n" +
+              "Ada suatu tempat bernama komplek Cepuri di Pantai Parangkusumo, yang diyakini sebagai tempat pertemuan Panembahan Senopati dan Nyi Roro Kidul.\n\n" +
+              "👑 Sejarah:\n" +
+              "Panembahan Senopati adalah pendiri Kerajaan Mataram yang konon bertemu dengan Nyi Roro Kidul di lokasi ini untuk mendapatkan legitimasi spiritual dalam mendirikan kerajaan.\n\n" +
+              "🕌 Tempat Suci:\n" +
+              "Komplek Cepuri dianggap sebagai tempat sakral dan sering dikunjungi untuk berziarah, meditasi, dan ritual spiritual.\n\n" +
+              "📿 Tradisi:\n" +
+              "Hingga kini, banyak peziarah yang datang untuk:\n" +
+              "• Memohon berkah\n" +
+              "• Meditasi spiritual\n" +
+              "• Mencari ketenangan batin\n" +
+              "• Menghormati leluhur\n\n" +
+              "⚠️ Etika Berkunjung:\n" +
+              "• Berpakaian sopan\n" +
+              "• Menjaga kesucian tempat\n" +
+              "• Tidak berbuat gaduh\n" +
+              "• Mengikuti aturan yang berlaku",
+          },
+          3: {
+            title: "Upacara Labuhan Hondodento",
+            content:
+              "🎊 Upacara Labuhan Hondodento\n\n" +
+              "Labuhan Hondodento dilaksanakan tiap tanggal 15 Suro.\n\n" +
+              "📅 Waktu: 15 Suro (Kalender Jawa)\n" +
+              "📍 Lokasi: Pantai Parangtritis\n" +
+              "👥 Peserta: Keturunan Hondodento & Masyarakat\n\n" +
+              "🎯 Tujuan:\n" +
+              "• Melestarikan tradisi leluhur\n" +
+              "• Memohon keselamatan\n" +
+              "• Syukuran hasil bumi dan laut\n" +
+              "• Menghormati penguasa laut selatan\n\n" +
+              "📦 Sesaji yang Dilabuhkan:\n" +
+              "• Hasil bumi\n" +
+              "• Kembang setaman\n" +
+              "• Makanan tradisional\n" +
+              "• Pakaian adat\n\n" +
+              "⚠️ Catatan:\n" +
+              "Meski labuhan ini hanya dikenal oleh masyarakat setempat dan keturunan Hondodento, tetapi Labuhan Hondodento tetap ramai pengunjung hingga polisi harus melakukan rekayasa lalu lintas.\n\n" +
+              "🚗 Tips Berkunjung:\n" +
+              "• Datang lebih awal\n" +
+              "• Gunakan transportasi umum\n" +
+              "• Parkir di lokasi yang ditentukan\n" +
+              "• Ikuti arahan petugas\n\n" +
+              "🙏 Makna Spiritual:\n" +
+              "Upacara ini melambangkan rasa syukur dan hormat kepada alam serta kekuatan spiritual yang menjaga kehidupan masyarakat pesisir.",
+          },
+          4: {
+            title: "Malam 1 Suro",
+            content:
+              "🌙 Malam 1 Suro\n\n" +
+              "Pantai Parangtritis merupakan salah satu pusat kegiatan peringatan malam 1 Suro selain Keraton Yogyakarta dan Pantai Parangkusumo.\n\n" +
+              "📅 Waktu: 1 Suro (Tahun Baru Jawa)\n" +
+              "📍 Lokasi: Pantai Parangtritis\n" +
+              "⏰ Puncak Acara: Tengah malam\n\n" +
+              "🎭 Kegiatan:\n" +
+              "• Upacara adat labuhan\n" +
+              "• Doa bersama\n" +
+              "• Meditasi dan tapa\n" +
+              "• Ritual spiritual\n" +
+              "• Pertunjukan kesenian\n" +
+              "• Pasar malam tradisional\n\n" +
+              "⚠️ Peringatan:\n" +
+              "Jalan dari Kota Yogyakarta menuju Parangtritis sudah bisa dipastikan macet total akibat banyaknya pengunjung.\n\n" +
+              "💡 Tips Berkunjung:\n" +
+              "• Berangkat sangat pagi (pukul 16.00)\n" +
+              "• Gunakan sepeda motor jika memungkinkan\n" +
+              "• Bawa perbekalan cukup (makanan & minuman)\n" +
+              "• Siapkan baju hangat\n" +
+              "• Bawa senter atau lampu\n" +
+              "• Patuhi protokol acara\n" +
+              "• Jaga ketertiban dan kebersihan\n\n" +
+              "🙏 Makna:\n" +
+              "Malam 1 Suro adalah momen:\n" +
+              "• Refleksi diri\n" +
+              "• Introspeksi tahun yang telah berlalu\n" +
+              "• Permohonan berkah tahun baru\n" +
+              "• Pemurnian spiritual\n" +
+              "• Penguatan ikatan dengan tradisi\n\n" +
+              "🌊 Ritual Khusus:\n" +
+              "Banyak yang melakukan ritual khusus seperti puasa, meditasi di tepi pantai, dan menyaksikan matahari terbit sebagai simbol awal yang baru.\n\n" +
+              "🎊 Kemeriahan:\n" +
+              "Meski bernuansa spiritual, acara ini juga diramaikan oleh pedagang kuliner khas, kesenian tradisional, dan suasana kebersamaan masyarakat.",
+          },
+        };
+
+        const article = articles[articleId];
+        if (article) {
+          const card = event.currentTarget;
+          card.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            card.style.transform = "translateY(-5px)";
+            alert(article.content);
+          }, 150);
+        }
+      }
+
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("fade-in");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".article-card").forEach((card) => {
+        observer.observe(card);
+      });
+
+      window.addEventListener("load", function () {
+        const cards = document.querySelectorAll(".article-card");
+        cards.forEach((card, index) => {
+          setTimeout(() => {
+            card.style.animation = "slideUp 0.6s ease-out";
+            card.style.opacity = "1";
+          }, index * 150);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>ParangVista – Jelajah Konten Budaya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #FFEDBC;
+      --cream-soft: #FFF5D7;
+      --header: #146D6F;
+      --ink: #222;
+      --muted: #7A7A7A;
+      --card: #FFFFFF;
+      --border: #E2DAC5;
+      --shadow-soft: 0 12px 30px rgba(0,0,0,0.14);
+      --success: #2E9C6A;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #FFEFD0 0%, var(--cream) 45%, var(--cream-soft) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 70px;
+      position: relative;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--header);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 26px rgba(0,0,0,0.28);
+      border-radius: 20px;
+      width: 387px;
+      height: 61px;
+      flex-shrink: 0;
+      margin: 0 auto;
+      margin-top: 10px;
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .menu-btn {
+      border: none;
+      background: transparent;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .menu-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-lines span {
+      display: block;
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      padding: 14px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* VIEW SWITCHER */
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .view.active {
+      display: flex;
+    }
+
+    /* BUTTON KEMBALI KE HALAMAN UTAMA */
+    .back-home-wrapper {
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--header);
+      font-size: 12px;
+      color: #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, opacity 0.12s ease;
+    }
+
+    .back-home-btn span.icon {
+      font-size: 15px;
+    }
+
+    .back-home-btn:active {
+      transform: scale(0.96) translateY(1px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      background: #0F5057;
+      opacity: 0.95;
+    }
+
+    /* WELCOME CARD */
+    .welcome-card {
+      background: rgba(255,255,255,0.96);
+      border-radius: 20px;
+      padding: 14px 15px 12px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+    }
+
+    .welcome-text {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .welcome-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--header);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .welcome-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .welcome-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .welcome-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 20% 20%, #FFEDBC, #0C6C88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 24px;
+    }
+
+    /* SEARCH */
+    .search-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .search-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .search-box {
+      background: rgba(255,255,255,0.9);
+      border-radius: 999px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.06);
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+
+    .search-icon {
+      font-size: 16px;
+      color: #B5B5B5;
+    }
+
+    .search-input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .search-input::placeholder {
+      color: #B5B5B5;
+    }
+
+    /* FILTER TABS */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 4px;
+    }
+
+    .tabs::-webkit-scrollbar {
+      height: 0;
+    }
+
+    .tab-pill {
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      border: 1px solid var(--border);
+      background: #FFF7E0;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-pill.active {
+      background: var(--header);
+      color: #FFEDBC;
+      border-color: rgba(0,0,0,0.1);
+      font-weight: 500;
+    }
+
+    /* SECTION TITLE */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* VIDEO LIST */
+    .video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 8px;
+    }
+
+    .video-card {
+      background: rgba(255,255,255,0.97);
+      border-radius: 20px;
+      padding: 10px 10px 9px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+      border: 1px solid rgba(255,255,255,0.8);
+      display: flex;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .thumb-wrapper {
+      width: 106px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(140deg,#EDF1F6,#DDE2EA);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .thumb-inner {
+      height: 100%;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-play-ring {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 3px solid #C4CAD4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #C4CAD4;
+      font-size: 23px;
+      background: rgba(255,255,255,0.9);
+    }
+
+    .thumb-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.55);
+      color: #fff;
+    }
+
+    .thumb-time {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+    }
+
+    .video-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .video-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .video-location {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .video-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .video-meta-row span + span::before {
+      content: "•";
+      margin: 0 4px;
+    }
+
+    .creator-chip {
+      font-size: 10px;
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: #FFF6DF;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .creator-avatar-sm {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFEDBC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--header);
+    }
+
+    /* PROFIL PENGUNJUNG */
+    .profile-wrapper {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .profile-hero {
+      width: 100%;
+      border-radius: 22px;
+      padding: 18px 16px 16px;
+      background: linear-gradient(140deg, #FFEDBC 0%, #FFF5D7 40%, #FFFFFF 100%);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.85);
+    }
+
+    .profile-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(145deg,#146D6F,#0E4A4D);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFEDBC;
+      font-size: 34px;
+      margin-bottom: 8px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.24);
+    }
+
+    .profile-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .profile-username {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .profile-tagline {
+      font-size: 12px;
+      color: var(--ink);
+      max-width: 260px;
+    }
+
+    .profile-chip-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .profile-chip {
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      background: rgba(20,109,111,0.08);
+      color: var(--header);
+      border: 1px solid rgba(20,109,111,0.2);
+    }
+
+    .biodata-card {
+      width: 100%;
+      border-radius: 18px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+      border: 1px solid rgba(255,255,255,0.9);
+      font-size: 12px;
+    }
+
+    .biodata-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .biodata-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px dashed rgba(0,0,0,0.06);
+    }
+
+    .biodata-row:last-child {
+      border-bottom: none;
+    }
+
+    .biodata-label {
+      font-size: 11px;
+      color: var(--muted);
+      min-width: 90px;
+    }
+
+    .biodata-value {
+      font-size: 12px;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 8px 24px 12px;
+      z-index: 25;
+    }
+
+    .bottom-shell {
+      height: 56px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 -8px 22px rgba(0,0,0,0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 32px;
+    }
+
+    .bottom-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      color: #0F5057;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .bottom-item span.icon {
+      font-size: 20px;
+    }
+
+    .bottom-item.active {
+      color: var(--header);
+      font-weight: 500;
+    }
+
+    /* DETAIL VIDEO MODAL */
+    .detail-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 45;
+      padding: 1rem;
+    }
+    .detail-overlay.active {
+      display: flex;
+    }
+
+    .detail-card {
+      width: 100%;
+      max-width: 430px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 14px 16px 16px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.45);
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .detail-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .detail-close {
+      border: none;
+      background: #FFF3DD;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.15s ease, transform 0.15s ease, color 0.15s ease;
+    }
+
+    .detail-close.pressed {
+      background: var(--success);
+      color: #fff;
+      transform: scale(0.9);
+    }
+
+    .detail-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .detail-video {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      margin-bottom: 8px;
+      aspect-ratio: 16 / 9;
+    }
+
+    .detail-video iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .detail-video-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF5D7;
+      font-size: 12px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .detail-desc {
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .detail-link {
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .detail-link a {
+      color: var(--header);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .detail-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .detail-stat-pill {
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: #FFF5E0;
+      border: 1px solid #F0E0BF;
+    }
+
+    .detail-share-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .share-btn {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 4px 9px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    /* SIDEBAR */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      z-index: 50;
+    }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
+
+    .sidebar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 260px;
+      max-width: 80%;
+      background: var(--header);
+      color: #fff;
+      border-top-right-radius: 24px;
+      border-bottom-right-radius: 24px;
+      padding: 18px 18px 24px;
+      box-shadow: 6px 0 20px rgba(0,0,0,0.35);
+      transform: translateX(-100%);
+      transition: transform 0.25s ease-out;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sidebar-overlay.active .sidebar {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-sub {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .sidebar-close {
+      border: none;
+      background: rgba(0,0,0,0.12);
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .sidebar-menu {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .sidebar-item {
+      padding: 8px 10px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .sidebar-item span.icon {
+      font-size: 17px;
+    }
+
+    .sidebar-item.active {
+      background: rgba(255,237,188,0.18);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .sidebar-footer strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    /* POPUP KONFIRMASI KELUAR - NEW STYLE */
+    .exit-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 1.5rem;
+    }
+    
+    .exit-overlay.active {
+      display: flex;
+    }
+
+    .exit-card {
+      width: 100%;
+      max-width: 400px;
+      background: #f5f5f5;
+      border-radius: 12px;
+      padding: 2rem 1.8rem 1.5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+
+    .exit-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--header);
+    }
+
+    .exit-text {
+      font-size: 0.95rem;
+      color: #333;
+      line-height: 1.5;
+      margin-bottom: 1.8rem;
+    }
+
+    .exit-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+
+    .exit-btn {
+      border-radius: 8px;
+      padding: 0.7rem 2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid #ddd;
+      background: white;
+      cursor: pointer;
+      min-width: 90px;
+      transition: all 0.3s;
+    }
+
+    .exit-btn:hover {
+      background: #f8f8f8;
+      border-color: var(--header);
+      transform: translateY(-1px);
+    }
+
+    .exit-btn-ghost {
+      background: white;
+      border-color: #ddd;
+      color: var(--ink);
+    }
+
+    .exit-btn-primary {
+      background: var(--header);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .exit-btn-primary:hover {
+      background: #1a8b8d;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(20, 109, 111, 0.3);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 480px) {
+      .exit-card {
+        padding: 1.5rem 1.2rem;
+        max-width: 90%;
+      }
+      
+      .exit-title {
+        font-size: 1.1rem;
+      }
+      
+      .exit-text {
+        font-size: 0.88rem;
+      }
+      
+      .exit-actions {
+        gap: 0.8rem;
+      }
+      
+      .exit-btn {
+        flex: 1;
+        padding: 0.7rem 0.8rem;
+        font-size: 0.9rem;
+        min-width: auto;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .brand-name { font-size: 17px; }
+      .welcome-card { padding: 12px; }
+      .thumb-wrapper { width: 98px; }
+      .bottom-shell { padding: 0 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <button class="menu-btn" id="menuButton">
+          <div class="menu-lines">
+            <span></span><span></span><span></span>
+          </div>
+        </button>
+        <div class="brand-block">
+          <div class="brand-name">ParangVista</div>
+          <div class="brand-sub">Konten budaya & pesona Parangtritis</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- VIEW HOME -->
+      <section id="viewHome" class="view active">
+        <!-- tombol kembali ke halaman utama -->
+        <div class="back-home-wrapper">
+          <button class="back-home-btn" onclick="goToMain()">
+            <span class="icon">←</span>
+            <span>Kembali ke halaman utama</span>
+          </button>
+        </div>
+
+        <section class="welcome-card">
+          <div class="welcome-text">
+            <span>HALLO</span>
+            <div class="welcome-name">Selamat Datang Kembali 👋</div>
+            <div class="welcome-sub">
+              Tonton video budaya, mitos, dan ritual dari kreator lokal.
+            </div>
+          </div>
+          <div class="welcome-avatar">☼</div>
+        </section>
+
+        <section class="search-wrapper">
+          <div class="search-label">Cari video budaya</div>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              id="searchInput"
+              class="search-input"
+              type="text"
+              placeholder="Mitos Ratu Kidul, labuhan, kuliner..."
+            />
+          </div>
+        </section>
+
+        <section>
+          <div class="tabs" id="tabs">
+            <button class="tab-pill active" data-filter="all">Untukmu</button>
+            <button class="tab-pill" data-filter="popular">Terpopuler</button>
+            <button class="tab-pill" data-filter="new">Terbaru</button>
+          </div>
+        </section>
+
+        <section class="section-header">
+          <div>
+            <strong>Video Parangtritis</strong>
+            <div class="section-sub" id="videoSubtitle">
+              Rekomendasi dari kreator lokal.
+            </div>
+          </div>
+        </section>
+
+        <section class="video-list" id="videoList"></section>
+      </section>
+
+      <!-- VIEW PROFILE -->
+      <section id="viewProfile" class="view">
+        <div class="profile-wrapper">
+          <div class="profile-hero">
+            <div class="profile-avatar">👤</div>
+            <div class="profile-name">Pengunjung ParangVista</div>
+            <div class="profile-username">@guest_user</div>
+            <div class="profile-tagline">
+              Suka menikmati cerita, mitos, dan budaya Pantai Parangtritis dari layar ponsel.
+            </div>
+            <div class="profile-chip-row">
+              <span class="profile-chip">🌊 Pecinta pantai</span>
+              <span class="profile-chip">🧭 Eksplor budaya</span>
+              <span class="profile-chip">📺 Suka nonton santai</span>
+            </div>
+          </div>
+
+          <div class="biodata-card">
+            <div class="biodata-title">Biodata Pengunjung</div>
+            <div class="biodata-row">
+              <div class="biodata-label">Nama Lengkap</div>
+              <div class="biodata-value">Pengunjung ParangVista</div>
+            </div>
+            <div class="biodata-row">
+              <div class="biodata-label">Username</div>
+              <div class="biodata-value">@guest_user</div>
+            </div>
+            <div class="biodata-row">
+              <div class="biodata-label">Email</div>
+              <div class="biodata-value">guest@example.com</div>
+            </div>
+            <div class="biodata-row">
+              <div class="biodata-label">Domisili</div>
+              <div class="biodata-value">Yogyakarta / Sekitarnya</div>
+            </div>
+            <div class="biodata-row">
+              <div class="biodata-label">Minat Utama</div>
+              <div class="biodata-value">Budaya lokal & wisata pantai</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <div class="bottom-shell">
+        <button class="bottom-item active" data-nav="home">
+          <span class="icon">🏠</span>
+          <span>Beranda</span>
+        </button>
+        <button class="bottom-item" data-nav="explore">
+          <span class="icon">🧭</span>
+          <span>Jelajah</span>
+        </button>
+        <button class="bottom-item" data-nav="profile">
+          <span class="icon">👤</span>
+          <span>Profil</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- DETAIL VIDEO MODAL -->
+  <div class="detail-overlay" id="detailOverlay">
+    <div class="detail-card">
+      <div class="detail-header">
+        <div>
+          <div class="detail-title" id="detailTitle">Judul Video</div>
+          <div class="detail-meta" id="detailMeta">Lokasi · Durasi · Kreator</div>
+        </div>
+        <button class="detail-close" id="detailClose">✕</button>
+      </div>
+
+      <div class="detail-video" id="detailVideoWrapper">
+        <div class="detail-video-placeholder">
+          Video belum tersedia. Link belum diisi.
+        </div>
+      </div>
+
+      <div class="detail-desc" id="detailDesc">
+        Deskripsi singkat video akan muncul di sini.
+      </div>
+
+      <div class="detail-link">
+        <strong>Link video:</strong>
+        <a href="#" target="_blank" id="detailLinkAnchor">Buka video</a>
+      </div>
+
+      <div class="detail-stats">
+        <div class="detail-stat-pill" id="detailViews">0 penonton</div>
+        <div class="detail-stat-pill" id="detailLikes">0 suka</div>
+        <div class="detail-stat-pill" id="detailComments">0 komentar</div>
+        <div class="detail-stat-pill" id="detailShares">0 share</div>
+      </div>
+
+      <div class="detail-share-row">
+        <span>Bagikan tautan video ini ke media sosial.</span>
+        <button class="share-btn" id="btnCopyLink">Salin Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar-overlay" id="sidebarOverlay">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title-block">
+          <div class="sidebar-title">ParangVista</div>
+          <div class="sidebar-sub">Menu Jelajah Konten</div>
+        </div>
+        <button class="sidebar-close" id="sidebarClose">✕</button>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="sidebar-item active" data-nav="home">
+          <span class="icon">🏠</span>
+          <span>Beranda</span>
+        </div>
+        <div class="sidebar-item" data-nav="explore">
+          <span class="icon">🧭</span>
+          <span>Jelajah Video</span>
+        </div>
+        <div class="sidebar-item" data-nav="profile">
+          <span class="icon">👤</span>
+          <span>Profil</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <strong>ParangVista</strong>
+        Jelajahi kisah, mitos, dan budaya pantai Parangtritis.
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP KONFIRMASI KELUAR -->
+  <div class="exit-overlay" id="exitOverlay">
+    <div class="exit-card">
+      <div class="exit-title">Keluar dari halaman konten?</div>
+      <div class="exit-text">
+        Apakah yakin anda akan keluar? Jika yakin, anda akan perlu login kembali untuk mengakses halaman ini.
+      </div>
+      <div class="exit-actions">
+        <button class="exit-btn exit-btn-ghost" id="exitCancel">Batal</button>
+        <button class="exit-btn exit-btn-primary" id="exitConfirm">Yakin</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- DATA DUMMY VIDEO ---
+    const videos = [
+      {
+        title: "Mitos Ratu Kidul & Etika Berkunjung ke Pantai Parangtritis",
+        category: "Mitos & Legenda",
+        location: "Parangtritis, Yogyakarta",
+        creator: "Isnaini",
+        duration: "07:21",
+        views: 4580,
+        likes: 820,
+        comments: 120,
+        shares: 42,
+        tag: "Budaya Jawa",
+        type: "popular",
+        url: "https://youtu.be/1fa5jxdQaYo?si=7HxqhBp4CcXIgIp5",
+        desc: "Penjelasan singkat mitos Ratu Kidul dan etika berkunjung ke Pantai Parangtritis."
+      },
+      {
+        title: "Prosesi Labuhan di Parangkusumo: Ritual Penuh Syukur",
+        category: "Ritual Adat",
+        location: "Parangkusumo, Bantul",
+        creator: "Komunitas Budaya Waldini",
+        duration: "05:49",
+        views: 2930,
+        likes: 430,
+        comments: 75,
+        shares: 18,
+        tag: "Ritual Adat",
+        type: "popular",
+        url: "https://youtu.be/j0xqcHzjBXM?si=_eW_IX2kQOyOMgJf",
+        desc: "Cuplikan prosesi labuhan sebagai ungkapan syukur masyarakat Parangkusumo."
+      },
+      {
+        title: "Kuliner Tradisional Setelah Sunset di Parangtritis",
+        category: "Kuliner",
+        location: "Sekitar Pantai Parangtritis",
+        creator: "Rani Traveler",
+        duration: "09:03",
+        views: 1670,
+        likes: 210,
+        comments: 32,
+        shares: 5,
+        tag: "Kuliner Lokal",
+        type: "new",
+        url: "",
+        desc: "Review singkat kuliner tradisional yang bisa kamu temukan setelah menikmati sunset."
+      },
+      {
+        title: "Sejarah Singkat Pantai Parangtritis dari Masa ke Masa",
+        category: "Sejarah",
+        location: "Parangtritis, Yogyakarta",
+        creator: "Museum Lokal",
+        duration: "08:32",
+        views: 3510,
+        likes: 500,
+        comments: 90,
+        shares: 21,
+        tag: "Sejarah",
+        type: "new",
+        url: "",
+        desc: "Rangkuman sejarah perkembangan Pantai Parangtritis dan kaitannya dengan budaya lokal."
+      }
+    ];
+
+    const videoListEl = document.getElementById("videoList");
+    const searchInputEl = document.getElementById("searchInput");
+    const videoSubtitleEl = document.getElementById("videoSubtitle");
+    const tabsEl = document.getElementById("tabs");
+    const bottomItems = document.querySelectorAll(".bottom-item");
+
+    const viewHome = document.getElementById("viewHome");
+    const viewProfile = document.getElementById("viewProfile");
+
+    const detailOverlay = document.getElementById("detailOverlay");
+    const detailClose = document.getElementById("detailClose");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailMeta = document.getElementById("detailMeta");
+    const detailDesc = document.getElementById("detailDesc");
+    const detailLinkAnchor = document.getElementById("detailLinkAnchor");
+    const detailViews = document.getElementById("detailViews");
+    const detailLikes = document.getElementById("detailLikes");
+    const detailComments = document.getElementById("detailComments");
+    const detailShares = document.getElementById("detailShares");
+    const btnCopyLink = document.getElementById("btnCopyLink");
+    const detailVideoWrapper = document.getElementById("detailVideoWrapper");
+    let currentDetailIndex = -1;
+
+    const menuButton = document.getElementById("menuButton");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+    const sidebarClose = document.getElementById("sidebarClose");
+    const sidebarNavItems = document.querySelectorAll(".sidebar-item[data-nav]");
+
+    const exitOverlay = document.getElementById("exitOverlay");
+    const exitCancel = document.getElementById("exitCancel");
+    const exitConfirm = document.getElementById("exitConfirm");
+
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    function formatNumber(num) {
+      return num.toLocaleString("id-ID");
+    }
+
+    function getInitial(name) {
+      return name.trim().charAt(0).toUpperCase();
+    }
+
+    function filteredVideos() {
+      return videos.filter(v => {
+        const matchTab = activeFilter === "all" ? true : v.type === activeFilter;
+        const q = searchQuery.toLowerCase();
+        const matchSearch =
+          !q ||
+          v.title.toLowerCase().includes(q) ||
+          v.category.toLowerCase().includes(q) ||
+          v.creator.toLowerCase().includes(q);
+        return matchTab && matchSearch;
+      });
+    }
+
+    function renderVideos() {
+      const list = filteredVideos();
+      videoListEl.innerHTML = "";
+
+      if (!list.length) {
+        videoSubtitleEl.textContent = "Tidak ada video yang cocok dengan filter/pencarian.";
+      } else if (searchQuery) {
+        videoSubtitleEl.textContent = `Hasil untuk "${searchQuery}" – ${list.length} video.`;
+      } else if (activeFilter === "popular") {
+        videoSubtitleEl.textContent = "Video dengan penayangan dan interaksi tertinggi.";
+      } else if (activeFilter === "new") {
+        videoSubtitleEl.textContent = "Video terbaru yang baru saja diunggah.";
+      } else {
+        videoSubtitleEl.textContent = "Rekomendasi dari kreator lokal.";
+      }
+
+      list.forEach((v, index) => {
+        const card = document.createElement("article");
+        card.className = "video-card";
+        card.dataset.index = index;
+        card.innerHTML = `
+          <div class="thumb-wrapper">
+            <div class="thumb-inner">
+              <div class="thumb-play-ring">▶</div>
+            </div>
+            <div class="thumb-badge">${v.tag || v.category}</div>
+            <div class="thumb-time">${v.duration}</div>
+          </div>
+          <div class="video-info">
+            <div class="video-title">${v.title}</div>
+            <div class="video-location">${v.location}</div>
+            <div class="video-meta-row">
+              <div>
+                <span>${formatNumber(v.views)} views</span>
+                <span>${formatNumber(v.likes)} likes</span>
+              </div>
+            </div>
+            <div class="creator-chip">
+              <span class="creator-avatar-sm">${getInitial(v.creator)}</span>
+              ${v.creator}
+            </div>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          openDetail(index);
+        });
+        videoListEl.appendChild(card);
+      });
+    }
+
+    function getYoutubeEmbedUrl(url) {
+      if (!url) return "";
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes("youtu.be")) {
+          const id = u.pathname.slice(1);
+          return id ? `https://youtu.be/1fa5jxdQaYo?si=7HxqhBp4CcXIgIp5` : "";
+        }
+        if (u.hostname.includes("youtube.com")) {
+          const id = u.searchParams.get("v");
+          if (id) return `https://youtu.be/j0xqcHzjBXM?si=_eW_IX2kQOyOMgJf`;
+        }
+        return "";
+      } catch {
+        return "";
+      }
+    }
+
+    function openDetail(index) {
+      currentDetailIndex = index;
+      const v = videos[index];
+
+      detailTitle.textContent = v.title;
+      detailMeta.textContent = `${v.location || "-"} · ${v.duration || "00:00"} · ${v.creator || ""}`;
+      detailDesc.textContent = v.desc || "-";
+      detailLinkAnchor.href = v.url || "#";
+      detailLinkAnchor.textContent = v.url || "Belum ada link video";
+
+      const embedUrl = getYoutubeEmbedUrl(v.url || "");
+      if (embedUrl) {
+        detailVideoWrapper.innerHTML =
+          `<iframe src="${embedUrl}" title="YouTube video player" allowfullscreen></iframe>`;
+      } else {
+        detailVideoWrapper.innerHTML =
+          `<div class="detail-video-placeholder">
+            Video belum bisa ditampilkan. Pastikan link berformat YouTube (watch?v=... atau youtu.be/...).
+          </div>`;
+      }
+
+      detailViews.textContent = `${formatNumber(v.views || 0)} penonton`;
+      detailLikes.textContent = `${formatNumber(v.likes || 0)} suka`;
+      detailComments.textContent = `${formatNumber(v.comments || 0)} komentar`;
+      detailShares.textContent = `${formatNumber(v.shares || 0)} share`;
+
+      detailOverlay.classList.add("active");
+    }
+
+    function closeDetail() {
+      detailOverlay.classList.remove("active");
+      currentDetailIndex = -1;
+    }
+
+    // DETAIL CLOSE
+    detailClose.addEventListener("mousedown", () => {
+      detailClose.classList.add("pressed");
+    });
+    detailClose.addEventListener("mouseup", () => {
+      detailClose.classList.remove("pressed");
+    });
+    detailClose.addEventListener("mouseleave", () => {
+      detailClose.classList.remove("pressed");
+    });
+    detailClose.addEventListener("click", () => {
+      closeDetail();
+    });
+
+    detailOverlay.addEventListener("click", e => {
+      if (e.target === detailOverlay) closeDetail();
+    });
+
+    // Salin link
+    btnCopyLink.addEventListener("click", () => {
+      if (currentDetailIndex < 0) return;
+      const url = videos[currentDetailIndex].url || "";
+      if (!url) {
+        alert("Link video belum diisi.");
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          alert("Link video disalin ke clipboard.");
+        }).catch(() => {
+          alert("Gagal menyalin link. Silakan salin manual.");
+        });
+      } else {
+        alert("Silakan salin link secara manual.");
+      }
+    });
+
+    // VIEW SWITCH
+    function showView(name) {
+      if (name === "profile") {
+        viewHome.classList.remove("active");
+        viewProfile.classList.add("active");
+      } else {
+        viewProfile.classList.remove("active");
+        viewHome.classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Button kembali ke halaman utama -> buka popup konfirmasi
+    function goToMain() {
+      exitOverlay.classList.add("active");
+    }
+    window.goToMain = goToMain;
+
+    // Aksi popup keluar
+    exitCancel.addEventListener("click", () => {
+      exitOverlay.classList.remove("active");
+    });
+
+    exitOverlay.addEventListener("click", e => {
+      if (e.target === exitOverlay) {
+        exitOverlay.classList.remove("active");
+      }
+    });
+
+    exitConfirm.addEventListener("click", () => {
+      exitOverlay.classList.remove("active");
+      window.location.href = "../../index.html";
+    });
+
+    // Search
+    searchInputEl.addEventListener("input", e => {
+      searchQuery = e.target.value || "";
+      renderVideos();
+    });
+
+    // Tabs filter
+    tabsEl.addEventListener("click", e => {
+      const btn = e.target.closest(".tab-pill");
+      if (!btn) return;
+      document.querySelectorAll(".tab-pill").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      renderVideos();
+    });
+
+    // Bottom nav
+    bottomItems.forEach(item => {
+      item.addEventListener("click", () => {
+        bottomItems.forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+        const target = item.dataset.nav;
+        if (target === "home") {
+          showView("home");
+        } else if (target === "explore") {
+          showView("home");
+          document.getElementById("videoList").scrollIntoView({ behavior: "smooth" });
+        } else if (target === "profile") {
+          showView("profile");
+        }
+      });
+    });
+
+    // SIDEBAR
+    menuButton.addEventListener("click", () => {
+      sidebarOverlay.classList.add("active");
+    });
+    
+    sidebarClose.addEventListener("click", () => {
+      sidebarOverlay.classList.remove("active");
+    });
+    
+    sidebarOverlay.addEventListener("click", e => {
+      if (e.target === sidebarOverlay) sidebarOverlay.classList.remove("active");
+    });
+
+    sidebarNavItems.forEach(item => {
+      item.addEventListener("click", () => {
+        const nav = item.dataset.nav;
+        sidebarNavItems.forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+
+        bottomItems.forEach(b => {
+          if (b.dataset.nav === nav) {
+            bottomItems.forEach(bb => bb.classList.remove("active"));
+            b.classList.add("active");
+          }
+        });
+
+        if (nav === "home") {
+          showView("home");
+        } else if (nav === "explore") {
+          showView("home");
+          document.getElementById("videoList").scrollIntoView({ behavior: "smooth" });
+        } else if (nav === "profile") {
+          showView("profile");
+        }
+
+        sidebarOverlay.classList.remove("active");
+      });
+    });
+
+    // Init
+    renderVideos();
+  </script>
+</body>
+</html>

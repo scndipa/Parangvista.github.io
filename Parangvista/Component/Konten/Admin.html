@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>ParangVista – Admin Konten</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #FFEDBC;
+      --cream-soft: #FFF5D7;
+      --header: #146D6F;
+      --ink: #222;
+      --muted: #7A7A7A;
+      --card: #FFFFFF;
+      --border: #E2DAC5;
+      --shadow-soft: 0 12px 30px rgba(0,0,0,0.14);
+      --danger: #D94343;
+      --accent-dark: #1F2955;
+      --success: #2E9C6A;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #FFEFD0 0%, var(--cream) 45%, var(--cream-soft) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 80px;
+      position: relative;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--header);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 26px rgba(0,0,0,0.28);
+      border-radius: 20px;
+      width: 387px;
+      height: 61px;
+      flex-shrink: 0;
+      margin: 0 auto;
+      margin-top: 10px;
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+    }
+
+    .header-left {
+      font-family: "Inknut Antiqua", serif;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .menu-btn {
+      border: none;
+      background: transparent;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .menu-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-lines span {
+      display: block;
+      width: 22px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-family: "Inknut Antiqua", serif;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      padding: 10px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* BACK BUTTON */
+    .back-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--header);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+      margin-top: 4px;
+      margin-bottom: 6px;
+      width: fit-content;
+      align-self: flex-start;
+    }
+
+    .back-icon-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      background: rgba(0,0,0,0.06);
+    }
+
+    .back-chip.pressed {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+      opacity: 0.9;
+    }
+
+    /* VIEW SWITCHER */
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .view.active {
+      display: flex;
+    }
+
+    /* WELCOME CARD */
+    .welcome-card {
+      background: rgba(255,255,255,0.96);
+      border-radius: 20px;
+      padding: 14px 15px 12px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+    }
+
+    .welcome-text {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .welcome-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--header);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .welcome-name {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .welcome-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .welcome-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 20% 20%, #FFEDBC, #0C6C88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 24px;
+    }
+
+    /* SEARCH */
+    .search-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .search-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .search-box {
+      background: rgba(255,255,255,0.9);
+      border-radius: 999px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.06);
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+
+    .search-icon {
+      font-size: 16px;
+      color: #B5B5B5;
+    }
+
+    .search-input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .search-input::placeholder {
+      color: #B5B5B5;
+    }
+
+    /* FILTER TABS */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 4px;
+    }
+    .tabs::-webkit-scrollbar { height: 0; }
+
+    .tab-pill {
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      border: 1px solid var(--border);
+      background: #FFF7E0;
+      color: #8B8B8B;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-pill.active {
+      background: var(--header);
+      color: #FFEDBC;
+      border-color: rgba(0,0,0,0.1);
+      font-weight: 500;
+    }
+
+    /* SECTION TITLE */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* VIDEO LIST */
+    .video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 8px;
+    }
+
+    .video-list-btn {
+      width: 100%;
+      border: none;
+      background: rgba(255,255,255,0.97);
+      border-radius: 18px;
+      padding: 10px 12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      border: 1px solid rgba(255,255,255,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .video-list-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .list-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      background: linear-gradient(145deg,#EDF1F6,#DDE2EA);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .list-thumb-play {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid #C4CAD4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #C4CAD4;
+    }
+
+    .video-list-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .video-list-meta {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .video-list-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: 10px;
+    }
+
+    .badge-status {
+      font-size: 10px;
+      border-radius: 999px;
+      padding: 3px 7px;
+      display: inline-block;
+    }
+    .badge-status.published {
+      background: rgba(46,156,106,0.12);
+      color: #2E9C6A;
+    }
+    .badge-status.draft {
+      background: rgba(255,184,0,0.16);
+      color: #BB7A00;
+    }
+
+    .video-list-arrow {
+      font-size: 16px;
+      color: #B0B0B0;
+    }
+
+    /* PROFILE VIEW */
+    .profile-card {
+      background: rgba(255,255,255,0.97);
+      border-radius: 20px;
+      padding: 14px 15px 14px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255,255,255,0.8);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .profile-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(145deg,#FFEDBC,#146D6F);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+
+    .profile-info-main {
+      flex: 1;
+      font-size: 13px;
+    }
+
+    .profile-info-main h2 {
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    .profile-info-main .role {
+      font-size: 11px;
+      color: var(--header);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .profile-info-main .email {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .profile-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .profile-stat {
+      background: rgba(255,255,255,0.95);
+      border-radius: 16px;
+      padding: 8px 6px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+      border: 1px solid rgba(255,255,255,0.9);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .profile-stat .value {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .profile-stat .label {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .profile-footer-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* BOTTOM NAV + FAB */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 8px 24px 12px;
+      z-index: 25;
+    }
+
+    .bottom-shell {
+      position: relative;
+      height: 56px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 -8px 22px rgba(0,0,0,0.18);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 26px;
+    }
+
+    .bottom-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      color: #0F5057;
+      cursor: pointer;
+    }
+
+    .bottom-item span.icon {
+      font-size: 20px;
+    }
+
+    .bottom-item.active {
+      color: var(--header);
+      font-weight: 500;
+    }
+
+    .fab {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: var(--header);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.45);
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .fab:active {
+      transform: translateX(-50%) translateY(2px) scale(0.97);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+    }
+
+    /* SHEET FORM */
+    .sheet-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 40;
+    }
+
+    .sheet-overlay.active {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 480px;
+      background: #FFF8E8;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 12px 16px 16px;
+      box-shadow: 0 -12px 32px rgba(0,0,0,0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .sheet-header h2 {
+      font-size: 14px;
+    }
+
+    .sheet-header small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .sheet-badge {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(20,109,111,0.12);
+      color: var(--header);
+    }
+
+    .sheet-close {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .form-group label {
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      background: #FFFDF6;
+      transition: border 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .form-group input[type="file"] {
+      padding: 6px 5px;
+      background: #FFFDF6;
+      font-size: 11px;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--header);
+      box-shadow: 0 0 0 1px rgba(20,109,111,0.35);
+      background: #fff;
+    }
+
+    .sheet-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      border: 1px solid transparent;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--header);
+      color: #fff;
+      border-color: rgba(0,0,0,0.06);
+      box-shadow: 0 8px 22px rgba(20,109,111,0.5);
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      border-color: var(--border);
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .sheet-alert {
+      font-size: 11px;
+      border-radius: 999px;
+      padding: 5px 9px;
+      margin-top: 6px;
+      background: rgba(20,109,111,0.06);
+      color: var(--header);
+      display: none;
+    }
+
+    .sheet-alert.show {
+      display: block;
+    }
+
+    /* DETAIL VIDEO MODAL */
+    .detail-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 45;
+      padding: 1rem;
+    }
+    .detail-overlay.active {
+      display: flex;
+    }
+
+    .detail-card {
+      width: 100%;
+      max-width: 430px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 14px 16px 16px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.45);
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .detail-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .detail-close {
+      border: none;
+      background: #FFF3DD;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.15s ease, transform 0.15s ease, color 0.15s ease;
+    }
+
+    .detail-close.pressed {
+      background: var(--success);
+      color: #fff;
+      transform: scale(0.9);
+    }
+
+    .detail-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .detail-video {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      margin-bottom: 8px;
+      aspect-ratio: 16 / 9;
+    }
+
+    .detail-video iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .detail-video-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF5D7;
+      font-size: 12px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .detail-desc {
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .detail-link {
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .detail-link a {
+      color: var(--header);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .detail-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .detail-stat-pill {
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: #FFF5E0;
+      border: 1px solid #F0E0BF;
+    }
+
+    .detail-share-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .share-btn {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 4px 9px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .detail-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 11px;
+    }
+
+    .chip-action {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .chip-action.danger {
+      border-color: rgba(217,67,67,0.7);
+      color: var(--danger);
+      background: #FFF4F4;
+    }
+
+    /* SIDEBAR */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      z-index: 50;
+    }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
+
+    .sidebar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 260px;
+      max-width: 80%;
+      background: var(--header);
+      color: #fff;
+      border-top-right-radius: 24px;
+      border-bottom-right-radius: 24px;
+      padding: 18px 18px 24px;
+      box-shadow: 6px 0 20px rgba(0,0,0,0.35);
+      transform: translateX(-100%);
+      transition: transform 0.25s ease-out;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sidebar-overlay.active .sidebar {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-title {
+      font-size: 18px;
+      font-family: "Inknut Antiqua", serif;
+      font-weight: 600; 
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-sub {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .sidebar-close {
+      border: none;
+      background: rgba(0,0,0,0.12);
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .sidebar-menu {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .sidebar-item {
+      padding: 8px 10px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .sidebar-item span.icon {
+      font-size: 17px;
+    }
+
+    .sidebar-item.active {
+      background: rgba(255,237,188,0.18);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .sidebar-footer strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    /* POPUP KONFIRMASI - NEW STYLE */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 1.5rem;
+    }
+    
+    .popup-overlay.active {
+      display: flex;
+    }
+    
+    .popup-card {
+      width: 100%;
+      max-width: 400px;
+      background: #f5f5f5;
+      border-radius: 12px;
+      padding: 2rem 1.8rem 1.5rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+    
+    .popup-title {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--header);
+      font-size: 1.3rem;
+    }
+    
+    .popup-text {
+      font-size: 0.95rem;
+      color: #333;
+      line-height: 1.5;
+      margin-bottom: 1.8rem;
+    }
+    
+    .popup-buttons {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+    
+    .popup-btn {
+      border-radius: 8px;
+      padding: 0.7rem 2rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid #ddd;
+      background: white;
+      cursor: pointer;
+      min-width: 90px;
+      transition: all 0.3s;
+    }
+    
+    .popup-btn:hover {
+      background: #f8f8f8;
+      border-color: var(--header);
+      transform: translateY(-1px);
+    }
+    
+    .popup-btn-primary {
+      background: var(--header);
+      color: #fff;
+      border-color: transparent;
+    }
+    
+    .popup-btn-primary:hover {
+      background: #1a8b8d;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(20, 109, 111, 0.3);
+    }
+    
+    .popup-btn-danger {
+      background: #FFF4F4;
+      color: var(--danger);
+      border-color: rgba(217,67,67,0.7);
+    }
+    
+    .popup-btn-danger:hover {
+      background: var(--danger);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 480px) {
+      .popup-card {
+        padding: 1.5rem 1.2rem;
+        max-width: 90%;
+      }
+      
+      .popup-title {
+        font-size: 1.1rem;
+      }
+      
+      .popup-text {
+        font-size: 0.88rem;
+      }
+      
+      .popup-buttons {
+        gap: 0.8rem;
+      }
+      
+      .popup-btn {
+        flex: 1;
+        padding: 0.7rem 0.8rem;
+        font-size: 0.9rem;
+        min-width: auto;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .brand-name { font-size: 17px; }
+      .welcome-card { padding: 12px; }
+      .bottom-shell { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <button class="menu-btn" id="menuButton">
+          <div class="menu-lines">
+            <span></span><span></span><span></span>
+          </div>
+        </button>
+        <div class="brand-block">
+          <div class="brand-name">ParangVista</div>
+          <div class="brand-sub">Dashboard Admin Konten Budaya</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- BACK BUTTON -->
+      <button class="back-chip" id="backButton">
+        <span class="back-icon-circle">←</span>
+        <span>Kembali ke halaman utama</span>
+      </button>
+
+      <!-- DASHBOARD VIEW -->
+      <section id="viewDashboard" class="view active">
+        <section class="welcome-card">
+          <div class="welcome-text">
+            <span>ADMIN</span>
+            <div class="welcome-name">Halo, Isnaini 👋</div>
+            <div class="welcome-sub">
+              Kelola video yang tampil di halaman pengunjung ParangVista.
+            </div>
+          </div>
+          <div class="welcome-avatar">🎛</div>
+        </section>
+
+        <section class="search-wrapper">
+          <div class="search-label">Cari video di dashboard</div>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input id="searchInput" class="search-input" type="text" placeholder="Cari judul / kreator..." />
+          </div>
+        </section>
+
+        <section>
+          <div class="tabs" id="tabs">
+            <button class="tab-pill active" data-filter="all">Semua</button>
+            <button class="tab-pill" data-filter="published">Dipublikasikan</button>
+            <button class="tab-pill" data-filter="draft">Draft</button>
+          </div>
+        </section>
+
+        <section class="section-header">
+          <div>
+            <strong>Daftar Video Admin</strong>
+            <div class="section-sub" id="videoSubtitle">
+              Ketuk salah satu video untuk melihat detail & statistiknya.
+            </div>
+          </div>
+        </section>
+
+        <section class="video-list" id="videoList">
+          <!-- diisi JS -->
+        </section>
+      </section>
+
+      <!-- PROFILE VIEW -->
+      <section id="viewProfile" class="view">
+        <section class="welcome-card">
+          <div class="welcome-text">
+            <span>PROFIL</span>
+            <div class="welcome-name">Profil Admin</div>
+            <div class="welcome-sub">
+              Lihat ringkasan akun dan statistik performa konten.
+            </div>
+          </div>
+          <div class="welcome-avatar">👤</div>
+        </section>
+
+        <section class="profile-card">
+          <div class="profile-avatar">👤</div>
+          <div class="profile-info-main">
+            <h2>Isnaini</h2>
+            <div class="role">Admin Konten Budaya ParangVista</div>
+            <div class="email">isnaini@parangvista.id (dummy)</div>
+          </div>
+        </section>
+
+        <div class="profile-section-title">Statistik Konten</div>
+        <div class="profile-stats-grid">
+          <div class="profile-stat">
+            <div class="value" id="statVideos">0</div>
+            <div class="label">Total Video</div>
+          </div>
+          <div class="profile-stat">
+            <div class="value" id="statComments">0</div>
+            <div class="label">Total Komentar</div>
+          </div>
+          <div class="profile-stat">
+            <div class="value" id="statLikes">0</div>
+            <div class="label">Total Suka</div>
+          </div>
+        </div>
+
+        <p class="profile-footer-note">
+          Statistik di atas dihitung otomatis dari daftar video admin.
+          Setiap kali kamu menambah, menghapus, atau memperbarui video,
+          angka total video, komentar, dan suka akan ikut berubah.
+        </p>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAV + FAB -->
+    <nav class="bottom-nav">
+      <div class="bottom-shell">
+        <button class="bottom-item active" data-nav="dashboard">
+          <span class="icon">🏠</span>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="fab" id="fabAdd" title="Upload Video">+</button>
+
+        <button class="bottom-item" data-nav="profile">
+          <span class="icon">👤</span>
+          <span>Profil</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- SHEET UPLOAD VIDEO -->
+  <div class="sheet-overlay" id="sheetOverlay">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div>
+          <h2 id="sheetTitle">Upload Video</h2>
+          <small id="sheetSubtitle">Pilih file video lalu tambahkan deskripsi singkat.</small>
+        </div>
+        <button class="sheet-close" id="sheetClose">✕</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <span class="sheet-badge" id="sheetModeBadge">Mode: Tambah</span>
+        <span style="font-size:11px;color:var(--muted);">Judul boleh kosong, akan diambil dari nama file.</span>
+      </div>
+
+      <form id="videoForm">
+        <input type="hidden" id="editIndex" value="-1" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="file">File Video</label>
+            <input id="file" type="file" accept="video/*" required />
+            <span style="font-size:10px;color:var(--muted);">
+              (Simulasi frontend: file tidak benar-benar di-upload ke server)
+            </span>
+          </div>
+          <div class="form-group">
+            <label for="title">Judul Video (opsional)</label>
+            <input id="title" type="text" placeholder="Jika kosong, pakai nama file" />
+          </div>
+          <div class="form-group">
+            <label for="link">Link Video (URL)</label>
+            <input id="link" type="url" placeholder="https://youtu.be/1fa5jxdQaYo?si=7HxqhBp4CcXIgIp5" />
+          </div>
+          <div class="form-group">
+            <label for="desc">Deskripsi Singkat</label>
+            <textarea id="desc" placeholder="Tulis ringkasan isi video..." required></textarea>
+          </div>
+        </div>
+
+        <div id="sheetAlert" class="sheet-alert">
+          Video tersimpan di dashboard (dummy lokal).
+        </div>
+
+        <div class="sheet-footer">
+          <button type="button" class="btn btn-ghost" id="btnResetForm">Reset</button>
+          <button type="submit" class="btn btn-primary">
+            <span>📤</span><span id="sheetSubmitLabel">Upload</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DETAIL VIDEO MODAL -->
+  <div class="detail-overlay" id="detailOverlay">
+    <div class="detail-card">
+      <div class="detail-header">
+        <div>
+          <div class="detail-title" id="detailTitle">Judul Video</div>
+          <div class="detail-meta" id="detailMeta">Lokasi · Durasi</div>
+        </div>
+        <button class="detail-close" id="detailClose">✕</button>
+      </div>
+
+      <div class="detail-video" id="detailVideoWrapper">
+        <div class="detail-video-placeholder">
+          Video belum tersedia. Isi link YouTube pada form upload/edit.
+        </div>
+      </div>
+
+      <div class="detail-desc" id="detailDesc">
+        Deskripsi singkat video akan muncul di sini.
+      </div>
+
+      <div class="detail-link">
+        <strong>Link video:</strong>
+        <a href="#" target="_blank" id="detailLinkAnchor">Buka video</a>
+      </div>
+
+      <div class="detail-stats">
+        <div class="detail-stat-pill" id="detailViews">0 penonton</div>
+        <div class="detail-stat-pill" id="detailLikes">0 suka</div>
+        <div class="detail-stat-pill" id="detailComments">0 komentar</div>
+        <div class="detail-stat-pill" id="detailShares">0 share</div>
+      </div>
+
+      <div class="detail-share-row">
+        <span>Bagikan tautan video ini ke media sosial.</span>
+        <button class="share-btn" id="btnCopyLink">Salin Link</button>
+      </div>
+
+      <div class="detail-actions">
+        <button class="chip-action" id="btnToggleStatus">Publish</button>
+        <button class="chip-action" id="btnEditVideo">Edit</button>
+        <button class="chip-action danger" id="btnDeleteVideo">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar-overlay" id="sidebarOverlay">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title-block">
+          <div class="sidebar-title">ParangVista</div>
+          <div class="sidebar-sub">Menu Admin Konten Budaya</div>
+        </div>
+        <button class="sidebar-close" id="sidebarClose">✕</button>
+      </div>
+
+      <div class="sidebar-menu">
+        <div class="sidebar-item active" data-nav="dashboard">
+          <span class="icon">🏠</span>
+          <span>Dashboard</span>
+        </div>
+        <div class="sidebar-item" id="sidebarUpload">
+          <span class="icon">＋</span>
+          <span>Upload Video</span>
+        </div>
+        <div class="sidebar-item" data-nav="profile">
+          <span class="icon">👤</span>
+          <span>Profil Admin</span>
+        </div>
+        <div class="sidebar-item" id="sidebarHome">
+          <span class="icon">⬅</span>
+          <span>Kembali ke Halaman Utama</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <strong>ParangVista</strong>
+        Versi demo dashboard admin konten budaya.
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP INFO -->
+  <div class="popup-overlay" id="popupMessage">
+    <div class="popup-card">
+      <div class="popup-title">Informasi</div>
+      <div class="popup-text" id="popupMessageText">
+        Pesan akan muncul di sini.
+      </div>
+      <div class="popup-buttons">
+        <button class="popup-btn popup-btn-primary" id="popupMessageBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP KONFIRMASI HAPUS -->
+  <div class="popup-overlay" id="popupConfirm">
+    <div class="popup-card">
+      <div class="popup-title">Konfirmasi</div>
+      <div class="popup-text" id="popupConfirmText">
+        Apakah Anda yakin ingin menghapus video?
+      </div>
+      <div class="popup-buttons">
+        <button class="popup-btn" id="popupConfirmCancel">Batal</button>
+        <button class="popup-btn popup-btn-danger" id="popupConfirmOk">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP KONFIRMASI KELUAR -->
+  <div class="popup-overlay" id="popupExit">
+    <div class="popup-card">
+      <div class="popup-title">Keluar dari halaman konten?</div>
+      <div class="popup-text">
+        Apakah yakin anda akan keluar? Jika yakin, anda akan perlu login kembali untuk mengakses halaman ini.
+      </div>
+      <div class="popup-buttons">
+        <button class="popup-btn" id="popupExitCancel">Batal</button>
+        <button class="popup-btn popup-btn-primary" id="popupExitOk">Yakin</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const HOME_URL = "../../index.html";
+
+    const videos = [
+      {
+        title: "Mitos Ratu Kidul & Etika Berkunjung",
+        fileName: "mitos-ratu-kidul.mp4",
+        location: "Parangtritis, Yogyakarta",
+        creator: "Admin ParangVista",
+        duration: "07:21",
+        views: 4580,
+        likes: 820,
+        comments: 120,
+        shares: 42,
+        status: "published",
+        desc: "Penjelasan singkat mitos Ratu Kidul dan etika berkunjung ke pantai.",
+        url: "https://youtu.be/j0xqcHzjBXM?si=_eW_IX2kQOyOMgJf"
+      },
+      {
+        title: "Prosesi Labuhan di Parangkusumo",
+        fileName: "labuhan-parangkusumo.mp4",
+        location: "Parangkusumo, Bantul",
+        creator: "Admin ParangVista",
+        duration: "05:49",
+        views: 2930,
+        likes: 430,
+        comments: 75,
+        shares: 18,
+        status: "published",
+        desc: "Rangkuman singkat prosesi labuhan di Parangkusumo.",
+        url: "https://youtu.be/j0xqcHzjBXM?si=_eW_IX2kQOyOMgJf"
+      },
+      {
+        title: "Kuliner Tradisional Setelah Sunset",
+        fileName: "kuliner-parangtritis.mp4",
+        location: "Sekitar Pantai Parangtritis",
+        creator: "Admin ParangVista",
+        duration: "09:03",
+        views: 1670,
+        likes: 210,
+        comments: 32,
+        shares: 5,
+        status: "draft",
+        desc: "Preview kuliner lokal di sekitar pantai.",
+        url: ""
+      }
+    ];
+
+    // Elements
+    const videoListEl = document.getElementById("videoList");
+    const searchInputEl = document.getElementById("searchInput");
+    const videoSubtitleEl = document.getElementById("videoSubtitle");
+    const tabsEl = document.getElementById("tabs");
+    const viewDashboard = document.getElementById("viewDashboard");
+    const viewProfile = document.getElementById("viewProfile");
+    const bottomItems = document.querySelectorAll(".bottom-item");
+    const fabAdd = document.getElementById("fabAdd");
+    const backButton = document.getElementById("backButton");
+    const sheetOverlay = document.getElementById("sheetOverlay");
+    const sheetClose = document.getElementById("sheetClose");
+    const sheetTitle = document.getElementById("sheetTitle");
+    const sheetSubtitle = document.getElementById("sheetSubtitle");
+    const sheetModeBadge = document.getElementById("sheetModeBadge");
+    const sheetSubmitLabel = document.getElementById("sheetSubmitLabel");
+    const sheetAlert = document.getElementById("sheetAlert");
+    const form = document.getElementById("videoForm");
+    const editIndexEl = document.getElementById("editIndex");
+    const btnResetForm = document.getElementById("btnResetForm");
+    const fileInput = document.getElementById("file");
+    const titleInput = document.getElementById("title");
+    const descInput = document.getElementById("desc");
+    const linkInput = document.getElementById("link");
+    const statVideosEl = document.getElementById("statVideos");
+    const statCommentsEl = document.getElementById("statComments");
+    const statLikesEl = document.getElementById("statLikes");
+    const detailOverlay = document.getElementById("detailOverlay");
+    const detailClose = document.getElementById("detailClose");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailMeta = document.getElementById("detailMeta");
+    const detailDesc = document.getElementById("detailDesc");
+    const detailLinkAnchor = document.getElementById("detailLinkAnchor");
+    const detailViews = document.getElementById("detailViews");
+    const detailLikes = document.getElementById("detailLikes");
+    const detailComments = document.getElementById("detailComments");
+    const detailShares = document.getElementById("detailShares");
+    const btnCopyLink = document.getElementById("btnCopyLink");
+    const btnToggleStatus = document.getElementById("btnToggleStatus");
+    const btnEditVideo = document.getElementById("btnEditVideo");
+    const btnDeleteVideo = document.getElementById("btnDeleteVideo");
+    const detailVideoWrapper = document.getElementById("detailVideoWrapper");
+    const menuButton = document.getElementById("menuButton");
+    const sidebarOverlay = document.getElementById("sidebarOverlay");
+    const sidebarClose = document.getElementById("sidebarClose");
+    const sidebarHome = document.getElementById("sidebarHome");
+    const sidebarUpload = document.getElementById("sidebarUpload");
+    const sidebarNavItems = document.querySelectorAll(".sidebar-item[data-nav]");
+    const popupMessage = document.getElementById("popupMessage");
+    const popupMessageText = document.getElementById("popupMessageText");
+    const popupMessageBtn = document.getElementById("popupMessageBtn");
+    const popupConfirm = document.getElementById("popupConfirm");
+    const popupConfirmText = document.getElementById("popupConfirmText");
+    const popupConfirmCancel = document.getElementById("popupConfirmCancel");
+    const popupConfirmOk = document.getElementById("popupConfirmOk");
+    const popupExit = document.getElementById("popupExit");
+    const popupExitCancel = document.getElementById("popupExitCancel");
+    const popupExitOk = document.getElementById("popupExitOk");
+
+    let currentDetailIndex = -1;
+    let pendingDeleteIndex = -1;
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    // Utility Functions
+    function formatNumber(num) {
+      return num.toLocaleString("id-ID");
+    }
+
+    function updateProfileStats() {
+      const totalVideos = videos.length;
+      const totalComments = videos.reduce((s, v) => s + (v.comments || 0), 0);
+      const totalLikes = videos.reduce((s, v) => s + (v.likes || 0), 0);
+      statVideosEl.textContent = totalVideos;
+      statCommentsEl.textContent = totalComments;
+      statLikesEl.textContent = totalLikes;
+    }
+
+    function filteredVideos() {
+      return videos.filter(v => {
+        const statusMatch = activeFilter === "all" ? true : v.status === activeFilter;
+        const q = searchQuery.toLowerCase();
+        const searchMatch =
+          !q ||
+          v.title.toLowerCase().includes(q) ||
+          (v.fileName && v.fileName.toLowerCase().includes(q));
+        return statusMatch && searchMatch;
+      });
+    }
+
+    function renderVideos() {
+      const list = filteredVideos();
+      videoListEl.innerHTML = "";
+
+      if (!list.length) {
+        videoSubtitleEl.textContent = "Tidak ada video yang cocok dengan filter/pencarian.";
+      } else if (searchQuery) {
+        videoSubtitleEl.textContent = `Hasil untuk "${searchQuery}" – ${list.length} video.`;
+      } else if (activeFilter === "published") {
+        videoSubtitleEl.textContent = "Video yang sudah tampil di halaman pengunjung.";
+      } else if (activeFilter === "draft") {
+        videoSubtitleEl.textContent = "Video yang masih disimpan sebagai draft.";
+      } else {
+        videoSubtitleEl.textContent = "Ketuk salah satu video untuk melihat detail & statistiknya.";
+      }
+
+      list.forEach(v => {
+        const index = videos.indexOf(v);
+        const btn = document.createElement("button");
+        btn.className = "video-list-btn";
+        btn.dataset.index = index;
+        btn.innerHTML = `
+          <div class="video-list-left">
+            <div class="list-thumb">
+              <div class="list-thumb-play">▶</div>
+            </div>
+            <div>
+              <div class="video-list-title">${v.title}</div>
+              <div class="video-list-meta">${v.location || "-"} • ${formatNumber(v.views || 0)} penonton</div>
+            </div>
+          </div>
+          <div class="video-list-right">
+            <span class="badge-status ${v.status === "published" ? "published" : "draft"}">
+              ${v.status === "published" ? "Dipublikasikan" : "Draft"}
+            </span>
+            <span class="video-list-arrow">›</span>
+          </div>
+        `;
+        videoListEl.appendChild(btn);
+      });
+
+      updateProfileStats();
+    }
+
+    function showView(name) {
+      if (name === "profile") {
+        viewDashboard.classList.remove("active");
+        viewProfile.classList.add("active");
+      } else {
+        viewProfile.classList.remove("active");
+        viewDashboard.classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getYoutubeEmbedUrl(url) {
+      if (!url) return "";
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes("youtu.be")) {
+          const id = u.pathname.slice(1);
+          return id ? `https://youtu.be/1fa5jxdQaYo?si=7HxqhBp4CcXIgIp5` : "";
+        }
+        if (u.hostname.includes("youtube.com")) {
+          const id = u.searchParams.get("v");
+          if (id) return `https://youtu.be/1fa5jxdQaYo?si=7HxqhBp4CcXIgIp5`;
+        }
+        return "";
+      } catch {
+        return "";
+      }
+    }
+
+    function openDetail(index) {
+      currentDetailIndex = index;
+      const v = videos[index];
+      detailTitle.textContent = v.title;
+      detailMeta.textContent = `${v.location || "-"} · ${v.duration || "00:00"} · ${v.creator || ""}`;
+      detailDesc.textContent = v.desc || "-";
+      detailLinkAnchor.href = v.url || "#";
+      detailLinkAnchor.textContent = v.url || "Belum ada link video";
+
+      const embedUrl = getYoutubeEmbedUrl(v.url || "");
+      if (embedUrl) {
+        detailVideoWrapper.innerHTML =
+          `<iframe src="${embedUrl}" title="YouTube video player" allowfullscreen></iframe>`;
+      } else {
+        detailVideoWrapper.innerHTML =
+          `<div class="detail-video-placeholder">
+            Video belum bisa ditampilkan. Pastikan link berformat YouTube (watch?v=... atau youtu.be/...).
+          </div>`;
+      }
+
+      detailViews.textContent = `${formatNumber(v.views || 0)} penonton`;
+      detailLikes.textContent = `${formatNumber(v.likes || 0)} suka`;
+      detailComments.textContent = `${formatNumber(v.comments || 0)} komentar`;
+      detailShares.textContent = `${formatNumber(v.shares || 0)} share`;
+
+      btnToggleStatus.textContent =
+        v.status === "published" ? "Jadikan Draft" : "Publish";
+
+      detailOverlay.classList.add("active");
+    }
+
+    function closeDetail() {
+      detailOverlay.classList.remove("active");
+      currentDetailIndex = -1;
+    }
+
+    function showPopupMessage(text) {
+      popupMessageText.textContent = text;
+      popupMessage.classList.add("active");
+    }
+
+    function askDelete(index) {
+      pendingDeleteIndex = index;
+      popupConfirmText.textContent = "Apakah Anda yakin ingin menghapus video?";
+      popupConfirm.classList.add("active");
+    }
+
+    function openSheet(mode, index = -1) {
+      sheetOverlay.classList.add("active");
+      sheetAlert.classList.remove("show");
+      fileInput.value = "";
+      linkInput.value = "";
+      if (mode === "add") {
+        sheetTitle.textContent = "Upload Video";
+        sheetSubtitle.textContent = "Pilih file video lalu tambahkan deskripsi singkat.";
+        sheetModeBadge.textContent = "Mode: Tambah";
+        sheetSubmitLabel.textContent = "Upload";
+        editIndexEl.value = -1;
+        titleInput.value = "";
+        descInput.value = "";
+      } else if (mode === "edit") {
+        const v = videos[index];
+        sheetTitle.textContent = "Edit Video";
+        sheetSubtitle.textContent = "Perbarui judul, link, atau deskripsi singkat video.";
+        sheetModeBadge.textContent = "Mode: Edit";
+        sheetSubmitLabel.textContent = "Update";
+        editIndexEl.value = index;
+        titleInput.value = v.title;
+        descInput.value = v.desc || "";
+        linkInput.value = v.url || "";
+      }
+    }
+
+    function closeSheet() {
+      sheetOverlay.classList.remove("active");
+    }
+
+    // Event Listeners
+    popupMessageBtn.addEventListener("click", () => {
+      popupMessage.classList.remove("active");
+    });
+
+    popupConfirmCancel.addEventListener("click", () => {
+      pendingDeleteIndex = -1;
+      popupConfirm.classList.remove("active");
+    });
+
+    popupConfirmOk.addEventListener("click", () => {
+      if (pendingDeleteIndex < 0) {
+        popupConfirm.classList.remove("active");
+        return;
+      }
+      videos.splice(pendingDeleteIndex, 1);
+      pendingDeleteIndex = -1;
+      popupConfirm.classList.remove("active");
+      closeDetail();
+      renderVideos();
+      showPopupMessage("Video berhasil dihapus.");
+    });
+
+    backButton.addEventListener("click", () => {
+      backButton.classList.add("pressed");
+      setTimeout(() => {
+        backButton.classList.remove("pressed");
+        popupExit.classList.add("active");
+      }, 120);
+    });
+
+    sidebarHome.addEventListener("click", () => {
+      sidebarOverlay.classList.remove("active");
+      popupExit.classList.add("active");
+    });
+
+    popupExitCancel.addEventListener("click", () => {
+      popupExit.classList.remove("active");
+    });
+
+    popupExit.addEventListener("click", e => {
+      if (e.target === popupExit) {
+        popupExit.classList.remove("active");
+      }
+    });
+
+    popupExitOk.addEventListener("click", () => {
+      popupExit.classList.remove("active");
+      window.location.href = HOME_URL;
+    });
+
+    searchInputEl.addEventListener("input", e => {
+      searchQuery = e.target.value || "";
+      renderVideos();
+    });
+
+    tabsEl.addEventListener("click", e => {
+      const btn = e.target.closest(".tab-pill");
+      if (!btn) return;
+      document.querySelectorAll(".tab-pill").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      renderVideos();
+    });
+
+    videoListEl.addEventListener("click", e => {
+      const btn = e.target.closest(".video-list-btn");
+      if (!btn) return;
+      const index = Number(btn.dataset.index);
+      openDetail(index);
+    });
+
+    detailClose.addEventListener("mousedown", () => {
+      detailClose.classList.add("pressed");
+    });
+    detailClose.addEventListener("mouseup", () => {
+      detailClose.classList.remove("pressed");
+    });
+    detailClose.addEventListener("mouseleave", () => {
+      detailClose.classList.remove("pressed");
+    });
+    detailClose.addEventListener("click", () => {
+      closeDetail();
+    });
+
+    detailOverlay.addEventListener("click", e => {
+      if (e.target === detailOverlay) closeDetail();
+    });
+
+    btnCopyLink.addEventListener("click", () => {
+      if (currentDetailIndex < 0) return;
+      const url = videos[currentDetailIndex].url || "";
+      if (!url) {
+        showPopupMessage("Link video belum diisi.");
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showPopupMessage("Link video disalin ke clipboard.");
+        }).catch(() => {
+          showPopupMessage("Gagal menyalin link. Silakan salin manual.");
+        });
+      } else {
+        showPopupMessage("Silakan salin link secara manual.");
+      }
+    });
+
+    btnToggleStatus.addEventListener("click", () => {
+      if (currentDetailIndex < 0) return;
+      const v = videos[currentDetailIndex];
+      v.status = v.status === "published" ? "draft" : "published";
+      renderVideos();
+      openDetail(currentDetailIndex);
+    });
+
+    btnEditVideo.addEventListener("click", () => {
+      if (currentDetailIndex < 0) return;
+      closeDetail();
+      openSheet("edit", currentDetailIndex);
+    });
+
+    btnDeleteVideo.addEventListener("click", () => {
+      if (currentDetailIndex < 0) return;
+      askDelete(currentDetailIndex);
+    });
+
+    sheetClose.addEventListener("click", closeSheet);
+    sheetOverlay.addEventListener("click", e => {
+      if (e.target === sheetOverlay) closeSheet();
+    });
+
+    fabAdd.addEventListener("click", () => openSheet("add"));
+    
+    btnResetForm.addEventListener("click", () => {
+      form.reset();
+      sheetAlert.classList.remove("show");
+    });
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const idx = Number(editIndexEl.value);
+      const file = fileInput.files[0] || null;
+      let title = titleInput.value.trim();
+      const desc = descInput.value.trim();
+      let url = linkInput.value.trim();
+
+      if (idx < 0 && !file) {
+        showPopupMessage("Silakan pilih file video terlebih dahulu.");
+        return;
+      }
+      if (!desc) {
+        showPopupMessage("Deskripsi singkat wajib diisi.");
+        return;
+      }
+
+      if (!title) {
+        if (file) {
+          const name = file.name || "video-budaya.mp4";
+          title = name.replace(/\.[^/.]+$/, "");
+        } else if (idx >= 0) {
+          title = videos[idx].title;
+        } else {
+          title = "Video Budaya Baru";
+        }
+      }
+
+      if (!url) {
+        url = "";
+      }
+
+      let message;
+
+      if (idx >= 0) {
+        const v = videos[idx];
+        v.title = title;
+        v.desc = desc;
+        v.url = url;
+        if (file) {
+          v.fileName = file.name;
+        }
+        message = "Video berhasil diperbarui.";
+      } else {
+        const newVideo = {
+          title,
+          fileName: file ? file.name : "video-budaya.mp4",
+          location: "Parangtritis, Yogyakarta",
+          creator: "Admin ParangVista",
+          duration: "00:00",
+          views: 0,
+          likes: 0,
+          comments: 0,
+          shares: 0,
+          status: "draft",
+          desc,
+          url
+        };
+        videos.unshift(newVideo);
+        message = "Video berhasil di-upload.";
+      }
+
+      sheetAlert.textContent = message;
+      sheetAlert.classList.add("show");
+      renderVideos();
+
+      setTimeout(() => {
+        sheetAlert.classList.remove("show");
+        closeSheet();
+        showPopupMessage(message);
+      }, 800);
+    });
+
+    bottomItems.forEach(item => {
+      item.addEventListener("click", () => {
+        bottomItems.forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+        const nav = item.dataset.nav;
+        if (nav === "profile") {
+          showView("profile");
+        } else {
+          showView("dashboard");
+        }
+      });
+    });
+
+    menuButton.addEventListener("click", () => {
+      sidebarOverlay.classList.add("active");
+    });
+    
+    sidebarClose.addEventListener("click", () => {
+      sidebarOverlay.classList.remove("active");
+    });
+    
+    sidebarOverlay.addEventListener("click", e => {
+      if (e.target === sidebarOverlay) sidebarOverlay.classList.remove("active");
+    });
+    
+    sidebarUpload.addEventListener("click", () => {
+      sidebarOverlay.classList.remove("active");
+      openSheet("add");
+    });
+    
+    sidebarNavItems.forEach(item => {
+      item.addEventListener("click", () => {
+        const nav = item.dataset.nav;
+        sidebarNavItems.forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+
+        bottomItems.forEach(b => {
+          if (b.dataset.nav === nav) {
+            bottomItems.forEach(bb => bb.classList.remove("active"));
+            b.classList.add("active");
+          }
+        });
+
+        if (nav === "profile") {
+          showView("profile");
+        } else {
+          showView("dashboard");
+        }
+
+        sidebarOverlay.classList.remove("active");
+      });
+    });
+
+    // Initialize
+    renderVideos();
+  </script>
+</body>
+</html>

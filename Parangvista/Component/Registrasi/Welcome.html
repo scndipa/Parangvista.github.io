@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Akun - ParangVista</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream-bg: #FFF9E6;
+            --cream-card: #FFEDB8;
+            --teal: #1A6E70;
+            --dark-title: #1A1A1A;
+            --subtitle-gray: #5A5A5A;
+            --button-text: #FFFFFF;
+            --button-subtitle: rgba(255, 255, 255, 0.85);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--cream-bg);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Card Frame - Ini yang diperbaiki */
+        .card-frame {
+            width: 100%;
+            max-width: 390px;
+            background: var(--cream-card);
+            border-radius: 45px;
+            padding: 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 
+                        0 0 0 1px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-content {
+            padding: 25px 25px 35px;
+        }
+
+        /* Button Back */
+        .btn-back {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            width: 52px;
+            height: 52px;
+            background: var(--teal);
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(26, 110, 112, 0.3);
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .btn-back:hover {
+            transform: translateX(-3px);
+            box-shadow: 0 8px 20px rgba(26, 110, 112, 0.4);
+        }
+
+        .btn-back:active {
+            transform: translateX(-1px) scale(0.96);
+        }
+
+        .btn-back svg {
+            width: 26px;
+            height: 26px;
+            color: white;
+            stroke-width: 3;
+        }
+
+        /* Logo Section */
+        .logo-section {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            margin-bottom: 30px;
+        }
+
+        .logo-circle {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Title Section - Pewarnaan Font Diperbaiki */
+        .title-section {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .title-section h1 {
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--dark-title);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .title-section p {
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--subtitle-gray);
+            line-height: 1.4;
+        }
+
+        /* Daftar Sebagai Section */
+        .register-as {
+            text-align: center;
+            margin: 30px 0 8px;
+        }
+
+        .register-as h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--dark-title);
+            margin-bottom: 4px;
+        }
+
+        .register-as p {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--subtitle-gray);
+        }
+
+        /* Buttons Section */
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 25px;
+        }
+
+        .role-button {
+            width: 100%;
+            background: var(--teal);
+            border: none;
+            border-radius: 20px;
+            padding: 22px 25px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(26, 110, 112, 0.25);
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .role-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(26, 110, 112, 0.35);
+            background: #1d7d7f;
+        }
+
+        .role-button:active {
+            transform: translateY(-1px);
+        }
+
+        .role-button .title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--button-text);
+            margin-bottom: 4px;
+            display: block;
+            letter-spacing: 0.3px;
+        }
+
+        .role-button .subtitle {
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--button-subtitle);
+            display: block;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 249, 230, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(26, 110, 112, 0.2);
+            border-top-color: var(--teal);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .card-frame {
+                max-width: 100%;
+                border-radius: 40px;
+            }
+
+            .card-content {
+                padding: 22px 22px 32px;
+            }
+
+            .btn-back {
+                width: 48px;
+                height: 48px;
+                top: 22px;
+                left: 22px;
+            }
+
+            .btn-back svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            .logo-circle {
+                width: 180px;
+                height: 180px;
+            }
+
+            .title-section h1 {
+                font-size: 30px;
+            }
+
+            .title-section p {
+                font-size: 14px;
+            }
+
+            .register-as h2 {
+                font-size: 24px;
+            }
+
+            .register-as p {
+                font-size: 13px;
+            }
+
+            .role-button {
+                padding: 20px 22px;
+            }
+
+            .role-button .title {
+                font-size: 20px;
+            }
+
+            .role-button .subtitle {
+                font-size: 14px;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 768px) {
+            .card-frame {
+                max-width: 420px;
+            }
+
+            .logo-circle {
+                width: 220px;
+                height: 220px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .card-frame {
+                max-width: 450px;
+            }
+
+            .logo-circle {
+                width: 240px;
+                height: 240px;
+            }
+
+            .title-section h1 {
+                font-size: 38px;
+            }
+
+            .register-as h2 {
+                font-size: 28px;
+            }
+
+            .role-button .title {
+                font-size: 24px;
+            }
+
+            .role-button .subtitle {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <div class="card-frame">
+        <div class="card-content">
+            <!-- Back Button -->
+            <button class="btn-back" onclick="handleBack()" aria-label="Kembali">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+
+            <!-- Logo -->
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <img src="https://i.ibb.co/qkqW3Hm/parangvista-logo.png" alt="ParangVista Logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2218%22 text-anchor=%22middle%22 dy=%22.3em%22 font-weight=%22bold%22%3EParangVista%3C/text%3E%3C/svg%3E'">
+                </div>
+            </div>
+
+            <!-- Title -->
+            <div class="title-section">
+                <h1>Buat akun</h1>
+                <p>Ayo menjadi bagian dari  Parangvista</p>
+            </div>
+
+            <!-- Register As Title -->
+            <div class="register-as">
+                <h2>Daftar Sebagai?</h2>
+                <p>pilih role sesuai kategori anda</p>
+            </div>
+
+            <!-- Role Selection Buttons -->
+            <div class="buttons-container">
+                <button class="role-button" onclick="selectRole('pembelajaran')">
+                    <span class="title">Pembelajaran</span>
+                    <span class="subtitle">Pelajar SMA/Mahasiswa</span>
+                </button>
+
+                <button class="role-button" onclick="selectRole('pengunjung')">
+                    <span class="title">Pengunjung</span>
+                    <span class="subtitle">Wisatawan Bahari</span>
+                </button>
+
+                <button class="role-button" onclick="selectRole('konten-budaya')">
+                    <span class="title">Konten Budaya</span>
+                    <span class="subtitle">Komunitas Budaya Lokal</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle Back Button
+        function handleBack() {
+            if (document.referrer && document.referrer !== '') {
+                window.history.back();
+            } else {
+                // Redirect ke homepage
+                window.location.href = '/';
+            }
+        }
+
+        // Handle Role Selection - Langsung Redirect
+        function selectRole(role) {
+            // Tampilkan loading
+            const loading = document.getElementById('loadingOverlay');
+            loading.classList.add('active');
+            
+            // Simulasi loading dan redirect
+            setTimeout(function() {
+                // Redirect berdasarkan role yang dipilih
+                switch(role) {
+                    case 'pembelajaran':
+                        window.location.href = '../registrasi/regispelajar.html';
+                        break;
+                    case 'pengunjung':
+                        window.location.href = '../registrasi/regispengunjung.html';
+                        break;
+                    case 'konten-budaya':
+                        window.location.href = '../registrasi/registrasi1.html';
+                        break;
+                    default:
+                        window.location.href = '/register';
+                }
+            }, 500);
+        }
+
+        // Smooth entrance animation
+        window.addEventListener('load', function() {
+            const card = document.querySelector('.card-frame');
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.95) translateY(20px)';
+            card.style.transition = 'all 0.4s ease';
+            
+            setTimeout(function() {
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1) translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

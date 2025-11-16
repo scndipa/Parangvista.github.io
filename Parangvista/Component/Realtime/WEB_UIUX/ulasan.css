@@ -1,0 +1,111 @@
+/* RESET DASAR */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+body {
+  background-color: #ffedbc;
+  color: #222;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  background-color: #166e6d;
+  color: white;
+  padding: 14px 16px;
+}
+
+.header h1 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.back-icon {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* KONTEN ULASAN */
+.container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* CARD ULASAN */
+.review-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* PROFIL */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  background-color: #ccc;
+  border-radius: 50%;
+}
+
+.profile h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000;
+}
+
+.stars {
+  font-size: 14px;
+  color: #ffbf00;
+  margin-top: 2px;
+}
+
+/* KOMENTAR */
+.comment {
+  font-size: 15px;
+  margin: 10px 0;
+  line-height: 1.4;
+}
+
+/* GAMBAR */
+.image-row {
+  display: flex;
+  gap: 10px;
+}
+
+.image-box {
+  background-color: #e9edf2;
+  border-radius: 16px;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-box::before {
+  content: "🖼️";
+  font-size: 40px;
+  opacity: 0.5;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .image-box {
+    width: 45%;
+    height: 120px;
+  }
+}

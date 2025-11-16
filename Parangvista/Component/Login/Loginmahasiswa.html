@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login – ParangVista</title>
+  <!-- Roboto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --cream:#FFEDBC;
+      --cream-bg:#FFF7DD;
+      --teal:#146D6F;
+      --teal-2:#1b8183;   /* untuk animasi klik */
+      --ink:#2A2F2F;
+      --muted:#6B7575;
+      --border:#D7D9D2;
+      --shadow: 0 16px 40px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Roboto,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+      color:var(--ink); background:var(--cream-bg);
+      display:grid; place-items:center; min-height:100vh; padding:20px;
+    }
+    .card{
+      position:relative; width:clamp(340px,92vw,520px);
+      background:var(--cream); border-radius:36px; box-shadow:var(--shadow);
+      padding:26px 28px 32px;
+      opacity:0; transform:translateY(12px);
+      animation:enter .4s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+    @keyframes enter{to{opacity:1;transform:translateY(0)}}
+
+    .back{
+      position:absolute; top:22px; left:22px; width:52px; height:52px; border-radius:16px;
+      display:grid; place-items:center; cursor:pointer; border:none; background:var(--teal); color:#fff;
+      box-shadow:0 6px 18px rgba(20,109,111,.35); transition:transform .2s ease, box-shadow .2s ease;
+      overflow:hidden;
+    }
+    .back:hover{ transform:translateX(-2px); box-shadow:0 8px 22px rgba(20,109,111,.45) }
+    .back:active{ transform:translateX(-1px) scale(.98) }
+    .back::after{
+      content:""; position:absolute; left:var(--rx,50%); top:var(--ry,50%);
+      width:10px; height:10px; border-radius:999px; background:rgba(255,255,255,.45);
+      transform:translate(-50%,-50%) scale(0); opacity:0;
+    }
+    .back.ripple::after{ animation:ripple .45s ease }
+    @keyframes ripple{
+      from{transform:translate(-50%,-50%) scale(0);opacity:.7}
+      to{transform:translate(-50%,-50%) scale(8);opacity:0}
+    }
+    .back svg{width:26px;height:26px}
+
+    .logo-wrap{display:grid;place-items:center;margin-top:36px}
+    .logo{
+      width:180px;height:180px;border-radius:50%;background:#fff;display:grid;place-items:center;
+      box-shadow:0 8px 20px rgba(0,0,0,.18);overflow:hidden;position:relative;
+    }
+    .logo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+    .logo::before{
+      content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(0,0,0,.05));
+      pointer-events:none;
+    }
+
+    h1{text-align:center;font-size:clamp(22px,4.2vw,36px);margin:24px 0 10px;font-weight:700;color:#333}
+
+    .group{margin:18px 0}
+    label{display:block;font-weight:600;margin-bottom:8px;color:var(--ink)}
+    .field{position:relative}
+    input[type="email"],input[type="password"],input[type="text"]{
+      width:100%;height:58px;border-radius:16px;border:1px solid rgba(0,0,0,.12);
+      background:#fff;outline:none;padding:0 48px 0 18px;font-size:16px;color:var(--ink);
+      box-shadow:0 3px 0 rgba(0,0,0,.06) inset,0 6px 14px rgba(0,0,0,.05);
+      transition:box-shadow .2s ease,border-color .2s ease;
+    }
+    input::placeholder{color:#b0b5b5;opacity:1}
+    input:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(20,109,111,.2)}
+
+    .toggle-pass{
+      position:absolute;right:10px;top:50%;transform:translateY(-50%);
+      width:40px;height:40px;border-radius:12px;border:none;background:transparent;color:#6b7575;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;transition:background .2s ease,color .2s ease;
+    }
+    .toggle-pass:hover{background:rgba(0,0,0,.05);color:var(--teal)}
+    .toggle-pass svg{width:24px;height:24px}
+
+    .help-row{display:flex;justify-content:flex-end;margin-top:8px}
+    .link{color:var(--teal);text-decoration:none;font-weight:600}
+    .link:hover{text-decoration:underline}
+
+    /* Tombol Masuk SELALU aktif */
+    .btn{
+      display:block;width:100%;height:60px;border-radius:18px;border:none;cursor:pointer;
+      font-weight:700;font-size:18px;color:#fff;background:var(--teal);
+      box-shadow:0 10px 22px rgba(0,0,0,.12); margin:18px 0 22px;
+      transition:transform .06s ease, box-shadow .2s ease, filter .2s ease, background .18s ease;
+    }
+    .btn:hover{ box-shadow:0 14px 28px rgba(20,109,111,.28) }
+    .btn:active{ transform:translateY(1px) }
+    /* Animasi klik: perubahan warna */
+    @keyframes btnPulse{
+      0%{ background:var(--teal) }
+      50%{ background:var(--teal-2) }
+      100%{ background:var(--teal) }
+    }
+    .btn.pulsing{ animation:btnPulse .45s ease-in-out }
+
+    .divider{position:relative;text-align:center;color:#7f8686;font-weight:700;margin:8px 0 18px}
+    .divider:before,.divider:after{content:"";position:absolute;top:50%;width:36%;height:1px;background:rgba(0,0,0,.1)}
+    .divider:before{left:0}.divider:after{right:0}
+
+    .google{
+      display:flex;align-items:center;gap:10px;justify-content:center;width:100%;height:62px;border-radius:16px;
+      border:1px solid rgba(0,0,0,.08);background:#fff;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.08);
+      font-weight:700;color:#444;transition:box-shadow .2s ease,transform .06s ease;
+    }
+    .google:hover{box-shadow:0 14px 26px rgba(0,0,0,.14)}
+    .google:active{transform:translateY(1px)}
+    .google svg{width:24px;height:24px}
+
+    .bottom{margin-top:26px;text-align:center;font-weight:700}
+
+    /* ===== Modal elegan (umum) ===== */
+    .modal-wrap{
+      position:fixed; inset:0; display:none; place-items:center; z-index:50;
+      background:rgba(0,0,0,.35); backdrop-filter:blur(4px); animation:fade .2s ease;
+    }
+    @keyframes fade{from{opacity:0} to{opacity:1}}
+    .modal{
+      width:min(520px,92vw); background:#fff; border-radius:22px; box-shadow:0 24px 60px rgba(0,0,0,.25);
+      padding:20px 22px; transform:translateY(10px) scale(.98); opacity:0;
+      animation:pop .26s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+    @keyframes pop{to{transform:translateY(0) scale(1);opacity:1}}
+    .m-head{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+    .m-icon{
+      width:42px;height:42px;border-radius:11px;
+      display:grid;place-items:center;color:#fff;
+    }
+    .m-icon svg{width:20px;height:20px}
+    .m-title{margin:0;font-weight:700;font-size:19px;color:#111}
+    .m-text{margin:8px 0 0;color:#2b2f31;line-height:1.55}
+    .m-actions{margin-top:16px;display:flex;justify-content:flex-end;gap:10px}
+    .m-btn{height:40px;padding:0 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700;
+      transition:transform .08s ease,box-shadow .18s ease,filter .18s ease}
+    .m-btn:active{transform:translateY(1px)}
+    .btn-primary{background:var(--teal);color:#fff;box-shadow:0 10px 22px rgba(20,109,111,.25)}
+    .btn-primary:hover{box-shadow:0 14px 28px rgba(20,109,111,.32)}
+    .btn-ghost{background:#EEF3F6;color:#1f2a30}
+    .btn-ghost:hover{filter:brightness(1.02)}
+
+    /* varian warna icon */
+    .m-icon.info{background:var(--teal);}
+    .m-icon.error{background:#E25555;}
+    .m-icon.success{background:#16a34a;}
+
+    @media (max-width:480px){
+      .card{padding:24px 20px 28px}
+      .logo{width:160px;height:160px}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="dialog" aria-labelledby="title">
+    <button class="back" type="button" aria-label="Kembali" id="btnBack">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M15.5 19.1 8.4 12l7.1-7.1-1.4-1.4L5.6 12l8.5 8.5 1.4-1.4Z"/>
+      </svg>
+    </button>
+
+    <div class="logo-wrap">
+      <div class="logo" aria-hidden="true">
+        <img src="../../IMG/index/logo1.jpeg" alt="Logo ParangVista">
+      </div>
+    </div>
+
+    <h1 id="title">Selamat Datang Kembali</h1>
+
+    <form id="loginForm" novalidate>
+      <div class="group">
+        <label for="email">Email</label>
+        <div class="field">
+          <input id="email" type="email" autocomplete="email" placeholder="contoh@email.com" required />
+        </div>
+      </div>
+
+      <div class="group">
+        <label for="password">Kata Sandi</label>
+        <div class="field">
+          <input id="password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" minlength="6" required />
+          <button class="toggle-pass" type="button" aria-label="Tampilkan kata sandi" id="togglePass">
+            <svg id="eyeOpen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+            </svg>
+            <svg id="eyeClosed" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none">
+              <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="help-row"><a class="link" href="#">Lupa Kata Sandi</a></div>
+
+      <!-- Tombol Masuk selalu aktif -->
+      <button id="btnLogin" class="btn" type="submit">Masuk</button>
+
+      <div class="divider">Atau Login dengan</div>
+
+      <button class="google" id="btnGoogle" type="button" aria-label="Masuk dengan Google">
+        <svg viewBox="0 0 533.5 544.3" aria-hidden="true">
+          <path fill="#EA4335" d="M533.5 278.4c0-17.4-1.6-34.1-4.7-50.3H272v95.1h146.9c-6.3 34-25.3 62.8-54 82v68.1h87.2c51-47 81.4-116.2 81.4-194.9z"/>
+          <path fill="#34A853" d="M272 544.3c73.6 0 135.4-24.3 180.5-66.1l-87.2-68.1c-24.2 16.2-55.1 25.8-93.3 25.8-71.7 0-132.4-48.3-154.2-113.4H27.3v71.3C72.1 486.5 165.6 544.3 272 544.3z"/>
+          <path fill="#4A90E2" d="M117.8 322.5c-10.5-31.5-10.5-65.4 0-96.9v-71.3H27.3c-42.1 83.8-42.1 182 0 265.6l90.5-71.4z"/>
+          <path fill="#FBBC05" d="M272 107.7c39.9-.6 78.2 14.1 107.6 41.2l80.3-80.3C407.3 25.2 342.8 0 272 0C165.6 0 72.1 57.8 27.3 150.6l90.5 71.3C139.6 156.7 200.3 108.4 272 108.4z"/>
+        </svg>
+      </button>
+
+      <div class="bottom">
+        Tidak Punya akun? <a class="link" id="goRegister" href="../Registrasi/Welcome.html">Daftar disini</a>
+      </div>
+    </form>
+  </main>
+
+  <!-- Modal Google (tetap seperti sebelumnya) -->
+  <div class="modal-wrap" id="popup" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="popup-title" aria-modal="true">
+      <div class="m-head">
+        <div class="m-icon info" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M11 17h2V9h-2v8Zm1-10.9c-.72 0-1.3.58-1.3 1.3s.58 1.3 1.3 1.3s1.3-.58 1.3-1.3s-.58-1.3-1.3-1.3Z"/></svg>
+        </div>
+        <h3 class="m-title" id="popup-title">Fitur Google sedang dikembangkan</h3>
+      </div>
+      <p class="m-text">Mohon maaf login dengan Google sedang kamu kembangkan dikarenakan admin sedang banyak tugas. Terima kasih pengertiannya.</p>
+      <div class="m-actions">
+        <button class="m-btn btn-ghost" id="closePopup">Tutup</button>
+        <button class="m-btn btn-primary" id="okPopup">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Alert untuk Login (email salah, password salah, sukses) -->
+  <div class="modal-wrap" id="alertModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="alertTitle" aria-modal="true">
+      <div class="m-head">
+        <div class="m-icon info" id="alertIcon" aria-hidden="true">
+          <!-- icon akan diganti via JS -->
+          <svg viewBox="0 0 24 24"><path d="M11 17h2V9h-2v8Zm1-10.9c-.72 0-1.3.58-1.3 1.3s.58 1.3 1.3 1.3s1.3-.58 1.3-1.3s-.58-1.3-1.3-1.3Z"/></svg>
+        </div>
+        <h3 class="m-title" id="alertTitle">Judul Notifikasi</h3>
+      </div>
+      <p class="m-text" id="alertText">Isi pesan notifikasi.</p>
+      <div class="m-actions">
+        <button class="m-btn btn-ghost" id="alertClose">Tutup</button>
+        <button class="m-btn btn-primary" id="alertPrimary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==== KONFIGURASI AKUN DUMMY ====
+    const DUMMY_EMAIL = 'demo@parangvista.com';
+    const DUMMY_PASSWORD = 'Parang123';
+
+    // Back + ripple
+    const btnBack = document.getElementById('btnBack');
+    if(btnBack){
+      btnBack.addEventListener('pointerdown', (e)=>{
+        const r = btnBack.getBoundingClientRect();
+        btnBack.style.setProperty('--rx', (e.clientX - r.left) + 'px');
+        btnBack.style.setProperty('--ry', (e.clientY - r.top) + 'px');
+        btnBack.classList.add('ripple');
+        setTimeout(()=>btnBack.classList.remove('ripple'), 500);
+      });
+      btnBack.addEventListener('click', ()=>{
+        if (document.referrer) history.back(); else location.href = '/';
+      });
+    }
+
+    // Toggle password
+    const passInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('togglePass');
+    const eyeOpen = document.getElementById('eyeOpen');
+    const eyeClosed = document.getElementById('eyeClosed');
+    if(toggleBtn){
+      toggleBtn.addEventListener('mousedown', e=>e.preventDefault());
+      toggleBtn.addEventListener('click', ()=>{
+        const s = passInput.selectionStart, epos = passInput.selectionEnd;
+        const show = passInput.type === 'password';
+        passInput.type = show ? 'text' : 'password';
+        try{ passInput.setSelectionRange(s, epos); }catch{}
+        eyeOpen.style.display = show ? 'none' : 'block';
+        eyeClosed.style.display = show ? 'block' : 'none';
+        toggleBtn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+      });
+    }
+
+    // ====== FUNGSI MODAL ALERT LOGIN ======
+    const alertModal   = document.getElementById('alertModal');
+    const alertTitle   = document.getElementById('alertTitle');
+    const alertText    = document.getElementById('alertText');
+    const alertIcon    = document.getElementById('alertIcon');
+    const alertClose   = document.getElementById('alertClose');
+    const alertPrimary = document.getElementById('alertPrimary');
+
+    let alertPrimaryCallback = null;
+    let lastFocusAlert = null;
+
+    function setAlertIcon(type){
+      alertIcon.classList.remove('info','error','success');
+      alertIcon.classList.add(type);
+
+      if(type === 'error'){
+        alertIcon.innerHTML = `
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 13h-2v2h2v-2Zm0-8h-2v6h2V7Z"/>
+          </svg>`;
+      } else if(type === 'success'){
+        alertIcon.innerHTML = `
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2Zm-1.1 13.1-3.5-3.5 1.4-1.4 2.1 2.1 4.3-4.3 1.4 1.4-5.7 5.7Z"/>
+          </svg>`;
+      } else {
+        alertIcon.innerHTML = `
+          <svg viewBox="0 0 24 24">
+            <path d="M11 17h2V9h-2v8Zm1-10.9c-.72 0-1.3.58-1.3 1.3s.58 1.3 1.3 1.3s1.3-.58 1.3-1.3s-.58-1.3-1.3-1.3Z"/>
+          </svg>`;
+      }
+    }
+
+    function openAlert({type='info', title='', message='', primaryText='OK', onPrimary=null}){
+      lastFocusAlert = document.activeElement;
+      setAlertIcon(type);
+      alertTitle.textContent = title;
+      alertText.textContent = message;
+      alertPrimary.textContent = primaryText;
+      alertPrimaryCallback = typeof onPrimary === 'function' ? onPrimary : null;
+
+      alertModal.style.display = 'grid';
+      alertModal.removeAttribute('aria-hidden');
+      document.body.style.overflow = 'hidden';
+      alertPrimary.focus();
+      document.addEventListener('keydown', escCloseAlert);
+    }
+
+    function closeAlert(){
+      alertModal.style.display = 'none';
+      alertModal.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', escCloseAlert);
+      if(lastFocusAlert) lastFocusAlert.focus();
+    }
+
+    function escCloseAlert(e){
+      if(e.key === 'Escape') closeAlert();
+    }
+
+    alertClose.addEventListener('click', ()=>{
+      closeAlert();
+    });
+
+    alertPrimary.addEventListener('click', ()=>{
+      const cb = alertPrimaryCallback;
+      closeAlert();
+      if(cb) cb();
+    });
+
+    alertModal.addEventListener('click', (e)=>{
+      if(e.target === alertModal) closeAlert();
+    });
+
+    // ====== LOGIC LOGIN DENGAN VALIDASI DUMMY ======
+    const loginBtn  = document.getElementById('btnLogin');
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+
+    if(loginForm){
+      loginForm.addEventListener('submit', (e)=>{
+        e.preventDefault();
+
+        // animasi warna tombol
+        loginBtn.classList.remove('pulsing');
+        void loginBtn.offsetWidth;
+        loginBtn.classList.add('pulsing');
+
+        const emailVal = emailInput.value.trim();
+        const passVal  = passInput.value;
+
+        // Validasi kosong
+        if(!emailVal || !passVal){
+          openAlert({
+            type:'error',
+            title:'Data belum lengkap',
+            message:'Email dan kata sandi wajib diisi terlebih dahulu.',
+            primaryText:'Mengerti'
+          });
+          return;
+        }
+
+        // Validasi format email basic (opsional)
+        if(!emailVal.includes('@') || !emailVal.includes('.')){
+          openAlert({
+            type:'error',
+            title:'Format email tidak valid',
+            message:'Pastikan kamu memasukkan email dengan format yang benar',
+            primaryText:'Perbaiki email'
+          });
+          return;
+        }
+
+        // Cek email dummy
+        if(emailVal !== DUMMY_EMAIL){
+          openAlert({
+            type:'error',
+            title:'Email belum terdaftar',
+            message:'Email yang kamu masukkan tidak ada registrasi jika belum punya akun.',
+            primaryText:'Coba lagi'
+          });
+          return;
+        }
+
+        // Cek password dummy
+        if(passVal !== DUMMY_PASSWORD){
+          openAlert({
+            type:'error',
+            title:'Kata sandi salah',
+            message:'Kata sandi yang kamu masukkan tidak sesuai. Coba cek kembali password akun dummy ParangVista.',
+            primaryText:'Coba lagi'
+          });
+          return;
+        }
+
+        // Jika semua cocok -> sukses
+        openAlert({
+          type:'success',
+          title:'Berhasil login',
+          message:'Selamat datang kembali di ParangVista! Kamu akan diarahkan ke halaman berikutnya.',
+          primaryText:'Lanjutkan',
+          onPrimary:()=>{
+            window.location.href = '../learning/learning.html';
+          }
+        });
+      });
+    }
+
+    // Google -> modal
+    const popup = document.getElementById('popup');
+    const btnGoogle = document.getElementById('btnGoogle');
+    const closePopup = document.getElementById('closePopup');
+    const okPopup = document.getElementById('okPopup');
+    let lastFocus = null;
+
+    function openPopup(){
+      lastFocus = document.activeElement;
+      popup.style.display = 'grid';
+      popup.removeAttribute('aria-hidden');
+      document.body.style.overflow = 'hidden';
+      okPopup.focus();
+      document.addEventListener('keydown', escClose);
+    }
+    function escClose(e){ if(e.key === 'Escape') closePop(); }
+    function closePop(){
+      popup.style.display = 'none';
+      popup.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', escClose);
+      if(lastFocus) lastFocus.focus();
+    }
+    btnGoogle.addEventListener('click', openPopup);
+    closePopup.addEventListener('click', closePop);
+    okPopup.addEventListener('click', closePop);
+    popup.addEventListener('click', (e)=>{ if(e.target === popup) closePop(); });
+
+    // "Daftar disini" -> halaman registrasi
+    document.getElementById('goRegister').addEventListener('click', (e)=>{
+      e.preventDefault();
+      window.location.href = '../registrasi/regispelajar.html';
+    });
+  </script>
+</body>
+</html>

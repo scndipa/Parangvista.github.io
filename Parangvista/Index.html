@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParangVista - Pantai Parangtritis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Seymour+One&family=Inknut+Antiqua:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #2D8B8B;
+            --dark-navy: #0B1E3D;
+            --sand-yellow: #F5D99F;
+            --light-sand: #FFF4DC;
+            --ocean-blue: #5BA8C4;
+            --dark-ocean: #2B7A99;
+            --white: #FFFFFF;
+            --text-dark: #1a1a1a;
+            --star-yellow: #FFD700;
+            --light-blue-bg: #E8F4F8;
+            --teal-green: #146D6F;
+            --dashboard-bg: #FFEDBC;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #FFEDBC;
+            overflow-x: hidden;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 8px 20px rgba(11, 30, 61, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 20px rgba(11, 30, 61, 0.4), 0 0 0 8px rgba(11, 30, 61, 0.1);
+            }
+            100% {
+                box-shadow: 0 8px 20px rgba(11, 30, 61, 0.4);
+            }
+        }
+
+        /* Mobile Header */
+        .mobile-header {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 387px;
+            height: 61px;
+            flex-shrink: 0;
+            border-radius: 20px;
+            background: #146D6F;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .hamburger-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .mobile-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-size: 20px;
+            font-weight: 500;
+            font-family: 'Inknut Antiqua', serif;
+        }
+
+        .mobile-logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            object-fit: cover;
+        }
+
+        /* Desktop Header */
+        .desktop-header {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--primary-teal);
+            padding: 15px 40px;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .desktop-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+            font-size: 24px;
+            font-weight: 500;
+            text-decoration: none;
+            font-family: 'Inknut Antiqua', serif;
+        }
+
+        .desktop-logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: white;
+            object-fit: cover;
+        }
+
+        .desktop-menu {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .desktop-menu li a {
+            display: block;
+            padding: 12px 25px;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .desktop-menu li a:hover,
+        .desktop-menu li a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Sidebar Menu - REDESIGNED */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1a7272 0%, #146D6F 100%);
+            z-index: 1001;
+            transition: left 0.3s ease;
+            overflow-y: auto;
+            border-radius: 0 24px 24px 0;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            padding: 20px 18px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: none;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .sidebar-logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: white;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sidebar-logo-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .sidebar-logo-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+            font-family: 'Inknut Antiqua', serif;
+        }
+
+        .sidebar-logo-subtitle {
+            font-size: 11px;
+            font-weight: 400;
+            color: white;
+            opacity: 0.9;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 16px;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 6px;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background-color: transparent;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .sidebar-menu li a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateX(4px);
+        }
+
+        .sidebar-menu li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-menu li a i {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(180deg, transparent 0%, rgba(13, 77, 79, 0.5) 100%);
+        }
+
+        .sidebar-footer-content {
+            color: white;
+        }
+
+        .sidebar-footer-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-family: 'Inknut Antiqua', serif;
+        }
+
+        .sidebar-footer-text {
+            font-size: 11px;
+            opacity: 0.9;
+            line-height: 1.5;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Prevent body scroll when sidebar is open - REMOVED */
+        /* Allow body to scroll when sidebar is open */
+
+        /* Prevent touch scrolling on overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Sidebar styling */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1a7272 0%, #146D6F 100%);
+            z-index: 1001;
+            transition: left 0.3s ease;
+            overflow-y: auto;
+            border-radius: 0 24px 24px 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 56px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: calc(100vh - 56px);
+            min-height: 500px;
+            background: url('IMG/index/hero-illustration.png') center center / cover no-repeat;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            position: absolute;
+            z-index: 10;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 42px;
+            font-weight: 400;
+            color: var(--dark-navy);
+            text-align: center;
+            line-height: 1.2;
+            font-family: 'Seymour One', cursive;
+        }
+
+        .btn-tentang-kami {
+            position: absolute;
+            z-index: 10;
+            bottom: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--dark-navy);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Roboto', sans-serif;
+            box-shadow: 0 8px 20px rgba(11, 30, 61, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .btn-tentang-kami:hover {
+            background-color: #162d52;
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 12px 28px rgba(11, 30, 61, 0.5);
+            animation: none;
+        }
+
+        .btn-tentang-kami:active {
+            transform: translateX(-50%) translateY(-1px);
+            box-shadow: 0 4px 12px rgba(11, 30, 61, 0.3);
+            animation: none;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background-color: #FFEDBC;
+            padding: 60px 20px 40px;
+            text-align: center;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+        }
+
+        .logo-circle {
+            width: 200px;
+            height: 200px;
+            background-color: white;
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .logo-icon {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .welcome-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--teal-green);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .welcome-text {
+            font-size: 14px;
+            color: var(--teal-green);
+            max-width: 600px;
+            margin: 0 auto 50px;
+            line-height: 1.6;
+        }
+
+        .features-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--teal-green);
+            margin-bottom: 20px;
+        }
+
+        .features-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 380px;
+            margin: 0 auto;
+            padding: 25px 20px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .feature-card {
+            background-color: #146D6F;
+            border-radius: 16px;
+            padding: 18px 18px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            text-align: left;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+            box-shadow: 0 4px 8px rgba(20, 109, 111, 0.2);
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(20, 109, 111, 0.3);
+            background-color: #0f5557;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #E8E8E8;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 3px solid white;
+        }
+
+        .feature-icon i {
+            font-size: 28px;
+            color: #757575;
+        }
+
+        .feature-content h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #FFEDBC;
+            margin-bottom: 4px;
+        }
+
+        .feature-content p {
+            font-size: 13px;
+            color: #FFEDBC;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        /* Description Section */
+        .description-section {
+            background-color: #FFEDBC;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #146D6F;
+            margin-bottom: 25px;
+        }
+
+        .description-wrapper {
+            max-width: 380px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .video-container {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #146D6F 0%, #0d4d4f 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-image: url('IMG/index/Deskripsi2.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .video-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(20, 109, 111, 0.85) 0%, rgba(13, 77, 79, 0.85) 100%);
+            transition: all 0.3s ease;
+        }
+
+        .video-container:hover::before {
+            background: linear-gradient(135deg, rgba(20, 109, 111, 0.7) 0%, rgba(13, 77, 79, 0.7) 100%);
+        }
+
+        .video-container:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(20, 109, 111, 0.35);
+        }
+
+        .play-button-wrapper {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .play-button {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .play-button::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            animation: pulse-ring 2s ease-out infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .video-container:hover .play-button {
+            background-color: #FFEDBC;
+            transform: scale(1.15);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        .play-button i {
+            font-size: 28px;
+            color: #146D6F;
+            margin-left: 5px;
+        }
+
+        .play-button-text {
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Video Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.92);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .video-modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .video-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            background-color: #1a1a1a;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .video-modal-header {
+            background: linear-gradient(135deg, #146D6F 0%, #0d4d4f 100%);
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .video-modal-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .video-modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .video-modal-close:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .video-modal-body {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background-color: #000;
+        }
+
+        .video-modal-body iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 16px;
+        }
+
+        .description-content {
+            text-align: left;
+        }
+
+        .description-content h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #146D6F;
+            margin-bottom: 10px;
+        }
+
+        .description-content p {
+            font-size: 13px;
+            color: #146D6F;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* Map Section */
+        .map-section {
+            background-color: #FFEDBC;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .map-wrapper {
+            max-width: 380px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #E8F0F2 0%, #D5E3E8 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 16px;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background-color: #FFEDBC;
+            padding: 50px 20px 40px;
+            text-align: center;
+        }
+
+        .reviews-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFEBCF 100%);
+            border-radius: 24px;
+            padding: 28px 24px 30px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .reviews-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            gap: 12px;
+        }
+
+        .reviews-header-left {
+            text-align: left;
+        }
+
+        .reviews-header-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #146D6F;
+            margin-bottom: 4px;
+        }
+
+        .reviews-header-sub {
+            font-size: 13px;
+            color: #4a6969;
+        }
+
+        .reviews-summary {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reviews-score {
+            font-size: 24px;
+            font-weight: 800;
+            color: #146D6F;
+        }
+
+        .reviews-stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .reviews-stars i {
+            color: #FFD700;
+            font-size: 16px;
+        }
+
+        .reviews-count {
+            font-size: 12px;
+            color: #6b7575;
+        }
+
+        .reviews-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .review-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 16px 14px;
+            border-radius: 16px;
+            text-align: left;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .reviewer-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #146D6F, #2D8B8B);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: white;
+        }
+
+        .reviewer-avatar i {
+            font-size: 18px;
+        }
+
+        .reviewer-main {
+            flex: 1;
+        }
+
+        .reviewer-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 2px;
+        }
+
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .review-stars i {
+            font-size: 13px;
+            color: #FFD700;
+        }
+
+        .review-date {
+            font-size: 11px;
+            color: #7a8484;
+        }
+
+        .review-text {
+            font-size: 13px;
+            color: #2f3b3b;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #FFEDBC;
+            color: white;
+            padding: 0;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-content {
+            background-color: var(--dark-navy);
+            border-radius: 24px;
+            padding: 35px 30px 30px;
+            text-align: left;
+        }
+
+        .footer-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo-icon {
+            width: 65px;
+            height: 65px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 5px;
+        }
+
+        .footer-logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .footer-brand-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .footer-brand-sub {
+            font-size: 13px;
+            font-weight: 400;
+            color: white;
+            opacity: 0.95;
+        }
+
+        .footer-tagline {
+            font-size: 15px;
+            margin-bottom: 25px;
+            color: white;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .footer-info {
+            margin-bottom: 25px;
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .footer-item i {
+            margin-top: 3px;
+            flex-shrink: 0;
+            font-size: 20px;
+            width: 24px;
+            color: white;
+        }
+
+        .footer-item-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .footer-item-text {
+            font-size: 13px;
+            font-weight: 400;
+            color: white;
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            opacity: 0.8;
+        }
+
+        .social-icon i {
+            font-size: 28px;
+        }
+
+        /* Desktop Styles */
+        @media (min-width: 769px) {
+            .mobile-header {
+                display: none;
+            }
+
+            .desktop-header {
+                display: block;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                margin-top: 80px;
+                margin-left: 0;
+            }
+
+            .hero-section {
+                height: calc(100vh - 80px);
+            }
+
+            .hero-title {
+                font-size: 64px;
+                top: 120px;
+            }
+
+            .btn-tentang-kami {
+                padding: 20px 50px;
+                font-size: 18px;
+                bottom: 35%;
+            }
+
+            .welcome-section {
+                padding: 80px 40px 60px;
+            }
+
+            .logo-circle {
+                width: 240px;
+                height: 240px;
+            }
+
+            .welcome-title {
+                font-size: 32px;
+                margin-bottom: 30px;
+            }
+
+            .welcome-text {
+                font-size: 16px;
+                max-width: 700px;
+                margin-bottom: 40px;
+            }
+
+            .features-title {
+                font-size: 22px;
+                margin-bottom: 28px;
+            }
+
+            .features-grid {
+                max-width: 520px;
+                padding: 32px 26px;
+                gap: 18px;
+            }
+
+            .feature-card {
+                padding: 22px 20px;
+            }
+
+            .feature-icon {
+                width: 70px;
+                height: 70px;
+            }
+
+            .feature-icon i {
+                font-size: 32px;
+            }
+
+            .description-section,
+            .map-section,
+            .reviews-section {
+                padding: 70px 40px 60px;
+            }
+
+            .description-wrapper,
+            .map-wrapper {
+                max-width: 650px;
+                padding: 32px 28px;
+            }
+
+            .video-container {
+                height: 280px;
+                margin-bottom: 28px;
+            }
+
+            .map-container {
+                height: 320px;
+            }
+
+            .reviews-wrapper {
+                padding: 30px 30px 32px;
+            }
+
+            .reviews-list {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .review-card {
+                padding: 16px 14px;
+            }
+
+            .footer-container {
+                max-width: 650px;
+            }
+
+            .footer-content {
+                padding: 45px 40px 40px;
+            }
+        }
+
+        /* Tablet Styles */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .hero-title {
+                font-size: 48px;
+                top: 90px;
+            }
+
+            .btn-tentang-kami {
+                padding: 16px 38px;
+                font-size: 16px;
+            }
+
+            .logo-circle {
+                width: 210px;
+                height: 210px;
+            }
+
+            .welcome-title {
+                font-size: 26px;
+            }
+
+            .welcome-text {
+                font-size: 15px;
+                max-width: 500px;
+            }
+
+            .features-grid {
+                max-width: 450px;
+                padding: 28px 22px;
+            }
+
+            .description-wrapper,
+            .map-wrapper,
+            .reviews-wrapper {
+                max-width: 500px;
+            }
+
+            .reviews-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .video-container {
+                height: 250px;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 36px;
+                top: 70px;
+                padding: 0 15px;
+            }
+
+            .btn-tentang-kami {
+                padding: 14px 32px;
+                font-size: 15px;
+            }
+
+            .logo-circle {
+                width: 180px;
+                height: 180px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Desktop Header -->
+    <header class="desktop-header">
+        <nav class="desktop-nav">
+            <a href="#home" class="desktop-logo">
+                <img src="IMG/index/logo.jpeg" alt="ParangVista Logo">
+                <span>ParangVista</span>
+            </a>
+            <ul class="desktop-menu">
+                <li><a href="#home" class="menu-link active">Halaman Utama</a></li>
+                <li><a href="#tentang" class="menu-link">Tentang Kami</a></li>
+                <li><a href="#deskripsi" class="menu-link">Deskripsi</a></li>
+                <li><a href="#map" class="menu-link">Peta</a></li>
+                <li><a href="#ulasan" class="menu-link">Ulasan</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <button class="hamburger-btn" id="hamburgerBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="mobile-logo">
+            <img src="IMG/index/logo.jpeg" alt="ParangVista Logo">
+            <span>ParangVista</span>
+        </div>
+    </header>
+
+    <!-- Sidebar - REDESIGNED -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <img src="IMG/index/logo.jpeg" alt="ParangVista Logo">
+                <div class="sidebar-logo-text">
+                    <div class="sidebar-logo-title">ParangVista</div>
+                    <div class="sidebar-logo-subtitle">Menu Halaman Utama</div>
+                </div>
+            </div>
+            <button class="close-btn" id="closeBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#home" class="menu-link active"><i class="fas fa-home"></i> Halaman Utama</a></li>
+            <li><a href="#tentang" class="menu-link"><i class="fas fa-info-circle"></i> Tentang Kami</a></li>
+            <li><a href="#deskripsi" class="menu-link"><i class="fas fa-file-alt"></i> Deskripsi</a></li>
+            <li><a href="#map" class="menu-link"><i class="fas fa-map-marked-alt"></i> Peta</a></li>
+            <li><a href="#ulasan" class="menu-link"><i class="fas fa-star"></i> Ulasan</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-content">
+                <div class="sidebar-footer-title">ParangVista</div>
+                <div class="sidebar-footer-text">Jelajahi kisah, mitos, dan budaya pantai Parangtritis.</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero -->
+        <section class="hero-section" id="home">
+            <h1 class="hero-title">Pantai<br>Parangtritis</h1>
+            <button class="btn-tentang-kami">Tentang Kami</button>
+        </section>
+
+        <!-- Welcome / Fitur -->
+        <section class="welcome-section" id="tentang">
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <img src="IMG/index/logo.jpeg" alt="ParangVista Logo" class="logo-icon">
+                </div>
+            </div>
+
+            <h2 class="welcome-title">WELCOME</h2>
+            <p class="welcome-text">
+                Selamat datang di website kami. Di sini terdapat berbagai informasi menarik yang dapat kalian akses.
+            </p>
+
+            <div class="features-grid">
+                <h3 class="features-title">Fitur yang disediakan</h3>
+
+                <a href="component/Realtime/WEB_UIUX/realtime.html" class="feature-link">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Informasi Waktu</h4>
+                            <p>Informasi kondisi dan update terbaru bagi wisatawan.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="component/login/Loginmahasiswa.html" class="feature-link">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Pembelajaran</h4>
+                            <p>Video pembelajaran dan kuis interaktif seputar budaya bahari.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="component/konten/landing.html" class="feature-link">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Konten</h4>
+                            <p>Kumpulan video dan dokumentasi visual Pantai Parangtritis.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Deskripsi -->
+        <section class="description-section" id="deskripsi">
+            <div class="description-wrapper">
+                <h3 class="section-title">Deskripsi</h3>
+
+                <div class="video-container" id="videoThumbnail">
+                    <div class="play-button-wrapper">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <span class="play-button-text">Tonton Video</span>
+                    </div>
+                </div>
+                <div class="description-content">
+                    <h4>Pantai Parangtritis</h4>
+                    <p>
+                        Pantai Parangtritis adalah salah satu destinasi wisata paling ikonik di Yogyakarta. 
+                        Terletak sekitar 27 km di selatan Kota Yogyakarta, pantai ini menawarkan hamparan 
+                        pasir hitam vulkanis yang luas, ombak yang kuat, serta panorama matahari terbenam 
+                        yang memukau.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map -->
+        <section class="map-section" id="map">
+            <div class="map-wrapper">
+                <h3 class="section-title">Peta Pantai Parangtritis</h3>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.5654891562147!2d110.32845931477682!3d-8.024455894207108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7b4414e98c9885%3A0x5027a76e356f4a0!2sPantai%20Parangtritis!5e0!3m2!1sid!2sid!4v1642000000000!5m2!1sid!2sid" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ulasan -->
+        <section class="reviews-section" id="ulasan">
+            <div class="reviews-wrapper">
+                <div class="reviews-header">
+                    <div class="reviews-header-left">
+                        <div class="reviews-header-title">Ulasan Wisatawan</div>
+                        <div class="reviews-header-sub">Pendapat pengunjung tentang pengalaman mereka di Parangtritis.</div>
+                    </div>
+                    <div class="reviews-summary">
+                        <span class="reviews-score">4.8</span>
+                        <div>
+                            <div class="reviews-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="reviews-count">dari 120+ ulasan</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reviews-list">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="reviewer-main">
+                                <div class="reviewer-name">Anton</div>
+                                <div class="review-meta">
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span class="review-date">12 Nov 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">
+                            Pantai yang sangat bersih dan indah! Sunset di sini benar-benar worth it untuk dinikmati.
+                        </p>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="reviewer-main">
+                                <div class="reviewer-name">Sinta</div>
+                                <div class="review-meta">
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="review-date">05 Nov 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">
+                            Suasananya tenang, cocok untuk quality time bareng keluarga. Akses juga cukup mudah.
+                        </p>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="reviewer-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="reviewer-main">
+                                <div class="reviewer-name">Bagus</div>
+                                <div class="review-meta">
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span class="review-date">28 Okt 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">
+                            Ombaknya cukup besar, tapi ada banyak spot foto yang bagus. Wajib cobain naik bendi di sore hari.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-content">
+                    <div class="footer-header">
+                        <div class="footer-logo-icon">
+                            <img src="IMG/index/logo.jpeg" alt="ParangVista Logo">
+                        </div>
+                        <div class="footer-brand">
+                            <div class="footer-brand-name">ParangVista</div>
+                            <div class="footer-brand-sub">by DPTEI FT UNY</div>
+                        </div>
+                    </div>
+                    
+                    <p class="footer-tagline">Virtual Guided Tour & Storytelling Budaya Bahari</p>
+                    
+                    <div class="footer-info">
+                        <div class="footer-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <div class="footer-item-title">DPTEI FT UNY</div>
+                                <div class="footer-item-text">
+                                    JL Karangmalang No 15, Karang Gayam, Caturtunggal, Kec. Depok,<br>
+                                    Kabupaten Sleman, Daerah Istimewa Yogyakarta 55281
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <div class="footer-item-text">+62 812 2768 9059</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Video Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <div class="video-modal-header">
+                <h3 class="video-modal-title">Video Pantai Parangtritis</h3>
+                <button class="video-modal-close" id="closeVideoModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="video-modal-body">
+                <div class="video-loading">Memuat video...</div>
+                <iframe 
+                    id="videoFrame"
+                    src="" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const sidebar = document.getElementById('sidebar');
+        const closeBtn = document.getElementById('closeBtn');
+        const overlay = document.getElementById('overlay');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        // Store scroll position
+        let scrollPosition = 0;
+
+        function openSidebar() {
+            // Save current scroll position
+            scrollPosition = window.pageYOffset;
+            
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+            document.body.classList.add('sidebar-open');
+            
+            // Set body top to negative scroll position to maintain visual position
+            document.body.style.top = `-${scrollPosition}px`;
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.classList.remove('sidebar-open');
+            
+            // Restore scroll position
+            document.body.style.top = '';
+            window.scrollTo(0, scrollPosition);
+        }
+
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', openSidebar);
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeSidebar);
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', closeSidebar);
+        }
+
+        // Tutup sidebar saat klik link di mobile
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 769) {
+                    setTimeout(() => {
+                        closeSidebar();
+                    }, 300);
+                }
+            });
+        });
+
+        // Smooth scrolling dengan offset header
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (!href || href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const width = window.innerWidth;
+                    let offset = 56;
+                    if (width >= 1200) {
+                        offset = 86;
+                    } else if (width >= 769) {
+                        offset = 80;
+                    }
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Tombol "Tentang Kami" → scroll ke section #tentang
+        const tentangKamiBtn = document.querySelector('.btn-tentang-kami');
+        if (tentangKamiBtn) {
+            tentangKamiBtn.addEventListener('click', () => {
+                const welcomeSection = document.querySelector('#tentang');
+                if (welcomeSection) {
+                    const width = window.innerWidth;
+                    let offset = 56;
+                    if (width >= 1200) {
+                        offset = 86;
+                    } else if (width >= 769) {
+                        offset = 80;
+                    }
+                    const targetPosition = welcomeSection.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        }
+
+        // Video Modal Functionality
+        const videoThumbnail = document.getElementById('videoThumbnail');
+        const videoModal = document.getElementById('videoModal');
+        const closeVideoModal = document.getElementById('closeVideoModal');
+        const videoFrame = document.getElementById('videoFrame');
+        
+        // URL video YouTube (ganti dengan URL video Anda)
+        const videoURL = 'https://youtu.be/j0xqcHzjBXM?si=_eW_IX2kQOyOMgJf';
+        
+        // Buka modal video
+        if (videoThumbnail) {
+            videoThumbnail.addEventListener('click', () => {
+                videoModal.classList.add('active');
+                videoFrame.src = videoURL;
+                document.body.classList.add('sidebar-open');
+            });
+        }
+        
+        // Tutup modal video
+        function closeVideo() {
+            videoModal.classList.remove('active');
+            videoFrame.src = '';
+            document.body.classList.remove('sidebar-open');
+        }
+        
+        if (closeVideoModal) {
+            closeVideoModal.addEventListener('click', closeVideo);
+        }
+        
+        // Tutup modal saat klik di luar konten
+        if (videoModal) {
+            videoModal.addEventListener('click', (e) => {
+                if (e.target === videoModal) {
+                    closeVideo();
+                }
+            });
+        }
+        
+        // Tutup modal dengan tombol ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+                closeVideo();
+            }
+        });
+
+        // Active menu on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const isMobile = window.innerWidth < 769;
+            const scrollPos = window.pageYOffset + (isMobile ? 100 : 150);
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    menuLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        console.log('ParangVista loaded successfully!');
+    </script>
+</body>
+</html>

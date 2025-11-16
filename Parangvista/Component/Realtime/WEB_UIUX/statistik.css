@@ -1,0 +1,73 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+/* BODY */
+body {
+  background-color: #ffedbc; /* warna latar mirip frame */
+  color: #222;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  background-color: #166e6d;
+  color: white;
+  padding: 14px 16px;
+}
+
+.header h1 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.back-icon {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* KONTEN UTAMA */
+.container {
+  padding: 16px;
+}
+
+.container h2 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.chart-box {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+canvas {
+  width: 100%;
+  height: 200px;
+}
+
+/* DESKRIPSI */
+.description {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .container {
+    padding: 12px;
+  }
+  canvas {
+    height: 180px;
+  }
+}

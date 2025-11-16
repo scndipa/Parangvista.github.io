@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning - Pantai Parangtritis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Roboto", sans-serif;
+      background: linear-gradient(135deg, #ffedbc 0%, #fff5d6 100%);
+      min-height: 100vh;
+      padding-top: 90px; /* ruang untuk header pill fixed */
+    }
+
+    /* Header – pill 387x61, fixed di tengah */
+    .header {
+      background: #146d6f;
+      width: 387px;
+      height: 61px;
+      border-radius: 20px;
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      position: relative;
+    }
+
+    .logo {
+      font-family: "Inknut Antiqua", serif;
+      font-size: 20px;
+      font-weight: 40;
+      color: #fff;
+      position: absolute;
+      left: 33%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .menu-icon,
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      z-index: 95;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .menu-icon:hover {
+      transform: scale(1.1);
+    }
+
+    .menu-icon:active {
+      transform: scale(0.95);
+    }
+
+    .user-avatar {
+      border: 2.5px solid #ffedbc;
+      border-radius: 50%;
+    }
+
+    .menu-icon svg {
+      width: 17px;
+      height: 13px;
+      pointer-events: none;
+    }
+
+    .user-avatar svg {
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+    }
+
+    /* ===== SIDEBAR (versi seperti admin) ===== */
+
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 1200; /* di atas header */
+    }
+
+    .sidebar-overlay.active {
+      display: block;
+    }
+
+    .sidebar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 80%;
+      background: linear-gradient(135deg, #1a7272, #146d6f);
+      color: #fff;
+      border-top-right-radius: 24px;
+      border-bottom-right-radius: 24px;
+      padding: 18px 18px 24px;
+      box-shadow: 6px 0 20px rgba(0, 0, 0, 0.35);
+      transform: translateX(-100%);
+      transition: transform 0.25s ease-out;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sidebar-overlay.active .sidebar {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-title {
+      font-family: "Inknut Antiqua", serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-sub {
+      font-family: "Roboto", sans-serif;
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .sidebar-close {
+      border: none;
+      background: rgba(0, 0, 0, 0.12);
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .sidebar-menu {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .sidebar-item {
+      padding: 8px 10px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .sidebar-item span.icon {
+      font-size: 17px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .sidebar-item:hover {
+      background: rgba(255, 237, 188, 0.18);
+      transform: translateX(2px);
+    }
+
+    .sidebar-item.active {
+      background: rgba(255, 237, 188, 0.24);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      font-size: 11px;
+      opacity: 0.9;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .sidebar-footer strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* Welcome Section */
+    .welcome-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      margin-bottom: 2rem;
+      border-left: 5px solid #146d6f;
+    }
+
+    .welcome-section h1 {
+      color: #146d6f;
+      margin-bottom: 0.5rem;
+      font-size: 2rem;
+    }
+
+    .welcome-section p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #146d6f, #1a8b8d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffedbc;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .stat-info h3 {
+      font-size: 1.8rem;
+      color: #146d6f;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-info p {
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    /* === MODUL PEMBELAJARAN === */
+    .modules-wrapper {
+      max-width: 460px;
+      margin: 0 auto 2rem;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      padding: 1.5rem 1.25rem 1.75rem;
+    }
+
+    .modules-header {
+      margin-bottom: 1rem;
+    }
+
+    .modules-header-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #146d6f;
+      margin-bottom: 0.35rem;
+    }
+
+    .modules-header-divider {
+      height: 2px;
+      width: 100%;
+      background: #e1e6e6;
+      border-radius: 999px;
+    }
+
+    .modules-list {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .module-card {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .module-thumbnail {
+      width: 100%;
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .module-thumbnail.mod-1 {
+      background-image: url("../../IMG/learning/modul1.jpg");
+    }
+
+    .module-thumbnail.mod-2 {
+      background-image: url("../../IMG/learning/modul2.jpg");
+    }
+
+    .module-thumbnail.mod-3 {
+      background-image: url("../../IMG/learning/modul3.jpg");
+    }
+
+    .module-content {
+      padding: 1rem 1rem 1.1rem;
+      background: #f9fbfb;
+    }
+
+    .module-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #146d6f;
+      margin-bottom: 0.35rem;
+    }
+
+    .module-desc {
+      font-size: 0.8rem;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 0.9rem;
+    }
+
+    .module-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-size: 0.72rem;
+      color: #777;
+      margin-bottom: 0.9rem;
+    }
+
+    .module-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .module-btn {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      background: #146d6f;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .module-btn:hover {
+      background: #1a8b8d;
+      transform: translateY(-1px);
+    }
+
+    /* Progress + Leaderboard Section */
+    .extra-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .progress-card,
+    .leaderboard-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      padding: 1.7rem 1.5rem;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .section-heading h3 {
+      font-size: 1.05rem;
+      color: #146d6f;
+    }
+
+    .section-heading span {
+      font-size: 0.85rem;
+      color: #999;
+      cursor: pointer;
+    }
+
+    /* Progress list */
+    .progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .progress-item {
+      padding: 0.75rem 0.3rem;
+      border-radius: 10px;
+    }
+
+    .progress-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .progress-module-title {
+      font-size: 0.9rem;
+      color: #244444;
+      font-weight: 600;
+    }
+
+    .progress-percent {
+      font-size: 0.8rem;
+      color: #146d6f;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: #f0f0f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #146d6f, #1a8b8d);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* Leaderboard */
+    .leaderboard-card {
+      background: linear-gradient(135deg, #ffffff 0%, #ffefd4 100%);
+    }
+
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.7rem;
+    }
+
+    .leaderboard-item {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      font-size: 0.9rem;
+    }
+
+    .leaderboard-item .left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .leaderboard-rank {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #146d6f;
+      color: #ffedbc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .leaderboard-name {
+      font-weight: 600;
+      color: #244444;
+    }
+
+    .leaderboard-points {
+      font-size: 0.85rem;
+      color: #777;
+    }
+
+    .your-rank {
+      border: 1px dashed #146d6f;
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .your-rank .leaderboard-name {
+      color: #146d6f;
+    }
+
+    /* Leaderboard Full Page */
+    .leaderboard-page {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .leaderboard-full {
+      background: linear-gradient(135deg, #ffffff 0%, #ffefd4 100%);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .leaderboard-full h1 {
+      color: #146d6f;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .leaderboard-full .subtitle {
+      color: #666;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .leaderboard-full .leaderboard-list {
+      gap: 0.8rem;
+    }
+
+    .leaderboard-full .leaderboard-item {
+      padding: 1rem 1.2rem;
+      font-size: 1rem;
+    }
+
+    .leaderboard-full .leaderboard-rank {
+      width: 32px;
+      height: 32px;
+      font-size: 1rem;
+    }
+
+    .leaderboard-full .leaderboard-name {
+      font-size: 1.05rem;
+    }
+
+    .leaderboard-full .leaderboard-points {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .podium-section {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 1rem;
+    }
+
+    .podium-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      max-width: 140px;
+    }
+
+    .podium-item.second {
+      order: 1;
+    }
+
+    .podium-item.first {
+      order: 2;
+    }
+
+    .podium-item.third {
+      order: 3;
+    }
+
+    .podium-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #146d6f, #1a8b8d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      position: relative;
+      border: 4px solid white;
+    }
+
+    .podium-item.first .podium-avatar {
+      width: 90px;
+      height: 90px;
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      color: #146d6f;
+    }
+
+    .podium-rank-badge {
+      position: absolute;
+      bottom: -5px;
+      right: -5px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #146d6f;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      border: 3px solid white;
+    }
+
+    .podium-item.first .podium-rank-badge {
+      background: #ffd700;
+      color: #146d6f;
+      width: 32px;
+      height: 32px;
+      font-size: 0.9rem;
+    }
+
+    .podium-info {
+      text-align: center;
+    }
+
+    .podium-name {
+      font-weight: 700;
+      color: #146d6f;
+      margin-bottom: 0.25rem;
+      font-size: 0.95rem;
+    }
+
+    .podium-points {
+      color: #666;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .podium-stand {
+      width: 100%;
+      background: linear-gradient(135deg, #146d6f, #1a8b8d);
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
+
+    .podium-item.first .podium-stand {
+      height: 100px;
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      color: #146d6f;
+      font-size: 2.5rem;
+    }
+
+    .podium-item.second .podium-stand {
+      height: 80px;
+      font-size: 2rem;
+    }
+
+    .podium-item.third .podium-stand {
+      height: 60px;
+      font-size: 1.8rem;
+    }
+
+    /* Back to Home Button */
+    .back-home-btn {
+      background: #146d6f;
+      color: white;
+      padding: 0.7rem 1.2rem;
+      border: none;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 3px 10px rgba(20, 109, 111, 0.3);
+      transition: all 0.3s ease;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-home-btn:hover {
+      background: #1a8b8d;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(20, 109, 111, 0.4);
+    }
+
+    .back-home-btn:active {
+      transform: translateY(0);
+    }
+
+    .back-home-btn .icon {
+      font-size: 1rem;
+    }
+
+    /* Module Detail Page */
+    .module-detail {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      max-width: 900px;
+      margin: 0 auto 3rem;
+    }
+
+    .back-btn {
+      background: #146d6f;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .back-btn:hover {
+      background: #1a8b8d;
+    }
+
+    .video-container {
+      width: 100%;
+      height: 500px;
+      background: #000;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .video-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .module-description {
+      margin-bottom: 2rem;
+    }
+
+    .module-description h2 {
+      color: #146d6f;
+      margin-bottom: 1rem;
+    }
+
+    .module-description p {
+      color: #666;
+      line-height: 1.8;
+    }
+
+    /* Quiz Section */
+    .quiz-section {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-top: 2rem;
+    }
+
+    .quiz-section h2 {
+      color: #146d6f;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .quiz-info {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #146d6f;
+    }
+
+    .quiz-info p {
+      color: #666;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .start-quiz-btn {
+      background: #146d6f;
+      color: white;
+      padding: 1.2rem 2rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    .start-quiz-btn:hover {
+      background: #1a8b8d;
+      transform: translateY(-2px);
+    }
+
+    .quiz-container {
+      display: none;
+    }
+
+    .quiz-container.active {
+      display: block;
+    }
+
+    .question-card {
+      background: white;
+      padding: 2rem 1.5rem;
+      border-radius: 15px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .question-number {
+      background: #146d6f;
+      color: white;
+      padding: 0.7rem 1.3rem;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .question-text {
+      color: #146d6f;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .option {
+      padding: 1.3rem 1.2rem;
+      background: #f8f9fa;
+      border: 3px solid transparent;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1rem;
+    }
+
+    .option:hover {
+      background: #ffedbc;
+      border-color: #146d6f;
+      transform: translateX(5px);
+    }
+
+    .option.selected {
+      background: #ffedbc;
+      border-color: #146d6f;
+      box-shadow: 0 4px 12px rgba(20, 109, 111, 0.2);
+    }
+
+    .option-label {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #146d6f;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .option.selected .option-label {
+      background: #1a8b8d;
+      transform: scale(1.1);
+    }
+
+    .quiz-navigation {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .quiz-nav-btn {
+      flex: 1;
+      padding: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .prev-btn {
+      background: #e0e0e0;
+      color: #666;
+    }
+
+    .prev-btn:hover {
+      background: #d0d0d0;
+      transform: translateY(-2px);
+    }
+
+    .next-btn,
+    .submit-btn {
+      background: #146d6f;
+      color: white;
+    }
+
+    .next-btn:hover,
+    .submit-btn:hover {
+      background: #1a8b8d;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(20, 109, 111, 0.3);
+    }
+
+    /* Result Modal */
+    .result-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .result-modal.active {
+      display: flex;
+    }
+
+    .result-content {
+      background: white;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .result-icon {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+    }
+
+    .result-content h2 {
+      color: #146d6f;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .score-display {
+      font-size: 4rem;
+      color: #146d6f;
+      font-weight: 700;
+      margin: 1rem 0;
+    }
+
+    .points-earned {
+      background: linear-gradient(135deg, #146d6f, #1a8b8d);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin: 1.5rem 0;
+    }
+
+    .points-earned h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .points-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .result-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .result-btn {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .retry-btn {
+      background: #e0e0e0;
+      color: #666;
+    }
+
+    .retry-btn:hover {
+      background: #d0d0d0;
+    }
+
+    .back-dashboard-btn {
+      background: #146d6f;
+      color: white;
+    }
+
+    .back-dashboard-btn:hover {
+      background: #1a8b8d;
+    }
+
+    /* Confirmation Modal */
+    .confirmation-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2500;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .confirmation-modal.active {
+      display: flex;
+    }
+
+    .confirmation-content {
+      background: #f5f5f5;
+      border-radius: 12px;
+      max-width: 400px;
+      width: 100%;
+      padding: 2rem 1.8rem 1.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    .confirmation-content h3 {
+      color: #146d6f;
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .confirmation-content p {
+      color: #333;
+      line-height: 1.5;
+      margin-bottom: 1.8rem;
+      font-size: 0.95rem;
+    }
+
+    .confirmation-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+    }
+
+    .confirm-btn {
+      padding: 0.7rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      min-width: 90px;
+    }
+
+    .cancel-confirm-btn {
+      background: white;
+      color: #146d6f;
+      border: 1px solid #ddd;
+    }
+
+    .cancel-confirm-btn:hover {
+      background: #f8f8f8;
+      border-color: #146d6f;
+      transform: translateY(-1px);
+    }
+
+    .yes-confirm-btn {
+      background: #146d6f;
+      color: white;
+    }
+
+    .yes-confirm-btn:hover {
+      background: #1a8b8d;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(20, 109, 111, 0.3);
+    }
+
+    /* Responsive */
+    @media (min-width: 900px) {
+      .extra-grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .header {
+        width: calc(100% - 24px);
+      }
+
+      .video-container {
+        height: 250px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .result-content {
+        padding: 2rem 1rem;
+      }
+
+      .score-display {
+        font-size: 3rem;
+      }
+
+      .confirmation-content {
+        padding: 1.8rem 1.5rem 1.5rem;
+        max-width: 90%;
+      }
+
+      .confirmation-content h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .confirmation-content p {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .confirmation-buttons {
+        gap: 0.8rem;
+      }
+
+      .confirm-btn {
+        flex: 1;
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        min-width: auto;
+      }
+
+      .quiz-section {
+        padding: 1.2rem;
+      }
+
+      .quiz-section h2 {
+        font-size: 1.3rem;
+      }
+
+      .quiz-info {
+        padding: 1.2rem;
+      }
+
+      .quiz-info p {
+        font-size: 0.95rem;
+      }
+
+      .start-quiz-btn {
+        padding: 1.1rem 1.5rem;
+        font-size: 1.05rem;
+      }
+
+      .question-card {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .question-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .question-number {
+        padding: 0.6rem 1.1rem;
+        font-size: 0.9rem;
+      }
+
+      .question-text {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .option {
+        padding: 1.2rem 1rem;
+        font-size: 0.95rem;
+      }
+
+      .option-label {
+        width: 36px;
+        height: 36px;
+        font-size: 0.95rem;
+      }
+
+      .quiz-navigation {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .quiz-nav-btn {
+        padding: 1.1rem;
+        font-size: 1rem;
+      }
+
+      .podium-section {
+        gap: 0.5rem;
+        padding: 0.5rem;
+      }
+
+      .podium-item {
+        max-width: 100px;
+      }
+
+      .podium-avatar {
+        width: 55px;
+        height: 55px;
+        font-size: 1.5rem;
+        border: 3px solid white;
+      }
+
+      .podium-item.first .podium-avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+      }
+
+      .podium-rank-badge {
+        width: 24px;
+        height: 24px;
+        font-size: 0.7rem;
+        border: 2px solid white;
+      }
+
+      .podium-item.first .podium-rank-badge {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+      }
+
+      .podium-name {
+        font-size: 0.85rem;
+      }
+
+      .podium-points {
+        font-size: 0.75rem;
+      }
+
+      .podium-stand {
+        border-radius: 6px 6px 0 0;
+      }
+
+      .podium-item.first .podium-stand {
+        height: 80px;
+        font-size: 2rem;
+      }
+
+      .podium-item.second .podium-stand {
+        height: 65px;
+        font-size: 1.6rem;
+      }
+
+      .podium-item.third .podium-stand {
+        height: 50px;
+        font-size: 1.4rem;
+      }
+
+      .leaderboard-full {
+        padding: 1.5rem;
+      }
+
+      .leaderboard-full h1 {
+        font-size: 1.5rem;
+      }
+
+      .leaderboard-full .subtitle {
+        font-size: 0.9rem;
+      }
+
+      .leaderboard-full .leaderboard-item {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+      }
+
+      .leaderboard-full .leaderboard-rank {
+        width: 28px;
+        height: 28px;
+        font-size: 0.85rem;
+      }
+
+      .leaderboard-full .leaderboard-name {
+        font-size: 0.95rem;
+      }
+
+      .leaderboard-full .leaderboard-points {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .quiz-section h2 {
+        font-size: 1.2rem;
+      }
+
+      .question-text {
+        font-size: 1rem;
+      }
+
+      .option {
+        padding: 1.1rem 0.9rem;
+        font-size: 0.9rem;
+      }
+
+      .option-label {
+        width: 34px;
+        height: 34px;
+        font-size: 0.9rem;
+      }
+
+      .confirmation-content {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .confirmation-content h3 {
+        font-size: 1.1rem;
+      }
+
+      .confirmation-content p {
+        font-size: 0.88rem;
+      }
+
+      .confirm-btn {
+        padding: 0.7rem 0.8rem;
+        font-size: 0.9rem;
+      }
+
+      .podium-section {
+        gap: 0.3rem;
+        padding: 0.3rem;
+      }
+
+      .podium-item {
+        max-width: 85px;
+      }
+
+      .podium-avatar {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+      }
+
+      .podium-item.first .podium-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+      }
+
+      .podium-name {
+        font-size: 0.75rem;
+      }
+
+      .podium-points {
+        font-size: 0.7rem;
+      }
+
+      .podium-item.first .podium-stand {
+        height: 70px;
+        font-size: 1.8rem;
+      }
+
+      .podium-item.second .podium-stand {
+        height: 55px;
+        font-size: 1.4rem;
+      }
+
+      .podium-item.third .podium-stand {
+        height: 45px;
+        font-size: 1.2rem;
+      }
+
+      .leaderboard-full {
+        padding: 1rem;
+      }
+
+      .leaderboard-full h1 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="menu-icon" onclick="toggleMenu()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="13" viewBox="0 0 17 13" fill="none">
+          <path d="M5.72705 0.600006H15.5179" stroke="#FFEDBC" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M0.600098 6.31H15.5175" stroke="#FFEDBC" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M0.600098 12.03H15.5175" stroke="#FFEDBC" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="logo">ParangVista</div>
+      <div class="user-info">
+        <div class="user-avatar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFEDBC" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR (baru, seperti admin) -->
+  <div class="sidebar-overlay" id="sidebarOverlay">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title-block">
+          <div class="sidebar-title">ParangVista</div>
+          <div class="sidebar-sub">Portal Pembelajaran Parangtritis</div>
+        </div>
+        <button class="sidebar-close" onclick="toggleMenu()">✕</button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="sidebar-item" id="navDashboard" onclick="showPage('dashboard');">
+          <span class="icon">🏠</span>
+          <span>Halaman Utama</span>
+        </div>
+        <div class="sidebar-item" id="navModules" onclick="showPage('modules');">
+          <span class="icon">📚</span>
+          <span>Modul</span>
+        </div>
+        <div class="sidebar-item" id="navProgress" onclick="scrollToSection('progressSection');">
+          <span class="icon">📈</span>
+          <span>Progress</span>
+        </div>
+        <div class="sidebar-item" id="navLeaderboard" onclick="showPage('leaderboard');">
+          <span class="icon">⭐</span>
+          <span>Peringkat</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>ParangVista</strong>
+        Portal pembelajaran ekowisata Pantai Parangtritis.
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Dashboard Page -->
+    <div class="page active" id="dashboardPage">
+      <button class="back-home-btn" onclick="goToHomePage()">
+        <span class="icon">←</span>
+        <span class="text">Kembali ke halaman utama</span>
+      </button>
+
+      <div class="welcome-section" id="dashboardTop">
+        <h1>Selamat Datang di Learning Portal</h1>
+        <p>Pelajari lebih dalam tentang Pantai Parangtritis melalui video edukatif dan quiz interaktif</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">3</div>
+          <div class="stat-info">
+            <h3>Modul</h3>
+            <p>Materi Tersedia</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">3</div>
+          <div class="stat-info">
+            <h3>Quiz</h3>
+            <p>Latihan Soal</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" id="progressPercent">0%</div>
+          <div class="stat-info">
+            <h3>Progress</h3>
+            <p>Penyelesaian</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-info">
+            <h3 id="totalPoints">0</h3>
+            <p>Total Poin</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modul Pembelajaran -->
+      <section class="modules-wrapper" id="modulesSection">
+        <div class="modules-header">
+          <div class="modules-header-title">Modul Pembelajaran</div>
+          <div class="modules-header-divider"></div>
+        </div>
+
+        <div class="modules-list">
+          <div class="module-card" onclick="openModule(1)">
+            <div class="module-thumbnail mod-1"></div>
+            <div class="module-content">
+              <div class="module-title">Modul 1 : Ekosistem Pantai Selatan</div>
+              <p class="module-desc">
+                Pelajari tentang ekosistemnya unik yang ada di pantai Parangtritis dan sekitarnya.
+              </p>
+              <div class="module-meta">
+                <span>📹 Video: 12 menit</span>
+                <span>📝 Quiz: 5 soal</span>
+              </div>
+              <button class="module-btn">Mulai Belajar</button>
+            </div>
+          </div>
+
+          <div class="module-card" onclick="openModule(2)">
+            <div class="module-thumbnail mod-2"></div>
+            <div class="module-content">
+              <div class="module-title">Modul 2 : Sejarah Pantai Parangtritis</div>
+              <p class="module-desc">
+                Pelajari tentang sejarah dan perkembangan Pantai Parangtritis dari masa ke masa.
+              </p>
+              <div class="module-meta">
+                <span>📹 Video: 25 menit</span>
+                <span>📝 Quiz: 5 soal</span>
+              </div>
+              <button class="module-btn">Mulai Belajar</button>
+            </div>
+          </div>
+
+          <div class="module-card" onclick="openModule(3)">
+            <div class="module-thumbnail mod-3"></div>
+            <div class="module-content">
+              <div class="module-title">Modul 3 : Legenda Ratu Kidul</div>
+              <p class="module-desc">
+                Mengenal legenda mistis Nyi Roro Kidul yang melegenda di pantai selatan dan sekitarnya.
+              </p>
+              <div class="module-meta">
+                <span>📹 Video: 30 menit</span>
+                <span>📝 Quiz: 5 soal</span>
+              </div>
+              <button class="module-btn">Mulai Belajar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress + Leaderboard -->
+      <div class="extra-grid">
+        <div class="progress-card" id="progressSection">
+          <div class="section-heading">
+            <h3>Progress Pembelajaran</h3>
+            <span id="progressSummaryText">0 dari 3 modul selesai</span>
+          </div>
+          <div class="progress-list" id="progressList"></div>
+        </div>
+
+        <div class="leaderboard-card" id="leaderboardSection">
+          <div class="section-heading">
+            <h3>Peringkat</h3>
+            <span onclick="showPage('leaderboard')" style="cursor: pointer; color: #146d6f; font-weight: 600;">Lihat Semua</span>
+          </div>
+          <div class="leaderboard-list">
+            <div class="leaderboard-item">
+              <div class="left">
+                <div class="leaderboard-rank">1</div>
+                <div class="leaderboard-name">Ichi</div>
+              </div>
+              <div class="leaderboard-points">1350 Poin</div>
+            </div>
+            <div class="leaderboard-item">
+              <div class="left">
+                <div class="leaderboard-rank">2</div>
+                <div class="leaderboard-name">Yudi</div>
+              </div>
+              <div class="leaderboard-points">1200 Poin</div>
+            </div>
+            <div class="leaderboard-item">
+              <div class="left">
+                <div class="leaderboard-rank">3</div>
+                <div class="leaderboard-name">Anhar</div>
+              </div>
+              <div class="leaderboard-points">950 Poin</div>
+            </div>
+            <div class="leaderboard-item your-rank">
+              <div class="left">
+                <div class="leaderboard-rank">👤</div>
+                <div class="leaderboard-name">Kamu</div>
+              </div>
+              <div class="leaderboard-points">
+                <span id="leaderboardUserPoints">0</span> Poin
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module Detail Page -->
+    <div class="page" id="modulePage">
+      <div class="module-detail">
+        <button class="back-btn" onclick="backToModules()">← Kembali ke Dashboard</button>
+
+        <h1 id="moduleTitle" style="color: #146d6f; margin-bottom: 1.5rem;"></h1>
+
+        <div class="video-container" id="videoContainer">
+          <div class="video-placeholder">
+            <div>
+              <div style="font-size: 4rem; margin-bottom: 1rem;">🎬</div>
+              <p>Video Player</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="module-description">
+          <h2>Deskripsi Materi</h2>
+          <p id="moduleDescription"></p>
+        </div>
+
+        <div class="quiz-section">
+          <h2>📝 Quiz Interaktif</h2>
+
+          <div class="quiz-info" id="quizInfo">
+            <p><strong>Jumlah Soal:</strong> 5 pertanyaan</p>
+            <p><strong>Durasi:</strong> Tidak dibatasi waktu</p>
+            <p><strong>Poin:</strong> Maksimal 100 poin</p>
+            <p style="margin-top: 1rem; color: #146d6f;">Kerjakan quiz setelah menonton video untuk menguji pemahaman Anda!</p>
+            <button class="start-quiz-btn" onclick="startQuiz()">Mulai Quiz</button>
+          </div>
+
+          <div class="quiz-container" id="quizContainer">
+            <div class="question-card" id="questionCard">
+              <div class="question-header">
+                <span class="question-number" id="questionNumber">Soal 1 dari 5</span>
+              </div>
+              <div class="question-text" id="questionText"></div>
+              <div class="options" id="optionsContainer"></div>
+            </div>
+
+            <div class="quiz-navigation">
+              <button class="quiz-nav-btn prev-btn" id="prevBtn" onclick="prevQuestion()" style="display: none;">← Sebelumnya</button>
+              <button class="quiz-nav-btn next-btn" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+              <button class="quiz-nav-btn submit-btn" id="submitBtn" onclick="submitQuiz()" style="display: none;">Selesai Quiz</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaderboard Full Page -->
+    <div class="page" id="leaderboardPage">
+      <div class="leaderboard-page">
+        <button class="back-home-btn" onclick="showPage('dashboard')">
+          <span class="icon">←</span>
+          <span class="text">Kembali ke Dashboard</span>
+        </button>
+
+        <div class="leaderboard-full">
+          <h1>⭐ Leaderboard</h1>
+          <p class="subtitle">Peringkat pemain terbaik berdasarkan total poin</p>
+
+          <div class="podium-section">
+            <div class="podium-item second">
+              <div class="podium-avatar">
+                👤
+                <div class="podium-rank-badge">2</div>
+              </div>
+              <div class="podium-info">
+                <div class="podium-name">Yudi</div>
+                <div class="podium-points">1200 Poin</div>
+              </div>
+              <div class="podium-stand">🥈</div>
+            </div>
+
+            <div class="podium-item first">
+              <div class="podium-avatar">
+                👤
+                <div class="podium-rank-badge">1</div>
+              </div>
+              <div class="podium-info">
+                <div class="podium-name">Ichi</div>
+                <div class="podium-points">1350 Poin</div>
+              </div>
+              <div class="podium-stand">🏆</div>
+            </div>
+
+            <div class="podium-item third">
+              <div class="podium-avatar">
+                👤
+                <div class="podium-rank-badge">3</div>
+              </div>
+              <div class="podium-info">
+                <div class="podium-name">Anhar</div>
+                <div class="podium-points">950 Poin</div>
+              </div>
+              <div class="podium-stand">🥉</div>
+            </div>
+          </div>
+
+          <div class="leaderboard-list" id="fullLeaderboardList">
+            <div class="leaderboard-item">
+              <div class="left">
+                <div class="leaderboard-rank">1</div>
+                <div class="leaderboard-name">Ichi</div>
+              </div>
+              <div class="leaderboard-points">1350 Poin</div>
+            </div>
+            <div class="leaderboard-item">
+              <div class="left">
+                <div class="leaderboard-rank">2</div>
+                <div class="leaderboard-name">Yudi</div>
+              </div>
+              <div class="leaderboard-points">1200 Poin</div>
+            </div>
+            <div class="leaderboard-item">
+              <div class="left">
+                <div class="leaderboard-rank">3</div>
+                <div class="leaderboard-name">Anhar</div>
+              </div>
+              <div class="leaderboard-points">950 Poin</div>
+            </div>
+            <div class="leaderboard-item">
+              <div class="left">
+                <div class="leaderboard-rank">4</div>
+                <div class="leaderboard-name">Siti</div>
+              </div>
+              <div class="leaderboard-points">820 Poin</div>
+            </div>
+            <div class="leaderboard-item">
+              <div class="left">
+                <div class="leaderboard-rank">5</div>
+                <div class="leaderboard-name">Budi</div>
+              </div>
+              <div class="leaderboard-points">750 Poin</div>
+            </div>
+            <div class="leaderboard-item your-rank">
+              <div class="left">
+                <div class="leaderboard-rank">👤</div>
+                <div class="leaderboard-name">Kamu</div>
+              </div>
+              <div class="leaderboard-points">
+                <span id="leaderboardFullUserPoints">0</span> Poin
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Modal -->
+  <div class="result-modal" id="resultModal">
+    <div class="result-content">
+      <div class="result-icon" id="resultIcon">🎉</div>
+      <h2 id="resultTitle">Selamat!</h2>
+      <div class="score-display" id="scoreDisplay">0/5</div>
+      <p style="color: #666; margin-bottom: 1rem;">Jawaban Benar</p>
+
+      <div class="points-earned">
+        <h3>Poin yang Didapat</h3>
+        <div class="points-value" id="pointsValue">+0</div>
+      </div>
+
+      <div class="result-buttons">
+        <button class="result-btn retry-btn" onclick="retryQuiz()">Ulangi Quiz</button>
+        <button class="result-btn back-dashboard-btn" onclick="backToDashboard()">Kembali</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="confirmation-modal" id="confirmationModal">
+    <div class="confirmation-content">
+      <h3>Keluar dari halaman belajar?</h3>
+      <p>Apakah yakin anda akan keluar? Jika yakin, anda akan perlu login kembali untuk mengakses halaman ini.</p>
+      <div class="confirmation-buttons">
+        <button class="confirm-btn cancel-confirm-btn" onclick="closeConfirmation()">Batal</button>
+        <button class="confirm-btn yes-confirm-btn" onclick="confirmGoHome()">Yakin</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modules = {
+      1: {
+        title: "Modul 1: Ekosistem Pantai Selatan",
+        description:
+          "Pantai Parangtritis memiliki ekosistem yang unik dengan berbagai flora dan fauna khas pesisir selatan. Ekosistem ini terbentuk dari interaksi antara daratan, laut, dan aktivitas manusia yang menciptakan keseimbangan alam yang luar biasa.",
+        videoUrl: "https://youtu.be/j0xqcHzjBXM?si=_eW_IX2kQOyOMgJf",
+        quiz: [
+          {
+            question: "Apa yang dimaksud dengan ekosistem pantai?",
+            options: [
+              "Kumpulan makhluk hidup di pantai",
+              "Interaksi makhluk hidup dengan lingkungan pantai",
+              "Pasir dan air laut",
+              "Ombak dan angin",
+            ],
+            correct: 1,
+          },
+          {
+            question: "Flora khas yang sering ditemukan di Pantai Parangtritis adalah?",
+            options: ["Pohon kelapa", "Pandan laut", "Cemara udang", "Semua benar"],
+            correct: 3,
+          },
+          {
+            question: "Fauna apa yang dilindungi di ekosistem pantai selatan?",
+            options: ["Penyu", "Burung camar", "Kepiting", "Semua benar"],
+            correct: 3,
+          },
+          {
+            question: "Apa fungsi vegetasi pantai bagi ekosistem?",
+            options: ["Penahan abrasi", "Habitat fauna", "Penyaring air", "Semua benar"],
+            correct: 3,
+          },
+          {
+            question: "Ancaman terbesar bagi ekosistem pantai adalah?",
+            options: ["Polusi sampah plastik", "Perubahan iklim", "Abrasi pantai", "Semua benar"],
+            correct: 3,
+          },
+        ],
+      },
+      2: {
+        title: "Modul 2: Sejarah Pantai Parangtritis",
+        description:
+          "Pantai Parangtritis memiliki sejarah panjang sejak era kerajaan Mataram. Nama Parangtritis sendiri berasal dari kata 'Parang' yang berarti tebing dan 'Tritis' yang berarti menetes, merujuk pada air yang menetes dari tebing kapur di sekitar pantai.",
+        videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+        quiz: [
+          {
+            question: "Di provinsi manakah Pantai Parangtritis berada?",
+            options: ["Jawa Timur", "Jawa Tengah", "Yogyakarta", "Banten"],
+            correct: 2,
+          },
+          {
+            question: "Apa arti nama 'Parangtritis'?",
+            options: ["Pantai indah", "Tebing yang menetes", "Pasir hitam", "Ombak besar"],
+            correct: 1,
+          },
+          {
+            question: "Sejak era kerajaan apa Pantai Parangtritis sudah terkenal?",
+            options: ["Majapahit", "Mataram", "Demak", "Sriwijaya"],
+            correct: 1,
+          },
+          {
+            question: "Warna pasir Pantai Parangtritis adalah?",
+            options: ["Putih", "Hitam vulkanis", "Coklat", "Keemasan"],
+            correct: 1,
+          },
+          {
+            question: "Aktivitas tradisional apa yang masih dilakukan di Pantai Parangtritis?",
+            options: ["Labuhan", "Ruwatan", "Mitoni", "Selamatan"],
+            correct: 0,
+          },
+        ],
+      },
+      3: {
+        title: "Modul 3: Legenda Ratu Kidul",
+        description:
+          "Legenda Nyi Roro Kidul adalah cerita mistis yang sangat kental dengan Pantai Parangtritis. Dipercaya sebagai penguasa laut selatan, legenda ini menjadi bagian dari budaya dan kepercayaan masyarakat Jawa hingga kini.",
+        videoUrl: "https://youtu.be/j0xqcHzjBXM?si=_eW_IX2kQOyOMgJf",
+        quiz: [
+          {
+            question: "Siapakah sosok legendaris yang dikaitkan dengan Pantai Parangtritis?",
+            options: ["Nyi Blorong", "Nyi Roro Kidul", "Dewi Sri", "Nyai Dasimah"],
+            correct: 1,
+          },
+          {
+            question: "Nyi Roro Kidul dipercaya sebagai penguasa apa?",
+            options: ["Gunung", "Laut Selatan", "Hutan", "Sungai"],
+            correct: 1,
+          },
+          {
+            question: "Warna apa yang dipantang untuk dikenakan di Pantai Parangtritis?",
+            options: ["Merah", "Hijau", "Biru", "Kuning"],
+            correct: 1,
+          },
+          {
+            question: "Upacara apa yang dilakukan untuk menghormati Nyi Roro Kidul?",
+            options: ["Selamatan", "Labuhan", "Grebeg", "Sekaten"],
+            correct: 1,
+          },
+          {
+            question: "Menurut legenda, Nyi Roro Kidul memiliki hubungan dengan?",
+            options: ["Keraton Yogyakarta", "Candi Prambanan", "Gunung Merapi", "Candi Borobudur"],
+            correct: 0,
+          },
+        ],
+      },
+    };
+
+    let currentModule = null;
+    let currentQuestion = 0;
+    let userAnswers = [];
+    let totalPoints = 0;
+
+    function loadTotalPoints() {
+      const saved = localStorage.getItem("totalPoints");
+      totalPoints = saved ? parseInt(saved) : 0;
+      updatePointsDisplay();
+    }
+
+    function saveTotalPoints() {
+      localStorage.setItem("totalPoints", totalPoints.toString());
+    }
+
+    function updatePointsDisplay() {
+      document.getElementById("totalPoints").textContent = totalPoints;
+      const lbUser = document.getElementById("leaderboardUserPoints");
+      if (lbUser) lbUser.textContent = totalPoints;
+      const lbFullUser = document.getElementById("leaderboardFullUserPoints");
+      if (lbFullUser) lbFullUser.textContent = totalPoints;
+    }
+
+    /* SIDEBAR: buka/tutup seperti admin */
+    function toggleMenu() {
+      const overlay = document.getElementById("sidebarOverlay");
+      if (!overlay) return;
+      overlay.classList.toggle("active");
+    }
+
+    function scrollToSection(sectionId) {
+      const page = document.getElementById("dashboardPage");
+      if (!page.classList.contains("active")) {
+        showPage("dashboard", false);
+      }
+      const overlay = document.getElementById("sidebarOverlay");
+      if (overlay) overlay.classList.remove("active");
+
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const top = el.offsetTop - 80;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
+      }, 100);
+
+      setActiveNav(sectionId === "leaderboardSection" ? "navLeaderboard" : "navProgress");
+    }
+
+    function setActiveNav(id) {
+      const links = ["navDashboard", "navModules", "navProgress", "navLeaderboard"];
+      links.forEach((l) => {
+        const el = document.getElementById(l);
+        if (!el) return;
+        if (l === id) el.classList.add("active");
+        else el.classList.remove("active");
+      });
+    }
+
+    function showPage(pageName, closeMenu = true) {
+      if (closeMenu) {
+        const overlay = document.getElementById("sidebarOverlay");
+        if (overlay) overlay.classList.remove("active");
+      }
+
+      document.querySelectorAll(".page").forEach((page) => {
+        page.classList.remove("active");
+      });
+
+      if (pageName === "dashboard") {
+        document.getElementById("dashboardPage").classList.add("active");
+        updateProgressDisplay();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setActiveNav("navDashboard");
+      } else if (pageName === "modules") {
+        document.getElementById("dashboardPage").classList.add("active");
+        updateProgressDisplay();
+        const modulesSection = document.getElementById("modulesSection");
+        if (modulesSection) {
+          const top = modulesSection.offsetTop - 80;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
+        setActiveNav("navModules");
+      } else if (pageName === "leaderboard") {
+        document.getElementById("leaderboardPage").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setActiveNav("navLeaderboard");
+      }
+    }
+
+    function updateProgressDisplay() {
+      const completedModules = JSON.parse(localStorage.getItem("completedModules") || "[]");
+      const totalModules = Object.keys(modules).length;
+      const progress = Math.round((completedModules.length / totalModules) * 100);
+      document.getElementById("progressPercent").textContent = progress + "%";
+
+      const summaryText = document.getElementById("progressSummaryText");
+      if (summaryText) {
+        summaryText.textContent = `${completedModules.length} dari ${totalModules} modul selesai`;
+      }
+
+      const progressList = document.getElementById("progressList");
+      if (!progressList) return;
+      progressList.innerHTML = "";
+
+      Object.entries(modules).forEach(([id, module]) => {
+        const isCompleted = completedModules.includes(parseInt(id));
+        const percent = isCompleted ? 100 : 0;
+
+        const item = document.createElement("div");
+        item.className = "progress-item";
+        item.innerHTML = `
+          <div class="progress-item-top">
+            <span class="progress-module-title">${module.title}</span>
+            <span class="progress-percent">${percent}%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" style="width:${percent}%"></div>
+          </div>
+        `;
+        progressList.appendChild(item);
+      });
+    }
+
+    function openModule(moduleId) {
+      currentModule = moduleId;
+      const module = modules[moduleId];
+
+      document.getElementById("moduleTitle").textContent = module.title;
+      document.getElementById("moduleDescription").textContent = module.description;
+
+      const videoContainer = document.getElementById("videoContainer");
+      if (module.videoUrl) {
+        videoContainer.innerHTML = `<iframe src="${module.videoUrl}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+
+      document.getElementById("quizInfo").style.display = "block";
+      document.getElementById("quizContainer").classList.remove("active");
+      currentQuestion = 0;
+      userAnswers = [];
+
+      document.getElementById("dashboardPage").classList.remove("active");
+      document.getElementById("modulePage").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startQuiz() {
+      document.getElementById("quizInfo").style.display = "none";
+      document.getElementById("quizContainer").classList.add("active");
+      currentQuestion = 0;
+      userAnswers = new Array(5).fill(null);
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const module = modules[currentModule];
+      const question = module.quiz[currentQuestion];
+
+      document.getElementById("questionNumber").textContent = `Soal ${currentQuestion + 1} dari 5`;
+      document.getElementById("questionText").textContent = question.question;
+
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      question.options.forEach((option, index) => {
+        const optionDiv = document.createElement("div");
+        optionDiv.className = "option";
+        if (userAnswers[currentQuestion] === index) {
+          optionDiv.classList.add("selected");
+        }
+        optionDiv.onclick = () => selectAnswer(index);
+        optionDiv.innerHTML = `
+          <span class="option-label">${String.fromCharCode(65 + index)}</span>
+          <span>${option}</span>
+        `;
+        optionsContainer.appendChild(optionDiv);
+      });
+
+      document.getElementById("prevBtn").style.display = currentQuestion > 0 ? "block" : "none";
+      document.getElementById("nextBtn").style.display = currentQuestion < 4 ? "block" : "none";
+      document.getElementById("submitBtn").style.display = currentQuestion === 4 ? "block" : "none";
+    }
+
+    function selectAnswer(index) {
+      userAnswers[currentQuestion] = index;
+
+      document.querySelectorAll(".option").forEach((opt, i) => {
+        if (i === index) opt.classList.add("selected");
+        else opt.classList.remove("selected");
+      });
+    }
+
+    function nextQuestion() {
+      if (userAnswers[currentQuestion] === null) {
+        alert("Silakan pilih jawaban terlebih dahulu!");
+        return;
+      }
+
+      if (currentQuestion < 4) {
+        currentQuestion++;
+        loadQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+      }
+    }
+
+    function submitQuiz() {
+      if (userAnswers.includes(null)) {
+        alert("Mohon jawab semua pertanyaan sebelum menyelesaikan quiz!");
+        return;
+      }
+
+      const module = modules[currentModule];
+      let correctAnswers = 0;
+
+      module.quiz.forEach((question, index) => {
+        if (userAnswers[index] === question.correct) {
+          correctAnswers++;
+        }
+      });
+
+      const earnedPoints = correctAnswers * 20;
+      totalPoints += earnedPoints;
+      saveTotalPoints();
+      updatePointsDisplay();
+
+      const completedModules = JSON.parse(localStorage.getItem("completedModules") || "[]");
+      if (!completedModules.includes(currentModule)) {
+        completedModules.push(currentModule);
+        localStorage.setItem("completedModules", JSON.stringify(completedModules));
+      }
+
+      showResult(correctAnswers, earnedPoints);
+    }
+
+    function showResult(correctAnswers, earnedPoints) {
+      const percentage = (correctAnswers / 5) * 100;
+
+      let icon = "🎉";
+      let title = "Selamat!";
+
+      if (percentage === 100) {
+        icon = "🏆";
+        title = "Sempurna!";
+      } else if (percentage >= 80) {
+        icon = "🎉";
+        title = "Sangat Baik!";
+      } else if (percentage >= 60) {
+        icon = "👍";
+        title = "Baik!";
+      } else {
+        icon = "💪";
+        title = "Tetap Semangat!";
+      }
+
+      document.getElementById("resultIcon").textContent = icon;
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("scoreDisplay").textContent = `${correctAnswers}/5`;
+      document.getElementById("pointsValue").textContent = `+${earnedPoints}`;
+
+      document.getElementById("resultModal").classList.add("active");
+      updateProgressDisplay();
+    }
+
+    function retryQuiz() {
+      document.getElementById("resultModal").classList.remove("active");
+      startQuiz();
+    }
+
+    function backToDashboard() {
+      document.getElementById("resultModal").classList.remove("active");
+      backToModules();
+    }
+
+    function backToModules() {
+      document.getElementById("modulePage").classList.remove("active");
+      document.getElementById("dashboardPage").classList.add("active");
+      updateProgressDisplay();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setActiveNav("navDashboard");
+    }
+
+    function goToHomePage() {
+      document.getElementById("confirmationModal").classList.add("active");
+    }
+
+    function closeConfirmation() {
+      document.getElementById("confirmationModal").classList.remove("active");
+    }
+
+    function confirmGoHome() {
+      window.location.href = "../../index.html";
+    }
+
+    // Klik overlay di luar panel untuk menutup sidebar
+    const sidebarOverlayEl = document.getElementById("sidebarOverlay");
+    if (sidebarOverlayEl) {
+      sidebarOverlayEl.addEventListener("click", function (e) {
+        if (e.target === sidebarOverlayEl) {
+          sidebarOverlayEl.classList.remove("active");
+        }
+      });
+    }
+
+    loadTotalPoints();
+    updateProgressDisplay();
+    setActiveNav("navDashboard");
+  </script>
+</body>
+</html>

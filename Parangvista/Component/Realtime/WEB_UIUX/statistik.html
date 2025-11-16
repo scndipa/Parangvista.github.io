@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParangVista - Statistik Pengunjung</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        background-color: #ffedbc;
+        min-height: 100vh;
+        padding-bottom: 30px;
+        padding-top: 90px; /* ruang untuk header fixed */
+      }
+
+      .container {
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* HEADER FIXED (PILL) */
+      .header {
+        position: fixed;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 387px;
+        height: 61px;
+        border-radius: 20px;
+        background: #146d6f;
+
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 0 20px;
+
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        z-index: 1001;
+      }
+
+      .menu-icon {
+        width: 28px;
+        height: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+
+      .menu-icon span {
+        width: 100%;
+        height: 3px;
+        background-color: white;
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+
+      .logo {
+        color: white;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      /* SIDEBAR OVERLAY */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        z-index: 1000;
+      }
+
+      .overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 85%;
+        max-width: 420px;
+        height: 100vh;
+        background: #006a6f;
+        border-radius: 0 32px 32px 0;
+        padding: 24px 24px 28px;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.35);
+        z-index: 1002;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: left 0.3s ease;
+      }
+
+      .sidebar.active {
+        left: 0;
+      }
+
+      .sidebar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 24px;
+      }
+
+      .sidebar-title {
+        color: #ffffff;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .sidebar-subtitle {
+        color: #e2f5f5;
+        font-size: 13px;
+        font-weight: 400;
+      }
+
+      .sidebar-close {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        border: 2px solid #ffffff;
+        background: transparent;
+        color: #ffffff;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .sidebar-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 10px;
+      }
+
+      .sidebar-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 999px;
+        text-decoration: none;
+        background: transparent;
+        transition: background 0.25s ease, transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .sidebar-item:hover {
+        background: rgba(0, 0, 0, 0.08);
+        transform: translateY(-1px);
+      }
+
+      .sidebar-item.active {
+        background: #0c7c80;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      }
+
+      .sidebar-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        background: #004f53;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+      }
+
+      .sidebar-text {
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .sidebar-footer {
+        margin-top: 40px;
+      }
+
+      .sidebar-footer-title {
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .sidebar-footer-text {
+        color: #e6f7f7;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      /* BACK BUTTON – PILL "Kembali ke Dashboard" */
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 28px;
+        background-color: #146d6f;
+        border-radius: 999px;
+        border: none;
+        color: #e6f7f7;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-bottom: 24px;
+        box-shadow: 0 6px 14px rgba(20, 109, 111, 0.4);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .back-button-icon {
+        font-size: 18px;
+        transform: translateY(-1px);
+      }
+
+      .back-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(20, 109, 111, 0.5);
+      }
+
+      .back-button:active {
+        transform: translateY(0);
+        box-shadow: 0 4px 10px rgba(20, 109, 111, 0.35);
+      }
+
+      /* Main Card */
+      .main-card {
+        background: white;
+        border-radius: 25px;
+        padding: 30px 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        animation: slideUp 0.5s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .page-title {
+        color: #146d6f;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 25px;
+      }
+
+      /* Chart Section */
+      .chart-section {
+        margin-bottom: 35px;
+      }
+
+      .chart-container {
+        width: 100%;
+        height: 200px;
+        background: #f8f9fa;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        padding: 20px 15px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .chart-title {
+        color: #146d6f;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        line-height: 1.3;
+      }
+
+      .chart-description {
+        color: #333;
+        font-size: 14px;
+        line-height: 1.7;
+        text-align: justify;
+      }
+
+      /* Canvas for charts */
+      canvas {
+        max-width: 100%;
+        height: auto;
+      }
+
+      /* Responsive */
+      @media (max-width: 480px) {
+        .container {
+          padding: 0 10px;
+        }
+
+        .main-card {
+          padding: 25px 15px;
+        }
+
+        .page-title {
+          font-size: 22px;
+        }
+
+        .chart-title {
+          font-size: 16px;
+        }
+
+        .chart-description {
+          font-size: 13px;
+        }
+
+        .header {
+          width: calc(100% - 24px);
+        }
+      }
+
+      @media (min-width: 768px) {
+        .container {
+          max-width: 600px;
+        }
+
+        .chart-container {
+          height: 250px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .container {
+          max-width: 800px;
+        }
+
+        .chart-container {
+          height: 300px;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.6s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="menu-icon" id="menuIcon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="logo">ParangVista</div>
+    </header>
+
+    <!-- SIDEBAR + OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <div>
+            <div class="sidebar-title">ParangVista</div>
+            <div class="sidebar-subtitle">Menu Jelajah Konten</div>
+          </div>
+          <button class="sidebar-close" id="sidebarClose">&times;</button>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="index.html#home" class="sidebar-item active">
+            <div class="sidebar-icon">🏠</div>
+            <span class="sidebar-text">Beranda</span>
+          </a>
+          <a href="tips.html" class="sidebar-item">
+            <div class="sidebar-icon">🧭</div>
+            <span class="sidebar-text">Tips Adat & Keselamatan</span>
+          </a>
+          <a href="ulasan.html" class="sidebar-item">
+            <div class="sidebar-icon">⭐</div>
+            <span class="sidebar-text">Ulasan Wisatawan</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-title">ParangVista</div>
+        <p class="sidebar-footer-text">
+          Jelajahi kisah, mitos, dan budaya pantai Parangtritis.
+        </p>
+      </div>
+    </aside>
+
+    <div class="container">
+      <!-- BACK BUTTON BARU -->
+      <button class="back-button" onclick="goBack()">
+        <span class="back-button-icon">←</span>
+        <span>Kembali ke Dashboard</span>
+      </button>
+
+      <div class="main-card">
+        <h1 class="page-title">Statistik Pengunjung</h1>
+
+        <!-- Chart 1: Kunjungan Minggu Ini -->
+        <div class="chart-section">
+          <div class="chart-container">
+            <canvas id="chart1"></canvas>
+          </div>
+          <h2 class="chart-title">Kunjungan Minggu Ini</h2>
+          <p class="chart-description">
+            Grafik ini menampilkan jumlah pengunjung Pantai Parangtritis dalam 7
+            hari terakhir. Data menunjukkan pola kunjungan harian dengan
+            peningkatan signifikan di akhir pekan (Sabtu-Minggu).
+          </p>
+        </div>
+
+        <!-- Chart 2: Rata-rata per Hari dalam Seminggu -->
+        <div class="chart-section">
+          <div class="chart-container">
+            <canvas id="chart2"></canvas>
+          </div>
+          <h2 class="chart-title">Rata-rata per Hari dalam Seminggu</h2>
+          <p class="chart-description">
+            Rata-rata kunjungan wisatawan per hari dalam seminggu berdasarkan
+            data agregat tahunan. Weekend (Sabtu-Minggu) mencatat rata-rata 3x
+            lipat lebih tinggi dibanding weekday. Jumat mulai menunjukkan
+            peningkatan sebagai hari libur awal.
+          </p>
+        </div>
+
+        <!-- Chart 3: Rata-rata Harian per Bulan -->
+        <div class="chart-section">
+          <div class="chart-container">
+            <canvas id="chart3"></canvas>
+          </div>
+          <h2 class="chart-title">Rata-rata Harian per Bulan</h2>
+          <p class="chart-description">
+            Rata-rata jumlah pengunjung harian per bulan untuk identifikasi peak
+            season. Juli dan Agustus adalah peak season dengan rata-rata 2.200+
+            pengunjung/hari. Maret-Mei adalah low season dengan rata-rata 1.300
+            pengunjung/hari.
+          </p>
+        </div>
+
+        <!-- Chart 4: Perbandingan 2024 vs 2023 -->
+        <div class="chart-section">
+          <div class="chart-container">
+            <canvas id="chart4"></canvas>
+          </div>
+          <h2 class="chart-title">Perbandingan 2024 vs 2023</h2>
+          <p class="chart-description">
+            Perbandingan kunjungan wisatawan tahun 2024 dengan tahun 2023. Data
+            menunjukkan pertumbuhan positif sekitar 6-8% di hampir semua bulan.
+            Pertumbuhan tertinggi terjadi di bulan liburan (Juni-Agustus).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Sidebar open/close
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("overlay");
+      const menuIcon = document.getElementById("menuIcon");
+      const sidebarClose = document.getElementById("sidebarClose");
+
+      function openSidebar() {
+        sidebar.classList.add("active");
+        overlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("active");
+        overlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      menuIcon.addEventListener("click", openSidebar);
+      sidebarClose.addEventListener("click", closeSidebar);
+      overlay.addEventListener("click", closeSidebar);
+
+      // Back Button
+      function goBack() {
+        const button = document.querySelector(".back-button");
+        button.classList.add("pressed");
+        setTimeout(() => {
+          window.history.back();
+        }, 150);
+      }
+
+      // Simple Chart Drawing Function (tetap sama)
+      function drawChart(canvasId, data, options) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext("2d");
+        const dpr = window.devicePixelRatio || 1;
+
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+
+        const width = rect.width;
+        const height = rect.height;
+        const padding = 40;
+        const chartWidth = width - padding * 2;
+        const chartHeight = height - padding * 2;
+
+        const values = data.map((d) => d.value);
+        const maxValue = Math.max(...values);
+        const minValue = Math.min(...values);
+        const range = maxValue - minValue || 1;
+
+        ctx.clearRect(0, 0, width, height);
+
+        ctx.strokeStyle = "#e0e0e0";
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+          const y = padding + (chartHeight / 4) * i;
+          ctx.beginPath();
+          ctx.moveTo(padding, y);
+          ctx.lineTo(width - padding, y);
+          ctx.stroke();
+        }
+
+        const points = data.map((d, i) => {
+          const x = padding + (chartWidth / (data.length - 1)) * i;
+          const y =
+            padding +
+            chartHeight -
+            ((d.value - minValue) / range) * chartHeight;
+          return { x, y, label: d.label };
+        });
+
+        ctx.fillStyle = options.fillColor || "rgba(20, 109, 111, 0.2)";
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, height - padding);
+        points.forEach((p) => ctx.lineTo(p.x, p.y));
+        ctx.lineTo(points[points.length - 1].x, height - padding);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = options.lineColor || "#146D6F";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        points.forEach((p) => ctx.lineTo(p.x, p.y));
+        ctx.stroke();
+
+        ctx.fillStyle = options.lineColor || "#146D6F";
+        points.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.fillStyle = "#666";
+        ctx.font = "11px Roboto";
+        ctx.textAlign = "center";
+        points.forEach((p) => {
+          ctx.fillText(p.label, p.x, height - padding + 20);
+        });
+      }
+
+      const chart1Data = [
+        { label: "Sen", value: 850 },
+        { label: "Sel", value: 920 },
+        { label: "Rab", value: 880 },
+        { label: "Kam", value: 1050 },
+        { label: "Jum", value: 1400 },
+        { label: "Sab", value: 2100 },
+        { label: "Min", value: 2350 },
+      ];
+
+      const chart2Data = [
+        { label: "Sen", value: 900 },
+        { label: "Sel", value: 950 },
+        { label: "Rab", value: 920 },
+        { label: "Kam", value: 1100 },
+        { label: "Jum", value: 1500 },
+        { label: "Sab", value: 2800 },
+        { label: "Min", value: 3000 },
+      ];
+
+      const chart3Data = [
+        { label: "Jan", value: 1400 },
+        { label: "Feb", value: 1350 },
+        { label: "Mar", value: 1300 },
+        { label: "Apr", value: 1320 },
+        { label: "Mei", value: 1500 },
+        { label: "Jun", value: 2000 },
+        { label: "Jul", value: 2300 },
+        { label: "Ags", value: 2200 },
+        { label: "Sep", value: 1700 },
+        { label: "Okt", value: 1600 },
+        { label: "Nov", value: 1800 },
+        { label: "Des", value: 2100 },
+      ];
+
+      const chart4Data = [
+        { label: "Jan", value: 1400 },
+        { label: "Feb", value: 1380 },
+        { label: "Mar", value: 1350 },
+        { label: "Apr", value: 1320 },
+        { label: "Mei", value: 1500 },
+        { label: "Jun", value: 2000 },
+        { label: "Jul", value: 2300 },
+        { label: "Ags", value: 2250 },
+        { label: "Sep", value: 1700 },
+        { label: "Okt", value: 1650 },
+        { label: "Nov", value: 1800 },
+        { label: "Des", value: 2100 },
+      ];
+
+      window.addEventListener("load", function () {
+        setTimeout(() => {
+          drawChart("chart1", chart1Data, {
+            lineColor: "#5B9BD5",
+            fillColor: "rgba(91, 155, 213, 0.2)",
+          });
+        }, 200);
+
+        setTimeout(() => {
+          drawChart("chart2", chart2Data, {
+            lineColor: "#70AD47",
+            fillColor: "rgba(112, 173, 71, 0.2)",
+          });
+        }, 400);
+
+        setTimeout(() => {
+          drawChart("chart3", chart3Data, {
+            lineColor: "#FFC000",
+            fillColor: "rgba(255, 192, 0, 0.2)",
+          });
+        }, 600);
+
+        setTimeout(() => {
+          drawChart("chart4", chart4Data, {
+            lineColor: "#5B9BD5",
+            fillColor: "rgba(91, 155, 213, 0.2)",
+          });
+        }, 800);
+
+        const sections = document.querySelectorAll(".chart-section");
+        sections.forEach((section, index) => {
+          setTimeout(() => {
+            section.classList.add("fade-in");
+          }, index * 200);
+        });
+      });
+
+      window.addEventListener("resize", function () {
+        drawChart("chart1", chart1Data, {
+          lineColor: "#5B9BD5",
+          fillColor: "rgba(91, 155, 213, 0.2)",
+        });
+        drawChart("chart2", chart2Data, {
+          lineColor: "#70AD47",
+          fillColor: "rgba(112, 173, 71, 0.2)",
+        });
+        drawChart("chart3", chart3Data, {
+          lineColor: "#FFC000",
+          fillColor: "rgba(255, 192, 0, 0.2)",
+        });
+        drawChart("chart4", chart4Data, {
+          lineColor: "#5B9BD5",
+          fillColor: "rgba(91, 155, 213, 0.2)",
+        });
+      });
+    </script>
+  </body>
+</html>

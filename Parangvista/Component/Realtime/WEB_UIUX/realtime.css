@@ -1,0 +1,219 @@
+body {
+  font-family: "Roboto", sans-serif;
+  background-color: #ffedbc;
+  margin: 0;
+  padding: 0;
+  max-width: 430px;
+  margin: auto;
+  color: #212121;
+  line-height: 1.4;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #177f78, #25a18e);
+  color: white;
+  padding: 16px;
+  position: relative;
+  border-bottom: 4px solid #0e5b52;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 22px;
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* PREVIEW GAMBAR */
+.preview {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 10px;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 220px;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* INFORMASI */
+.info {
+  padding: 0 15px;
+}
+
+.info h2 {
+  margin-bottom: 0;
+  font-weight: 700;
+}
+
+.info .sub {
+  color: #555;
+  margin-top: 0;
+  font-size: 14px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.info-box {
+  background-color: #fae8a7;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.label {
+  font-size: 14px;
+  color: #334;
+  margin-bottom: 4px;
+}
+
+.value {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* === TIPS === */
+.tips {
+  background: #f8e7a1;
+  padding: 10px 15px;
+  margin-top: 15px;
+  border-radius: 8px;
+}
+
+.tips h2 {
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  font-weight: 700;
+}
+
+.tip-item {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 10px;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tip-content h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.tags span {
+  background: #f2d98c;
+  color: #333;
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin-right: 5px;
+  font-size: 12px;
+}
+
+/* === ULASAN === */
+.reviews {
+  padding: 10px 15px 50px;
+}
+
+.review-list {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.review {
+  background: #fff3cc;
+  border-radius: 10px;
+  padding: 10px;
+  flex: 0 0 200px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  background: #ddd;
+  border-radius: 50%;
+}
+
+.stars {
+  color: #f5b50a;
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.btn-outline,
+.btn-primary {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-outline {
+  background: none;
+  border: 2px solid #000;
+}
+
+.btn-primary {
+  background: #177f78;
+  color: white;
+  border: none;
+}

@@ -1,0 +1,116 @@
+/* === GLOBAL STYLING === */
+body {
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+  background-color: #ffedbc; /* krem lembut */
+  color: #333;
+}
+
+/* === HEADER === */
+.header {
+  display: flex;
+  align-items: center;
+  background-color: #0d6b6b;
+  color: white;
+  padding: 14px 16px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.back-arrow {
+  font-size: 20px;
+  margin-right: 10px;
+}
+
+.header h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+/* === CONTAINER === */
+.container {
+  max-width: 375px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* === MEDIA SECTION === */
+.media-section {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.media-box {
+  flex: 1;
+  background-color: #f5f8fb;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+}
+
+.media-box img {
+  width: 90px;
+  height: 90px;
+  border-radius: 10px;
+  background-color: #a0b3c9;
+}
+
+.media-box.play p {
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+/* === FORM === */
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-size: 14px;
+  color: #555;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f7f9fa;
+  font-size: 14px;
+  outline: none;
+  resize: none;
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+/* === RATING === */
+.rating {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 32px;
+  color: #ffc107; /* kuning bintang */
+  margin: 10px 0;
+}
+
+/* === BUTTON === */
+button {
+  align-self: center;
+  background-color: #062b45;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #084061;
+}

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParangVista - Adat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        background-color: #ffedbc;
+        min-height: 100vh;
+        padding-bottom: 30px;
+      }
+
+      .container {
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* Header */
+      .header {
+        background-color: #146d6f;
+        padding: 15px 20px;
+        border-radius: 0 0 20px 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .menu-icon {
+        width: 30px;
+        height: 25px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+
+      .menu-icon span {
+        width: 100%;
+        height: 3px;
+        background-color: white;
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+
+      .logo {
+        color: white;
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+      }
+
+
+      /* === Button Kembali ke Dashboard – kapsul seperti gambar === */
+      .back-dashboard-btn {
+        background-color: #146d6f;      /* hijau */
+        color: #ffffff;                 /* teks putih */
+        border: none;
+        border-radius: 999px;           /* bentuk kapsul */
+        padding: 10px 28px;             /* tinggi kecil, memanjang ke samping */
+        min-width: 260px;               /* lebar mirip contoh */
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+      }
+
+      .back-dashboard-btn .icon {
+        font-size: 16px;
+        line-height: 1;
+      }
+
+      .back-dashboard-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      }
+
+      .back-dashboard-btn:active {
+        transform: translateY(1px) scale(0.97);
+        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.22);
+        opacity: 0.96;
+      }
+
+      /* Main Card */
+      .main-card {
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        animation: slideUp 0.5s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .page-title {
+        color: #146d6f;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 25px;
+      }
+
+      /* Article Card */
+      .article-card {
+        background-color: #f5f5f5;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .article-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        background-color: #e8f4f4;
+      }
+
+      .article-image {
+        width: 100%;
+        height: 180px;
+        border-radius: 12px;
+        object-fit: cover;
+        margin-bottom: 15px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .article-title {
+        color: #146d6f;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        line-height: 1.3;
+      }
+
+      .article-text {
+        color: #333;
+        font-size: 14px;
+        line-height: 1.6;
+        text-align: justify;
+      }
+
+      /* Responsive */
+      @media (max-width: 480px) {
+        .container {
+          padding: 0 10px;
+        }
+
+        .main-card {
+          padding: 20px;
+        }
+
+        .page-title {
+          font-size: 22px;
+        }
+
+        .article-image {
+          height: 150px;
+        }
+
+        .article-title {
+          font-size: 16px;
+        }
+
+        .article-text {
+          font-size: 13px;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .container {
+          max-width: 600px;
+        }
+
+        .article-image {
+          height: 250px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .container {
+          max-width: 800px;
+        }
+
+        .header {
+          border-radius: 0 0 30px 30px;
+        }
+
+        .article-image {
+          height: 300px;
+        }
+      }
+
+      /* Loading Animation */
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.5s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="menu-icon" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="logo">ParangVista</div>
+    </div>
+
+    <div class="container">
+      <div class="back-button" onclick="goBack()"></div>
+
+      <!-- Button Kembali ke Dashboard (kapsul) -->
+      <button class="back-dashboard-btn" onclick="goToDashboard()">
+        <span class="icon">←</span>
+        <span>Kembali ke Dashboard</span>
+      </button>
+
+      <!-- Main Card -->
+      <div class="main-card">
+        <h1 class="page-title">Adat</h1>
+
+        <!-- Article 1: Pisungsung Jaladri -->
+        <div class="article-card" onclick="showArticleDetail(1)">
+          <img
+            src="gambar/Adat 1.jpg"
+            alt="Pisungsung Jaladri"
+            class="article-image"
+          />
+          <h2 class="article-title">Pisungsung Jaladri</h2>
+          <p class="article-text">
+            Pisungsung Jaladri bukan hanya warisan budaya yang memperkaya
+            identitas Bantul, tapi juga refleksi dari masyarakat yang religius
+            dan berbudaya. Ia menekankan bahwa kelestarian adat istiadat seperti
+            ini bergantung pada komitmen dan kesadaran kolektif masyarakat.
+          </p>
+        </div>
+
+        <!-- Article 2: Cepuri Parangkusumo -->
+        <div class="article-card" onclick="showArticleDetail(2)">
+          <img
+            src="gambar/Adat 2.jpg"
+            alt="Cepuri Parangkusumo"
+            class="article-image"
+          />
+          <h2 class="article-title">Cepuri Parangkusumo</h2>
+          <p class="article-text">
+            Ada suatu tempat bernama komplek Cepuri di Pantai Parangkusumo, yang
+            diyakini sebagai tempat pertemuan Panembahan Senopati dan Nyi Roro
+            Kidul. Panembahan Senopati adalah pendiri Kerajaan Mataram.
+          </p>
+        </div>
+
+        <!-- Article 3: Upacara Labuhan Hondodento -->
+        <div class="article-card" onclick="showArticleDetail(3)">
+          <img
+            src="gambar/adat 3.webp"
+            alt="Upacara Labuhan Hondodento"
+            class="article-image"
+          />
+          <h2 class="article-title">Upacara Labuhan Hondodento</h2>
+          <p class="article-text">
+            Labuhan Hondodento dilaksanakan tiap tanggal 15 Suro. Meski labuhan
+            ini hanya dikenal oleh masyarakat setempat dan keturunan Hondodento,
+            tetapi Labuhan Hondodento tetap ramai pengunjung hingga polisi harus
+            melakukan rekayasa lalu lintas.
+          </p>
+        </div>
+
+        <!-- Article 4: Malam 1 Suro -->
+        <div class="article-card" onclick="showArticleDetail(4)">
+          <img
+            src="gambar/adat 4.jpg"
+            alt="Malam 1 Suro"
+            class="article-image"
+          />
+          <h2 class="article-title">Malam 1 Suro</h2>
+          <p class="article-text">
+            Pantai Parangtritis merupakan salah satu pusat kegiatan peringatan
+            malam 1 Suro selain Keraton Yogyakarta dan Pantai Parangkusumo.
+            Jalan dari Kota Yogyakarta menuju Parangtritis sudah bisa dipastikan
+            macet total akibat banyaknya pengunjung.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Menu Toggle Animation
+      function toggleMenu() {
+        const menuIcon = document.querySelector(".menu-icon");
+        const spans = menuIcon.querySelectorAll("span");
+
+        menuIcon.classList.toggle("active");
+
+        if (menuIcon.classList.contains("active")) {
+          spans[0].style.transform = "rotate(45deg) translateY(10px)";
+          spans[1].style.opacity = "0";
+          spans[2].style.transform = "rotate(-45deg) translateY(-10px)";
+
+          setTimeout(() => {
+            alert(
+              "📱 Menu ParangVista\n\n" +
+                "🏠 Beranda\n" +
+                "🏖️ Destinasi\n" +
+                "📊 Statistik\n" +
+                "🎭 Adat & Budaya\n" +
+                "⚠️ Keselamatan\n" +
+                "ℹ️ Tentang\n" +
+                "📞 Kontak"
+            );
+          }, 100);
+        } else {
+          spans[0].style.transform = "none";
+          spans[1].style.opacity = "1";
+          spans[2].style.transform = "none";
+        }
+
+        menuIcon.style.animation = "pulse 0.3s ease";
+        setTimeout(() => {
+          menuIcon.style.animation = "";
+        }, 300);
+      }
+
+      // Back Button (kecil)
+      function goBack() {
+        const button = document.querySelector(".back-button");
+        button.style.transform = "scale(0.9)";
+
+        setTimeout(() => {
+          button.style.transform = "scale(1)";
+          alert("⬅️ Kembali ke halaman sebelumnya");
+          // window.history.back();
+        }, 150);
+      }
+
+      // Kembali ke Dashboard
+      function goToDashboard() {
+        const btn = document.querySelector(".back-dashboard-btn");
+        btn.style.transform = "translateY(1px) scale(0.97)";
+
+        setTimeout(() => {
+          btn.style.transform = "translateY(0) scale(1)";
+          // Ganti alert ini dengan URL dashboard kamu
+          alert("⬅️ Kembali ke dashboard utama");
+          // contoh:
+          // window.location.href = "dashboard.html";
+        }, 150);
+      }
+
+      // Show Article Detail
+      function showArticleDetail(articleId) {
+        const articles = {
+          1: {
+            title: "Pisungsung Jaladri",
+            content:
+              "🌊 Pisungsung Jaladri\n\n" +
+              "Pisungsung Jaladri bukan hanya warisan budaya yang memperkaya identitas Bantul, tapi juga refleksi dari masyarakat yang religius dan berbudaya.\n\n" +
+              "📿 Makna:\n" +
+              "Ia menekankan bahwa kelestarian adat istiadat seperti ini bergantung pada komitmen dan kesadaran kolektif masyarakat.\n\n" +
+              "🎯 Tujuan:\n" +
+              "• Melestarikan warisan budaya\n" +
+              "• Menghindari korban jiwa\n" +
+              "• Penghormatan kepada Nyi Roro Kidul\n" +
+              "• Menjaga keseimbangan alam\n\n" +
+              "📅 Pelaksanaan:\n" +
+              "Upacara dilaksanakan secara rutin dengan melibatkan seluruh elemen masyarakat dan tokoh adat.\n\n" +
+              "🙏 Nilai Spiritual:\n" +
+              "Tradisi ini mengajarkan tentang keharmonisan antara manusia, alam, dan kekuatan spiritual yang menjaga pantai selatan.",
+          },
+          2: {
+            title: "Cepuri Parangkusumo",
+            content:
+              "🏛️ Cepuri Parangkusumo\n\n" +
+              "Ada suatu tempat bernama komplek Cepuri di Pantai Parangkusumo, yang diyakini sebagai tempat pertemuan Panembahan Senopati dan Nyi Roro Kidul.\n\n" +
+              "👑 Sejarah:\n" +
+              "Panembahan Senopati adalah pendiri Kerajaan Mataram yang konon bertemu dengan Nyi Roro Kidul di lokasi ini untuk mendapatkan legitimasi spiritual dalam mendirikan kerajaan.\n\n" +
+              "🕌 Tempat Suci:\n" +
+              "Komplek Cepuri dianggap sebagai tempat sakral dan sering dikunjungi untuk berziarah, meditasi, dan ritual spiritual.\n\n" +
+              "📿 Tradisi:\n" +
+              "Hingga kini, banyak peziarah yang datang untuk:\n" +
+              "• Memohon berkah\n" +
+              "• Meditasi spiritual\n" +
+              "• Mencari ketenangan batin\n" +
+              "• Menghormati leluhur\n\n" +
+              "⚠️ Etika Berkunjung:\n" +
+              "• Berpakaian sopan\n" +
+              "• Menjaga kesucian tempat\n" +
+              "• Tidak berbuat gaduh\n" +
+              "• Mengikuti aturan yang berlaku",
+          },
+          3: {
+            title: "Upacara Labuhan Hondodento",
+            content:
+              "🎊 Upacara Labuhan Hondodento\n\n" +
+              "Labuhan Hondodento dilaksanakan tiap tanggal 15 Suro.\n\n" +
+              "📅 Waktu: 15 Suro (Kalender Jawa)\n" +
+              "📍 Lokasi: Pantai Parangtritis\n" +
+              "👥 Peserta: Keturunan Hondodento & Masyarakat\n\n" +
+              "🎯 Tujuan:\n" +
+              "• Melestarikan tradisi leluhur\n" +
+              "• Memohon keselamatan\n" +
+              "• Syukuran hasil bumi dan laut\n" +
+              "• Menghormati penguasa laut selatan\n\n" +
+              "📦 Sesaji yang Dilabuhkan:\n" +
+              "• Hasil bumi\n" +
+              "• Kembang setaman\n" +
+              "• Makanan tradisional\n" +
+              "• Pakaian adat\n\n" +
+              "⚠️ Catatan:\n" +
+              "Meski labuhan ini hanya dikenal oleh masyarakat setempat dan keturunan Hondodento, tetapi Labuhan Hondodento tetap ramai pengunjung hingga polisi harus melakukan rekayasa lalu lintas.\n\n" +
+              "🚗 Tips Berkunjung:\n" +
+              "• Datang lebih awal\n" +
+              "• Gunakan transportasi umum\n" +
+              "• Parkir di lokasi yang ditentukan\n" +
+              "• Ikuti arahan petugas\n\n" +
+              "🙏 Makna Spiritual:\n" +
+              "Upacara ini melambangkan rasa syukur dan hormat kepada alam serta kekuatan spiritual yang menjaga kehidupan masyarakat pesisir.",
+          },
+          4: {
+            title: "Malam 1 Suro",
+            content:
+              "🌙 Malam 1 Suro\n\n" +
+              "Pantai Parangtritis merupakan salah satu pusat kegiatan peringatan malam 1 Suro selain Keraton Yogyakarta dan Pantai Parangkusumo.\n\n" +
+              "📅 Waktu: 1 Suro (Tahun Baru Jawa)\n" +
+              "📍 Lokasi: Pantai Parangtritis\n" +
+              "⏰ Puncak Acara: Tengah malam\n\n" +
+              "🎭 Kegiatan:\n" +
+              "• Upacara adat labuhan\n" +
+              "• Doa bersama\n" +
+              "• Meditasi dan tapa\n" +
+              "• Ritual spiritual\n" +
+              "• Pertunjukan kesenian\n" +
+              "• Pasar malam tradisional\n\n" +
+              "⚠️ Peringatan:\n" +
+              "Jalan dari Kota Yogyakarta menuju Parangtritis sudah bisa dipastikan macet total akibat banyaknya pengunjung.\n\n" +
+              "💡 Tips Berkunjung:\n" +
+              "• Berangkat sangat pagi (pukul 16.00)\n" +
+              "• Gunakan sepeda motor jika memungkinkan\n" +
+              "• Bawa perbekalan cukup (makanan & minuman)\n" +
+              "• Siapkan baju hangat\n" +
+              "• Bawa senter atau lampu\n" +
+              "• Patuhi protokol acara\n" +
+              "• Jaga ketertiban dan kebersihan\n\n" +
+              "🙏 Makna:\n" +
+              "Malam 1 Suro adalah momen:\n" +
+              "• Refleksi diri\n" +
+              "• Introspeksi tahun yang telah berlalu\n" +
+              "• Permohonan berkah tahun baru\n" +
+              "• Pemurnian spiritual\n" +
+              "• Penguatan ikatan dengan tradisi\n\n" +
+              "🌊 Ritual Khusus:\n" +
+              "Banyak yang melakukan ritual khusus seperti puasa, meditasi di tepi pantai, dan menyaksikan matahari terbit sebagai simbol awal yang baru.\n\n" +
+              "🎊 Kemeriahan:\n" +
+              "Meski bernuansa spiritual, acara ini juga diramaikan oleh pedagang kuliner khas, kesenian tradisional, dan suasana kebersamaan masyarakat.",
+          },
+        };
+
+        const article = articles[articleId];
+        if (article) {
+          const card = event.currentTarget;
+          card.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            card.style.transform = "translateY(-5px)";
+            alert(article.content);
+          }, 150);
+        }
+      }
+
+      // Scroll Animation
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("fade-in");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".article-card").forEach((card) => {
+        observer.observe(card);
+      });
+
+      // Article Card Hover Effects
+      document.querySelectorAll(".article-card").forEach((card) => {
+        card.addEventListener("mouseenter", function () {
+          this.style.transform = "translateY(-5px)";
+        });
+
+        card.addEventListener("mouseleave", function () {
+          this.style.transform = "translateY(0)";
+        });
+      });
+
+      // Page Load Animation
+      window.addEventListener("load", function () {
+        const cards = document.querySelectorAll(".article-card");
+        cards.forEach((card, index) => {
+          setTimeout(() => {
+            card.style.animation = "slideUp 0.6s ease-out";
+            card.style.opacity = "1";
+          }, index * 150);
+        });
+      });
+
+      // Add pulse animation style
+      const style = document.createElement("style");
+      style.textContent = `
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(0.98); }
+            }
+        `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>

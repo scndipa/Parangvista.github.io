@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParangVista - Profil</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        background-color: #ffedbc;
+        min-height: 100vh;
+        padding-bottom: 30px;
+      }
+
+      .container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* Header */
+      .header {
+        background-color: #146d6f;
+        padding: 20px 25px;
+        border-radius: 0 0 25px 25px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .menu-icon {
+        width: 30px;
+        height: 25px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+
+      .menu-icon span {
+        width: 100%;
+        height: 3px;
+        background-color: white;
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+
+      .logo {
+        color: white;
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+      }
+
+      /* Back Button */
+      .back-button {
+        background-color: #146d6f;
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 8px rgba(20, 109, 111, 0.3);
+        transition: all 0.3s;
+      }
+
+      .back-button:hover {
+        transform: translateX(-5px);
+        box-shadow: 0 5px 15px rgba(20, 109, 111, 0.4);
+      }
+
+      .back-button::before {
+        content: "<";
+        color: white;
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      /* Main Card */
+      .main-card {
+        background: white;
+        border-radius: 30px;
+        padding: 35px 30px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        animation: slideUp 0.5s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .page-title {
+        color: #146d6f;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 40px;
+      }
+
+      /* Photo Grid */
+      .photo-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 50px;
+      }
+
+      .photo-item {
+        width: 100%;
+        height: 280px;
+        border-radius: 25px;
+        object-fit: cover;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .photo-item:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      }
+
+      /* Form Section */
+      .form-group {
+        margin-bottom: 30px;
+      }
+
+      .form-label {
+        color: #999;
+        font-size: 16px;
+        font-weight: 400;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 18px 20px;
+        border: none;
+        border-radius: 15px;
+        background-color: #f5f5f5;
+        font-family: "Roboto", sans-serif;
+        font-size: 15px;
+        color: #333;
+        transition: all 0.3s;
+      }
+
+      .form-input:focus {
+        outline: none;
+        background-color: #e8f4f4;
+        box-shadow: 0 0 0 3px rgba(20, 109, 111, 0.1);
+      }
+
+      .form-textarea {
+        min-height: 180px;
+        resize: vertical;
+      }
+
+      /* Star Rating */
+      .star-rating {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 40px 0;
+      }
+
+      .star {
+        font-size: 55px;
+        color: #ffd700;
+        cursor: pointer;
+        transition: all 0.3s;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      }
+
+      .star:hover {
+        transform: scale(1.2) rotate(10deg);
+      }
+
+      .star.inactive {
+        color: #ddd;
+      }
+
+      /* Submit Button */
+      .submit-button {
+        width: 100%;
+        max-width: 240px;
+        padding: 18px 30px;
+        margin: 40px auto 0;
+        display: block;
+        border: none;
+        border-radius: 15px;
+        background-color: #146d6f;
+        color: white;
+        font-size: 18px;
+        font-weight: 700;
+        font-family: "Roboto", sans-serif;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(20, 109, 111, 0.3);
+      }
+
+      .submit-button:hover {
+        background-color: #0f5759;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(20, 109, 111, 0.4);
+      }
+
+      .submit-button:active {
+        transform: translateY(-1px);
+      }
+
+      /* Responsive */
+      @media (max-width: 480px) {
+        .container {
+          padding: 0 10px;
+        }
+
+        .header {
+          padding: 18px 20px;
+        }
+
+        .logo {
+          font-size: 24px;
+        }
+
+        .back-button {
+          width: 50px;
+          height: 50px;
+          border-radius: 12px;
+        }
+
+        .back-button::before {
+          font-size: 24px;
+        }
+
+        .main-card {
+          padding: 25px 20px;
+        }
+
+        .page-title {
+          font-size: 26px;
+          margin-bottom: 30px;
+        }
+
+        .photo-grid {
+          gap: 15px;
+          margin-bottom: 40px;
+        }
+
+        .photo-item {
+          height: 200px;
+          border-radius: 20px;
+        }
+
+        .form-label {
+          font-size: 15px;
+        }
+
+        .form-input {
+          padding: 15px 18px;
+          font-size: 14px;
+        }
+
+        .form-textarea {
+          min-height: 150px;
+        }
+
+        .star {
+          font-size: 45px;
+        }
+
+        .star-rating {
+          gap: 10px;
+          margin: 30px 0;
+        }
+
+        .submit-button {
+          padding: 16px 25px;
+          font-size: 16px;
+          margin-top: 30px;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .container {
+          max-width: 750px;
+        }
+
+        .photo-item {
+          height: 320px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .container {
+          max-width: 900px;
+        }
+
+        .header {
+          border-radius: 0 0 35px 35px;
+        }
+
+        .photo-item {
+          height: 360px;
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes starPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.3);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="menu-icon" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="logo">ParangVista</div>
+    </div>
+
+    <div class="container">
+      <div class="back-button" onclick="goBack()"></div>
+
+      <!-- Main Card -->
+      <div class="main-card">
+        <h1 class="page-title">Profil</h1>
+
+        <!-- Photo Grid -->
+        <div class="photo-grid">
+          <img
+            src="gambar/Pengalaman.jpg"
+            alt="Foto Profil 1"
+            class="photo-item"
+            onclick="viewPhoto(1)"
+          />
+          <img
+            src="gambar/profile2.jpg"
+            alt="Foto Profil 2"
+            class="photo-item"
+            onclick="viewPhoto(2)"
+          />
+        </div>
+
+        <!-- Form -->
+        <form id="reviewForm" onsubmit="submitReview(event)">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input
+              type="text"
+              class="form-input"
+              id="username"
+              placeholder="Masukkan username Anda"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Komentar</label>
+            <textarea
+              class="form-input form-textarea"
+              id="komentar"
+              placeholder="Tulis pengalaman Anda di Pantai Parangtritis..."
+              required
+            ></textarea>
+          </div>
+
+          <!-- Star Rating -->
+          <div class="star-rating" id="starRating">
+            <span class="star" onclick="setRating(1)">★</span>
+            <span class="star" onclick="setRating(2)">★</span>
+            <span class="star" onclick="setRating(3)">★</span>
+            <span class="star" onclick="setRating(4)">★</span>
+            <span class="star" onclick="setRating(5)">★</span>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="submit-button">Bagikan</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      let selectedRating = 5; // Default 5 bintang
+
+      // Initialize all stars as active (5 stars)
+      window.addEventListener("load", function () {
+        const stars = document.querySelectorAll(".star");
+        stars.forEach((star) => {
+          star.classList.remove("inactive");
+        });
+      });
+
+      // Menu Toggle Animation
+      function toggleMenu() {
+        const menuIcon = document.querySelector(".menu-icon");
+        const spans = menuIcon.querySelectorAll("span");
+
+        menuIcon.classList.toggle("active");
+
+        if (menuIcon.classList.contains("active")) {
+          spans[0].style.transform = "rotate(45deg) translateY(10px)";
+          spans[1].style.opacity = "0";
+          spans[2].style.transform = "rotate(-45deg) translateY(-10px)";
+
+          setTimeout(() => {
+            alert(
+              "📱 Menu ParangVista\n\n" +
+                "🏠 Beranda\n" +
+                "🏖️ Destinasi\n" +
+                "📊 Statistik\n" +
+                "🎭 Adat & Budaya\n" +
+                "⚠️ Keselamatan\n" +
+                "💬 Ulasan\n" +
+                "👤 Profil\n" +
+                "ℹ️ Tentang\n" +
+                "📞 Kontak"
+            );
+          }, 100);
+        } else {
+          spans[0].style.transform = "none";
+          spans[1].style.opacity = "1";
+          spans[2].style.transform = "none";
+        }
+
+        menuIcon.style.animation = "pulse 0.3s ease";
+        setTimeout(() => {
+          menuIcon.style.animation = "";
+        }, 300);
+      }
+
+      // Back Button
+      function goBack() {
+        const button = document.querySelector(".back-button");
+        button.style.transform = "scale(0.9)";
+
+        setTimeout(() => {
+          button.style.transform = "scale(1)";
+          alert("⬅️ Kembali ke halaman sebelumnya");
+          // window.history.back();
+        }, 150);
+      }
+
+      // View Photo
+      function viewPhoto(photoId) {
+        const photos = document.querySelectorAll(".photo-item");
+        photos[photoId - 1].style.animation = "pulse 0.3s ease";
+
+        setTimeout(() => {
+          photos[photoId - 1].style.animation = "";
+          alert(
+            `📷 Melihat foto ${photoId}\n\nKlik untuk mengganti atau menghapus foto`
+          );
+        }, 300);
+      }
+
+      // Set Rating
+      function setRating(rating) {
+        selectedRating = rating;
+        const stars = document.querySelectorAll(".star");
+
+        stars.forEach((star, index) => {
+          if (index < rating) {
+            star.classList.remove("inactive");
+            star.style.animation = "starPulse 0.3s ease";
+          } else {
+            star.classList.add("inactive");
+          }
+
+          setTimeout(() => {
+            star.style.animation = "";
+          }, 300);
+        });
+      }
+
+      // Hover effect for stars
+      const stars = document.querySelectorAll(".star");
+      stars.forEach((star, index) => {
+        star.addEventListener("mouseenter", function () {
+          stars.forEach((s, i) => {
+            if (i <= index) {
+              s.style.transform = "scale(1.2)";
+            }
+          });
+        });
+
+        star.addEventListener("mouseleave", function () {
+          stars.forEach((s) => {
+            s.style.transform = "scale(1)";
+          });
+        });
+      });
+
+      // Submit Review
+      function submitReview(event) {
+        event.preventDefault();
+
+        const username = document.getElementById("username").value;
+        const komentar = document.getElementById("komentar").value;
+
+        if (!username || !komentar) {
+          alert("⚠️ Mohon lengkapi semua field!");
+          return;
+        }
+
+        const button = document.querySelector(".submit-button");
+        button.style.transform = "scale(0.95)";
+        button.textContent = "Mengirim...";
+
+        setTimeout(() => {
+          button.style.transform = "scale(1)";
+          button.textContent = "Bagikan";
+
+          alert(
+            `✅ Ulasan berhasil dibagikan!\n\n` +
+              `Username: ${username}\n` +
+              `Rating: ${"⭐".repeat(selectedRating)}\n` +
+              `Komentar: ${komentar.substring(0, 50)}${
+                komentar.length > 50 ? "..." : ""
+              }\n\n` +
+              `Terima kasih atas ulasan Anda!`
+          );
+
+          // Reset form
+          document.getElementById("reviewForm").reset();
+          setRating(5); // Reset to 5 stars
+        }, 1500);
+      }
+
+      // Input Animation
+      const inputs = document.querySelectorAll(".form-input");
+      inputs.forEach((input) => {
+        input.addEventListener("focus", function () {
+          this.style.transform = "scale(1.02)";
+        });
+
+        input.addEventListener("blur", function () {
+          this.style.transform = "scale(1)";
+        });
+      });
+
+      // Page Load Animation
+      window.addEventListener("load", function () {
+        const mainCard = document.querySelector(".main-card");
+        mainCard.style.animation = "slideUp 0.6s ease-out";
+      });
+    </script>
+  </body>
+</html>

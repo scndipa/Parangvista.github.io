@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParangVista - Keselamatan</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        background: linear-gradient(135deg, #ffedbc 0%, #fff5d6 100%);
+        min-height: 100vh;
+        padding-bottom: 30px;
+      }
+
+      .container {
+        max-width: 683px;
+        margin: 0 auto;
+        padding: 20px 15px;
+      }
+
+      /* Header */
+      .header {
+        width: 100%;
+        max-width: 369px;
+        height: 53px;
+        background: #146D6F;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        gap: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        margin: 0 auto 20px;
+
+        /* POSISI TETAP SAAT SCROLL, TANPA ANIMASI */
+        position: sticky;
+        top: 0;
+        z-index: 3000;
+      }
+
+      .menu-icon {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+      }
+
+      .menu-icon span {
+        width: 100%;
+        height: 3px;
+        background: #FFF;
+        border-radius: 2px;
+      }
+
+      .logo {
+        font-family: "Inknut Antiqua", serif;
+        font-size: 24px;
+        font-weight: 400;
+        color: #FFF;
+      }
+
+      /* Back Button */
+      .back-button {
+        width: fit-content;
+        max-width: 290px;
+        height: 40px;
+        background: #146D6F;
+        border-radius: 20px;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 20px;
+        color: #FFF;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        margin: 0 0 20px 0;
+        transition: all 0.3s ease;
+      }
+
+      .back-button:hover {
+        background: #1a8b8d;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .back-icon {
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      /* Main Card */
+      .main-card {
+        background: white;
+        border-radius: 25px;
+        padding: 30px 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        animation: slideUp 0.5s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .page-title {
+        color: #146d6f;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 25px;
+      }
+
+      /* Safety Card */
+      .safety-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .safety-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .safety-card:active {
+        transform: translateY(-2px);
+      }
+
+      .safety-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .safety-content {
+        padding: 20px;
+      }
+
+      .safety-title {
+        color: #146d6f;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        line-height: 1.3;
+      }
+
+      .safety-text {
+        color: #333;
+        font-size: 14px;
+        line-height: 1.7;
+        text-align: justify;
+      }
+
+      /* Modal for Detail */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal-content {
+        background: white;
+        border-radius: 20px;
+        max-width: 500px;
+        width: 100%;
+        max-height: 80vh;
+        overflow-y: auto;
+        padding: 30px;
+        position: relative;
+        animation: slideUp 0.4s ease-out;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: #146d6f;
+        color: white;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+      }
+
+      .modal-close:hover {
+        background: #0f5759;
+        transform: rotate(90deg);
+      }
+
+      .modal-title {
+        color: #146d6f;
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-right: 40px;
+      }
+
+      .modal-text {
+        color: #333;
+        font-size: 15px;
+        line-height: 1.8;
+        white-space: pre-line;
+      }
+
+      /* Sidebar */
+      .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        z-index: 2000;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .sidebar-overlay.active {
+        display: block;
+        opacity: 1;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        max-width: 455px;
+        height: 100%;
+        background: #146D6F;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+        transition: left 0.3s ease;
+        z-index: 2001;
+        display: flex;
+        flex-direction: column;
+        border-top-right-radius: 20px;
+        border-bottom-right-radius: 20px;
+      }
+
+      .sidebar-overlay.active .sidebar {
+        left: 0;
+      }
+
+      .sidebar-header {
+        padding: 25px 25px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .sidebar-title-section {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .sidebar-title {
+        font-family: "Inknut Antiqua", serif;
+        font-size: 28px;
+        font-weight: 400;
+        color: #FFF;
+      }
+
+      .sidebar-subtitle {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 300;
+      }
+
+      .sidebar-close {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.8);
+        background: transparent;
+        color: #FFF;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 300;
+        line-height: 1;
+      }
+
+      .sidebar-close:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: rotate(90deg);
+      }
+
+      .sidebar-menu {
+        flex: 1;
+        padding: 30px 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .sidebar-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 16px 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        color: #FFF;
+        font-size: 17px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .sidebar-item:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateX(5px);
+      }
+
+      .sidebar-item-icon {
+        font-size: 24px;
+        width: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sidebar-footer {
+        padding: 25px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .sidebar-footer-title {
+        font-family: "Inknut Antiqua", serif;
+        font-size: 18px;
+        font-weight: 400;
+        color: #FFF;
+        margin-bottom: 8px;
+      }
+
+      .sidebar-footer-text {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.5;
+      }
+
+      /* Animation Classes */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.6s ease-out;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .container {
+          padding: 20px 10px;
+        }
+
+        .header {
+          max-width: 100%;
+        }
+
+        .back-button {
+          max-width: 100%;
+          font-size: 14px;
+        }
+
+        .main-card {
+          padding: 25px 15px;
+        }
+
+        .page-title {
+          font-size: 22px;
+        }
+
+        .safety-image {
+          height: 150px;
+        }
+
+        .safety-title {
+          font-size: 16px;
+        }
+
+        .safety-text {
+          font-size: 13px;
+        }
+
+        .sidebar {
+          max-width: 85%;
+        }
+
+        .sidebar-title {
+          font-size: 24px;
+        }
+
+        .sidebar-item {
+          font-size: 16px;
+          padding: 14px 18px;
+        }
+
+        .sidebar-item-icon {
+          font-size: 22px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .sidebar {
+          max-width: 90%;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .safety-image {
+          height: 220px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .safety-image {
+          height: 280px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <div class="menu-icon" onclick="toggleMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="logo">ParangVista</div>
+      </div>
+
+      <!-- Back Button -->
+      <button class="back-button" onclick="goBack()">
+        <span class="back-icon">←</span>
+        <span>Kembali ke Dashboard</span>
+      </button>
+
+      <div class="main-card">
+        <h1 class="page-title">Keselamatan</h1>
+
+        <!-- Card 1 -->
+        <div class="safety-card" onclick="showDetail(1)">
+          <img
+            src="gambar/Kes1.jpg"
+            alt="Dilarang Berenang Terlalu Jauh"
+            class="safety-image"
+          />
+          <div class="safety-content">
+            <h2 class="safety-title">
+              Dilarang Berenang Terlalu Jauh ke Tengah Laut
+            </h2>
+            <p class="safety-text">
+              Ombak di Pantai Parangtritis sangat besar dan memiliki arus balik
+              (rip current) yang kuat. Jika pengunjung berenang terlalu jauh,
+              arus laut bisa menyeret tubuh ke tengah terasa. Untuk menjaga
+              keselamatan, berenanglah hanya di area yang diawasi petugas SAR
+              atau memiliki tanda aman.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="safety-card" onclick="showDetail(2)">
+          <img
+            src="gambar/kes2.webp"
+            alt="Mengabaikan Arahan Petugas"
+            class="safety-image"
+          />
+          <div class="safety-content">
+            <h2 class="safety-title">
+              Dilarang Mengabaikan Arahan dan Peringatan Petugas Pantai
+            </h2>
+            <p class="safety-text">
+              Petugas pantai (SAR dan lifeguard) bertugas menjaga keselamatan
+              pengunjung. Setiap peringatan atau imbuan yang diberikan harus
+              ditaati, karena mereka mengetahui kondisi ombak dan cuaca terkini
+              di pantai.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="safety-card" onclick="showDetail(3)">
+          <img
+            src="gambar/Kes3.jpg"
+            alt="Beraktivitas Saat Cuaca Buruk"
+            class="safety-image"
+          />
+          <div class="safety-content">
+            <h2 class="safety-title">
+              Dilarang Beraktivitas di Pantai Saat Cuaca Buruk atau Ombak Tinggi
+            </h2>
+            <p class="safety-text">
+              Saat hujan deras, angin kencang, atau ombak tinggi, pengunjung
+              harus menjauh dari bibir pantai. Cuaca ekstrem dapat memicu
+              gelombang besar secara tiba-tiba yang berpotensi membahayakan
+              jiwa.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="safety-card" onclick="showDetail(4)">
+          <img
+            src="gambar/Kes4.webp"
+            alt="Menyalakan Api Unggun"
+            class="safety-image"
+          />
+          <div class="safety-content">
+            <h2 class="safety-title">
+              Dilarang Menyalakan Api Unggun Tanpa Izin Petugas
+            </h2>
+            <p class="safety-text">
+              Api unggun yang dibuat sembarangan dapat menyebabkan kebakaran dan
+              merusak lingkungan pantai. Bila ingin membuat api unggun, mintalah
+              izin terlebih dahulu kepada petugas dan lakukan di area yang telah
+              disediakan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="detailModal" onclick="closeModal(event)">
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-text" id="modalText"></p>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar(event)">
+      <div class="sidebar" onclick="event.stopPropagation()">
+        <div class="sidebar-header">
+          <div class="sidebar-title-section">
+            <div class="sidebar-title">ParangVista</div>
+            <div class="sidebar-subtitle">Menu Keselamatan</div>
+          </div>
+          <button class="sidebar-close" onclick="closeSidebar()">×</button>
+        </div>
+
+        <div class="sidebar-menu">
+          <a href="index.html" class="sidebar-item">
+            <span class="sidebar-item-icon">🏠</span>
+            <span>Beranda</span>
+          </a>
+          <a href="tips.html" class="sidebar-item">
+            <span class="sidebar-item-icon">🧭</span>
+            <span>Tips Adat & Keselamatan</span>
+          </a>
+          <a href="ulasan.html" class="sidebar-item">
+            <span class="sidebar-item-icon">⭐</span>
+            <span>Ulasan Wisatawan</span>
+          </a>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-footer-title">ParangVista</div>
+          <div class="sidebar-footer-text">Jelajahi kisah, mitos, dan budaya pantai Parangtritis.</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Data detail untuk setiap card
+      const safetyDetails = {
+        1: {
+          title: "Dilarang Berenang Terlalu Jauh ke Tengah Laut",
+          content: `🌊 BAHAYA ARUS BALIK (RIP CURRENT)
+
+Ombak di Pantai Parangtritis sangat besar dan memiliki arus balik (rip current) yang kuat. Jika pengunjung berenang terlalu jauh, arus laut bisa menyeret tubuh ke tengah terasa.
+
+⚠️ TIPS KESELAMATAN:
+• Berenanglah hanya di area yang diawasi petugas SAR
+• Perhatikan bendera peringatan di pantai
+• Jangan berenang sendirian
+• Gunakan pelampung jika diperlukan
+• Jika terseret arus, jangan melawan! Berenang sejajar pantai
+
+🚨 TANDA-TANDA ARUS BALIK:
+• Area air yang lebih tenang di antara ombak
+• Warna air berbeda (lebih gelap atau keruh)
+• Gelombang yang tidak pecah di area tertentu
+• Busa atau benda terapung bergerak ke laut
+
+📞 DARURAT: Hubungi SAR 115 atau petugas pantai terdekat`,
+        },
+        2: {
+          title: "Dilarang Mengabaikan Arahan dan Peringatan Petugas Pantai",
+          content: `👮 PERAN PETUGAS PANTAI
+
+Petugas pantai (SAR dan lifeguard) bertugas menjaga keselamatan pengunjung. Setiap peringatan atau imbuan yang diberikan harus ditaati, karena mereka mengetahui kondisi ombak dan cuaca terkini di pantai.
+
+✅ YANG HARUS DILAKUKAN:
+• Ikuti semua instruksi petugas pantai
+• Perhatikan bendera dan rambu keselamatan
+• Tanyakan kondisi pantai sebelum berenang
+• Laporkan situasi darurat segera
+• Hormati area yang ditutup untuk umum
+
+🚩 ARTI BENDERA PANTAI:
+• Bendera Merah: Bahaya! Dilarang berenang
+• Bendera Kuning: Hati-hati, berenang dengan waspada
+• Bendera Hijau: Aman untuk berenang
+• Bendera Hitam: Pantai ditutup
+
+⚠️ KONSEKUENSI:
+Mengabaikan peringatan dapat membahayakan nyawa Anda dan orang lain. Petugas berhak memberikan sanksi atau mengeluarkan pengunjung dari area pantai.`,
+        },
+        3: {
+          title: "Dilarang Beraktivitas di Pantai Saat Cuaca Buruk atau Ombak Tinggi",
+          content: `⛈️ BAHAYA CUACA EKSTREM
+
+Saat hujan deras, angin kencang, atau ombak tinggi, pengunjung harus menjauh dari bibir pantai. Cuaca ekstrem dapat memicu gelombang besar secara tiba-tiba yang berpotensi membahayakan jiwa.
+
+🌪️ TANDA-TANDA CUACA BURUK:
+• Langit mendung gelap
+• Angin kencang dan tidak menentu
+• Petir dan kilat
+• Ombak tinggi dan tidak beraturan
+• Hujan deras
+
+⚠️ TINDAKAN YANG HARUS DILAKUKAN:
+• Segera tinggalkan pantai dan cari tempat berlindung
+• Jauhi area terbuka dan pohon tinggi
+• Hindari payung logam saat ada petir
+• Tunggu hingga cuaca benar-benar membaik
+• Dengarkan pengumuman dari petugas
+
+🚫 JANGAN:
+• Berenang atau bermain air
+• Berdiri di area terbuka
+• Menggunakan ponsel di tempat terbuka saat petir
+• Berlindung di bawah pohon
+• Mengabaikan peringatan evakuasi
+
+📱 PANTAU CUACA:
+Selalu cek prakiraan cuaca sebelum berkunjung ke pantai. Gunakan aplikasi cuaca atau tanyakan kepada petugas.`,
+        },
+        4: {
+          title: "Dilarang Menyalakan Api Unggun Tanpa Izin Petugas",
+          content: `🔥 BAHAYA API UNGGUN
+
+Api unggun yang dibuat sembarangan dapat menyebabkan kebakaran dan merusak lingkungan pantai. Bila ingin membuat api unggun, mintalah izin terlebih dahulu kepada petugas dan lakukan di area yang telah disediakan.
+
+⚠️ RISIKO API UNGGUN:
+• Kebakaran yang meluas ke area vegetasi
+• Polusi udara dan asap berbahaya
+• Kerusakan ekosistem pantai
+• Bahaya bagi pengunjung lain
+• Pencemaran lingkungan
+
+✅ PROSEDUR YANG BENAR:
+1. Minta izin kepada petugas pantai
+2. Gunakan area yang sudah ditentukan
+3. Siapkan alat pemadam api
+4. Jaga jarak aman dari material mudah terbakar
+5. Awasi api setiap saat
+6. Pastikan api benar-benar padam sebelum pergi
+
+🚫 LARANGAN:
+• Membuat api di area sembarangan
+• Menggunakan bahan bakar berbahaya
+• Meninggalkan api tanpa pengawasan
+• Membuang puntung rokok sembarangan
+• Membuat api saat cuaca berangin
+
+🌿 LINDUNGI LINGKUNGAN:
+• Gunakan kayu yang sudah mati (bukan pohon hidup)
+• Bersihkan area setelah digunakan
+• Buang abu di tempat yang aman
+• Jangan meninggalkan sampah
+
+📞 DARURAT KEBAKARAN: 113 (Damkar) atau hubungi petugas pantai`,
+        },
+      };
+
+      // Toggle Menu / Open Sidebar
+      function toggleMenu() {
+        document.getElementById('sidebarOverlay').classList.add('active');
+      }
+
+      // Close Sidebar
+      function closeSidebar(event) {
+        if (event && event.target.id === 'sidebarOverlay') {
+          document.getElementById('sidebarOverlay').classList.remove('active');
+        } else if (!event) {
+          document.getElementById('sidebarOverlay').classList.remove('active');
+        }
+      }
+
+      // Back Button
+      function goBack() {
+        window.history.back();
+      }
+
+      // Show Detail Modal
+      function showDetail(id) {
+        const modal = document.getElementById("detailModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalText = document.getElementById("modalText");
+
+        const detail = safetyDetails[id];
+
+        if (detail) {
+          modalTitle.textContent = detail.title;
+          modalText.textContent = detail.content;
+          modal.classList.add("active");
+          document.body.style.overflow = "hidden";
+        }
+      }
+
+      // Close Modal
+      function closeModal(event) {
+        const modal = document.getElementById("detailModal");
+
+        if (!event || event.target === modal) {
+          modal.classList.remove("active");
+          document.body.style.overflow = "auto";
+        }
+      }
+
+      // Keyboard ESC to close modal & sidebar
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeModal();
+          closeSidebar();
+        }
+      });
+
+      // Intersection Observer for scroll animation
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("fade-in");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".safety-card").forEach((card) => {
+        observer.observe(card);
+      });
+
+      // Page Load Animation
+      window.addEventListener("load", function () {
+        const cards = document.querySelectorAll(".safety-card");
+        cards.forEach((card, index) => {
+          setTimeout(() => {
+            card.style.animation = "slideUp 0.6s ease-out";
+            card.style.opacity = "1";
+          }, index * 150);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParangVista - Lihat Ulasan</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        background-color: #ffedbc;
+        min-height: 100vh;
+        padding-bottom: 30px;
+        padding-top: 90px; /* ruang untuk header fixed */
+      }
+
+      .container {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* HEADER FIXED (PILL) */
+      .header {
+        position: fixed;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 387px;
+        height: 61px;
+        border-radius: 20px;
+        background: #146d6f;
+
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 0 20px;
+
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        z-index: 1001;
+      }
+
+      .menu-icon {
+        width: 28px;
+        height: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+
+      .menu-icon span {
+        width: 100%;
+        height: 3px;
+        background-color: white;
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+
+      .logo {
+        color: white;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      /* SIDEBAR + OVERLAY */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+        z-index: 1000;
+      }
+
+      .overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 85%;
+        max-width: 420px;
+        height: 100vh;
+        background: #006a6f;
+        border-radius: 0 32px 32px 0;
+        padding: 24px 24px 28px;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.35);
+        z-index: 1002;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: left 0.3s ease;
+      }
+
+      .sidebar.active {
+        left: 0;
+      }
+
+      .sidebar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 24px;
+      }
+
+      .sidebar-title {
+        color: #ffffff;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .sidebar-subtitle {
+        color: #e2f5f5;
+        font-size: 13px;
+        font-weight: 400;
+      }
+
+      .sidebar-close {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        border: 2px solid #ffffff;
+        background: transparent;
+        color: #ffffff;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .sidebar-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 10px;
+      }
+
+      .sidebar-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 999px;
+        text-decoration: none;
+        background: transparent;
+        transition: background 0.25s ease, transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .sidebar-item:hover {
+        background: rgba(0, 0, 0, 0.08);
+        transform: translateY(-1px);
+      }
+
+      .sidebar-item.active {
+        background: #0c7c80;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      }
+
+      .sidebar-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        background: #004f53;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+      }
+
+      .sidebar-text {
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .sidebar-footer {
+        margin-top: 40px;
+      }
+
+      .sidebar-footer-title {
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .sidebar-footer-text {
+        color: #e6f7f7;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      /* BACK BUTTON – PILL */
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 28px;
+        background-color: #146d6f;
+        border-radius: 999px;
+        border: none;
+        color: #e6f7f7;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-bottom: 24px;
+        box-shadow: 0 6px 14px rgba(20, 109, 111, 0.4);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .back-button-icon {
+        font-size: 18px;
+        transform: translateY(-1px);
+      }
+
+      .back-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(20, 109, 111, 0.5);
+      }
+
+      .back-button:active {
+        transform: translateY(0);
+        box-shadow: 0 4px 10px rgba(20, 109, 111, 0.35);
+      }
+
+      /* Main Card */
+      .main-card {
+        background: white;
+        border-radius: 25px;
+        padding: 30px 25px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        animation: slideUp 0.5s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .page-title {
+        color: #146d6f;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 30px;
+      }
+
+      /* Review Card */
+      .review-card {
+        background-color: #f5f5f5;
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 25px;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .review-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        background-color: #e8f4f4;
+      }
+
+      .review-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: #d0d0d0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #146d6f;
+        font-size: 20px;
+      }
+
+      .reviewer-info {
+        flex: 1;
+      }
+
+      .reviewer-name {
+        color: #146d6f;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .stars {
+        color: #ffd700;
+        font-size: 16px;
+        letter-spacing: 2px;
+      }
+
+      /* Image Grid */
+      .image-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .review-image {
+        width: 100%;
+        height: 140px;
+        border-radius: 15px;
+        object-fit: cover;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+      }
+
+      .review-image:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .review-text {
+        color: #333;
+        font-size: 15px;
+        line-height: 1.6;
+        font-weight: 400;
+      }
+
+      /* Responsive */
+      @media (max-width: 480px) {
+        .container {
+          padding: 0 10px;
+        }
+
+        .main-card {
+          padding: 25px 20px;
+        }
+
+        .page-title {
+          font-size: 24px;
+        }
+
+        .review-card {
+          padding: 20px;
+        }
+
+        .review-image {
+          height: 120px;
+        }
+
+        .reviewer-name {
+          font-size: 16px;
+        }
+
+        .review-text {
+          font-size: 14px;
+        }
+
+        .header {
+          width: calc(100% - 24px);
+        }
+      }
+
+      @media (min-width: 768px) {
+        .container {
+          max-width: 650px;
+        }
+
+        .review-image {
+          height: 180px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .container {
+          max-width: 900px;
+        }
+
+        .review-image {
+          height: 220px;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.5s ease-out;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="menu-icon" id="menuIcon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="logo">ParangVista</div>
+    </header>
+
+    <!-- SIDEBAR + OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <div>
+            <div class="sidebar-title">ParangVista</div>
+            <div class="sidebar-subtitle">Menu Jelajah Konten</div>
+          </div>
+          <button class="sidebar-close" id="sidebarClose">&times;</button>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="index.html#home" class="sidebar-item">
+            <div class="sidebar-icon">🏠</div>
+            <span class="sidebar-text">Beranda</span>
+          </a>
+          <a href="tips.html" class="sidebar-item">
+            <div class="sidebar-icon">🧭</div>
+            <span class="sidebar-text">Tips Adat & Keselamatan</span>
+          </a>
+          <a href="lihat-ulasan.html" class="sidebar-item active">
+            <div class="sidebar-icon">⭐</div>
+            <span class="sidebar-text">Ulasan Wisatawan</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-title">ParangVista</div>
+        <p class="sidebar-footer-text">
+          Jelajahi kisah, mitos, dan budaya pantai Parangtritis.
+        </p>
+      </div>
+    </aside>
+
+    <div class="container">
+      <!-- BACK BUTTON PILL -->
+      <button class="back-button" onclick="goBack()">
+        <span class="back-button-icon">←</span>
+        <span>Kembali ke Dashboard</span>
+      </button>
+
+      <!-- Main Card -->
+      <div class="main-card">
+        <h1 class="page-title">Lihat Ulasan</h1>
+
+        <!-- Review 1: Anton -->
+        <div class="review-card" onclick="showReviewDetail(1)">
+          <div class="review-header">
+            <div class="avatar">A</div>
+            <div class="reviewer-info">
+              <div class="reviewer-name">Anton</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="image-grid">
+            <img src="gambar/Ulasan1.jpg" alt="Pantai 1" class="review-image" />
+            <img src="gambar/Ulasan2.jpg" alt="Pantai 2" class="review-image" />
+          </div>
+          <p class="review-text">Pantai yang sangat bersih dan indah!</p>
+        </div>
+
+        <!-- Review 2: Angga -->
+        <div class="review-card" onclick="showReviewDetail(2)">
+          <div class="review-header">
+            <div class="avatar">A</div>
+            <div class="reviewer-info">
+              <div class="reviewer-name">Angga</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="image-grid">
+            <img src="gambar/Ulasan3.jpg" alt="Pantai 3" class="review-image" />
+            <img src="gambar/Ulasan4.jpg" alt="Pantai 4" class="review-image" />
+          </div>
+          <p class="review-text">
+            Pantainya sangat keren dan bagus pemandangan Tebingnya
+          </p>
+        </div>
+
+        <!-- Review 3: Pangga -->
+        <div class="review-card" onclick="showReviewDetail(3)">
+          <div class="review-header">
+            <div class="avatar">P</div>
+            <div class="reviewer-info">
+              <div class="reviewer-name">Pangga</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="image-grid">
+            <img
+              src="gambar/Ulasan5.jpg"
+              alt="Kuliner 1"
+              class="review-image"
+            />
+            <img
+              src="gambar/Ulasan6.jpg"
+              alt="Kuliner 2"
+              class="review-image"
+            />
+          </div>
+          <p class="review-text">
+            Ditepi pantai banyak orang jualan Jajanan dan makanan yang enak
+          </p>
+        </div>
+
+        <!-- Review 4: Yahya -->
+        <div class="review-card" onclick="showReviewDetail(4)">
+          <div class="review-header">
+            <div class="avatar">Y</div>
+            <div class="reviewer-info">
+              <div class="reviewer-name">Yahya</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="image-grid">
+            <img src="gambar/Ulasan7.jpg" alt="Sunset 1" class="review-image" />
+            <img src="gambar/Ulasan8.jpg" alt="Sunset 2" class="review-image" />
+          </div>
+          <p class="review-text">Indahnya Pemandangan Saat Sore Hari</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // SIDEBAR
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("overlay");
+      const menuIcon = document.getElementById("menuIcon");
+      const sidebarClose = document.getElementById("sidebarClose");
+
+      function openSidebar() {
+        sidebar.classList.add("active");
+        overlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("active");
+        overlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      menuIcon.addEventListener("click", openSidebar);
+      sidebarClose.addEventListener("click", closeSidebar);
+      overlay.addEventListener("click", closeSidebar);
+
+      // BACK BUTTON
+      function goBack() {
+        const button = document.querySelector(".back-button");
+        button.style.transform = "scale(0.96)";
+        setTimeout(() => {
+          button.style.transform = "scale(1)";
+          window.history.back();
+        }, 150);
+      }
+
+      // Show Review Detail (tetap sama)
+      function showReviewDetail(reviewId) {
+        const reviews = {
+          1: {
+            name: "Anton",
+            rating: 5,
+            content:
+              "⭐⭐⭐⭐⭐\n\n" +
+              "👤 Anton\n" +
+              "📅 Dikunjungi: 10 November 2024\n\n" +
+              "💬 Ulasan Lengkap:\n" +
+              '"Pantai yang sangat bersih dan indah! Pemandangannya luar biasa, air lautnya jernih dengan gradasi warna biru yang memukau. Pantai ini sangat terawat dan bersih.\n\n' +
+              "Fasilitas yang tersedia cukup lengkap, ada toilet, tempat parkir yang luas, dan warung makan di sekitar pantai. Harga tiket masuk sangat terjangkau untuk keindahan yang ditawarkan.\n\n" +
+              'Saya datang pagi hari dan sangat menikmati suasana yang masih sepi dan tenang. Ombaknya cukup besar jadi harus hati-hati kalau mau bermain air. Overall, sangat recommended untuk liburan keluarga!"\n\n' +
+              "👍 Yang Disukai:\n" +
+              "• Pemandangan sangat indah\n" +
+              "• Pantai bersih dan terawat\n" +
+              "• Fasilitas lengkap\n" +
+              "• Harga terjangkau\n\n" +
+              "💡 Tips dari Anton:\n" +
+              "• Datang pagi untuk suasana lebih tenang\n" +
+              "• Bawa sunblock karena terik\n" +
+              "• Jangan lupa kamera untuk foto",
+          },
+          2: {
+            name: "Angga",
+            rating: 5,
+            content:
+              "⭐⭐⭐⭐⭐\n\n" +
+              "👤 Angga\n" +
+              "📅 Dikunjungi: 8 November 2024\n\n" +
+              "💬 Ulasan Lengkap:\n" +
+              '"Pantainya sangat keren dan bagus pemandangan Tebingnya! Tebing karstnya yang menjulang tinggi menciptakan panorama yang sangat dramatis dan instagramable.\n\n' +
+              "Kombinasi antara pantai pasir hitam, tebing batu, dan ombak yang menerjang menciptakan pemandangan yang sangat menakjubkan. Saya sangat suka dengan formasi batuan di sekitar pantai yang unik.\n\n" +
+              'Tempat ini sempurna untuk photography, terutama saat golden hour. Cahaya matahari yang memantul di tebing dan ombak menciptakan scene yang sangat cinematik. Pasangan saya sangat happy bisa foto-foto di sini!"\n\n' +
+              "👍 Yang Disukai:\n" +
+              "• Pemandangan tebing spektakuler\n" +
+              "• Spot foto yang bagus\n" +
+              "• Suasana natural\n" +
+              "• Ombak yang eksotis\n\n" +
+              "💡 Tips dari Angga:\n" +
+              "• Datang sore untuk golden hour\n" +
+              "• Gunakan sepatu yang nyaman\n" +
+              "• Hati-hati di area tebing",
+          },
+          3: {
+            name: "Pangga",
+            rating: 5,
+            content:
+              "⭐⭐⭐⭐⭐\n\n" +
+              "👤 Pangga\n" +
+              "📅 Dikunjungi: 5 November 2024\n\n" +
+              "💬 Ulasan Lengkap:\n" +
+              '"Ditepi pantai banyak orang jualan Jajanan dan makanan yang enak! Pengalaman kuliner di Parangtritis sangat menyenangkan. Deretan pedagang menawarkan berbagai makanan khas yang wajib dicoba.\n\n' +
+              "Saya mencoba gudeg manggar, bakso bakar, jagung bakar, dan es kelapa muda. Semuanya enak dan harganya sangat terjangkau! Ada juga seafood segar yang bisa dipilih dan dibakar langsung.\n\n" +
+              'Suasana makan di pinggir pantai sambil menikmati angin laut dan pemandangan sunset sangat menyenangkan. Pedagangnya ramah-ramah dan tempatnya bersih. Anak-anak saya juga suka dengan jajanan tradisionalnya."\n\n' +
+              "👍 Yang Disukai:\n" +
+              "• Banyak pilihan makanan\n" +
+              "• Harga sangat terjangkau\n" +
+              "• Makanan enak dan fresh\n" +
+              "• Pedagang ramah\n\n" +
+              "🍽️ Rekomendasi Kuliner:\n" +
+              "• Gudeg manggar khas Jogja\n" +
+              "• Seafood bakar\n" +
+              "• Jagung bakar\n" +
+              "• Es kelapa muda\n" +
+              "• Bakso bakar",
+          },
+          4: {
+            name: "Yahya",
+            rating: 5,
+            content:
+              "⭐⭐⭐⭐⭐\n\n" +
+              "👤 Yahya\n" +
+              "📅 Dikunjungi: 3 November 2024\n\n" +
+              "💬 Ulasan Lengkap:\n" +
+              '"Indahnya Pemandangan Saat Sore Hari! Sunset di Pantai Parangtritis adalah salah satu yang terindah yang pernah saya lihat. Langit berubah warna dari biru ke jingga, merah, hingga ungu.\n\n' +
+              "Momen matahari terbenam di cakrawala laut dengan siluet tebing dan perahu nelayan menciptakan pemandangan yang sangat romantis. Saya datang bersama istri untuk anniversary kami dan momennya sangat berkesan.\n\n" +
+              'Suasana sore hari di pantai ini sangat tenang dan damai. Angin sepoi-sepoi, suara ombak yang menenangkan, dan kehangatan sinar matahari sore menciptakan suasana yang perfect untuk quality time bersama orang tersayang."\n\n' +
+              "👍 Yang Disukai:\n" +
+              "• Sunset yang menakjubkan\n" +
+              "• Suasana romantis\n" +
+              "• Spot foto sunset terbaik\n" +
+              "• Udara sore yang sejuk\n\n" +
+              "💡 Tips dari Yahya:\n" +
+              "• Datang 30 menit sebelum sunset\n" +
+              "• Cari spot yang tidak terlalu ramai\n" +
+              "• Bawa kamera untuk moment terbaik\n" +
+              "• Siapkan jaket karena angin sore",
+          },
+        };
+
+        const review = reviews[reviewId];
+        if (review) {
+          const card = event.currentTarget;
+          card.style.animation = "pulse 0.3s ease";
+          setTimeout(() => {
+            card.style.animation = "";
+            alert(review.content);
+          }, 300);
+        }
+      }
+
+      // Image Click Animation
+      document.querySelectorAll(".review-image").forEach((img) => {
+        img.addEventListener("click", function (e) {
+          e.stopPropagation();
+          this.style.transform = "scale(1.1)";
+          setTimeout(() => {
+            this.style.transform = "scale(1)";
+          }, 300);
+        });
+      });
+
+      // Scroll Animation
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("fade-in");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".review-card").forEach((card) => {
+        observer.observe(card);
+      });
+
+      // Page Load Animation
+      window.addEventListener("load", function () {
+        const cards = document.querySelectorAll(".review-card");
+        cards.forEach((card, index) => {
+          setTimeout(() => {
+            card.style.animation = "slideUp 0.6s ease-out";
+            card.style.opacity = "1";
+          }, index * 150);
+        });
+      });
+    </script>
+  </body>
+</html>
